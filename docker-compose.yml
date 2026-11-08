@@ -30,6 +30,8 @@ services:
     image: postgres:17-alpine
     ports:
       - "5433:5432"
+    networks:
+      - kaskara-network
     environment:
       POSTGRES_USER: ${PG_TEST_USER}
       POSTGRES_PASSWORD: ${PG_TEST_PASSWORD}
