@@ -3,7 +3,11 @@ import { User } from "../database/schema"
 
 const findById = async (id: number): Promise<User|null> => {
 	const user = await db.query.users.findFirst({
-		where: (user, { eq }) => eq(user.id, id),
+		where: {
+			id: {
+				eq: id
+			}
+		},
 	})
 
 	return user || null
@@ -11,7 +15,11 @@ const findById = async (id: number): Promise<User|null> => {
 
 const findByEmail = async (email: string): Promise<User|null> => {
 	const user = await db.query.users.findFirst({
-		where: (user, { eq }) => eq(user.email, email),
+		where: {
+			email: {
+				eq: email
+			}
+		},
 	})
 
 	return user || null

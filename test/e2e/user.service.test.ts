@@ -17,7 +17,7 @@ const pool = new Pool({
 
 describe('user service', () => {
 	beforeAll(async () => {
-		await migrate(drizzle(pool), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations'})
+		await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations'})
 		await db.insert(users).values({
 			email: "johndoe@example.com",
 			verifiedAt: new Date(),

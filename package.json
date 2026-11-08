@@ -15,7 +15,7 @@
     "test": "NODE_ENV=test npx vitest run"
   },
   "dependencies": {
-    "drizzle-orm": "^0.45.4",
+    "drizzle-orm": "^1.0.0-rc.5",
     "flatpickr": "^4.6.13",
     "nuxt": "^4.6.2",
     "nuxt-auth-utils": "^0.5.32",
@@ -37,7 +37,7 @@
     "@types/pg": "^8.23.1",
     "@vue/test-utils": "^2.5.1",
     "dotenv": "^18.0.9",
-    "drizzle-kit": "^0.31.11",
+    "drizzle-kit": "^1.0.0-rc.5",
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.3",
     "vitest": "^5.0.5"

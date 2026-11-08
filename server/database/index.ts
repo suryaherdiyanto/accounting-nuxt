@@ -1,6 +1,6 @@
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { Pool } from 'pg'
-import * as schema from './schema'
+import { relations } from './relations'
 
 type DBConfig = {
 	host: string
@@ -21,7 +21,7 @@ const createDrizzle = (config: DBConfig) => {
 	  idleTimeoutMillis: 30000
 	})
 
-	return drizzle(pool, { schema })
+	return drizzle({ client: pool, relations})
 }
 
 export const db = createDrizzle({
