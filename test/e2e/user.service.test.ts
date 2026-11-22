@@ -6,6 +6,7 @@ import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { users } from "../../server/database/schema/users"
 import userService from "../../server/services/user.service";
 import { db } from "../../server/database";
+import { dropTablesAndTypes } from "../../server/utils/migration";
 
 const pool = new Pool({
   host: process.env.PG_TEST_HOST,
@@ -24,8 +25,7 @@ describe('user service', () => {
 		})
 	})
 	afterAll(async () => {
-		await pool.query('DROP TABLE IF EXISTS users CASCADE')
-		await pool.query('DROP TABLE IF EXISTS drizzle.__drizzle_migrations CASCADE')
+		await dropTablesAndTypes(pool)
 		await pool.end()
 	})
 

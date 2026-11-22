@@ -5,6 +5,7 @@ import { Pool } from 'pg'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { fetch, setup } from '@nuxt/test-utils/e2e'
+import { dropTablesAndTypes } from '../../server/utils/migration'
 
 // The server reads PG_*; point it at the test database before it is built/started.
 process.env.PG_HOST = process.env.PG_TEST_HOST
@@ -33,12 +34,12 @@ const login = (body: unknown) =>
 
 describe('login', () => {
   beforeAll(async () => {
-    await migrate(drizzle(pool), { migrationsFolder: './server/database/migrations' })
+    await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations' })
     await pool.query('insert into users (email) values ($1) on conflict (email) do nothing', [email])
   })
 
   afterAll(async () => {
-    await pool.query('delete from users where email = $1', [email])
+    await dropTablesAndTypes(pool)
     await pool.end()
   })
 
