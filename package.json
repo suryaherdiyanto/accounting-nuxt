@@ -9,7 +9,6 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "key:generate": "node ./scripts/key-generate.js",
-    "db:clear": "node ./scripts/migrations-clear.js",
     "db:drop": "node ./scripts/db-drop.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
