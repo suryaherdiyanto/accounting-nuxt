@@ -24,5 +24,3 @@ logs
 !.env.example
 
 .nuxtrc
-
-server/database/migrations
