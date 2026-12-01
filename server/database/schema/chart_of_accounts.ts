@@ -19,4 +19,4 @@ export const chartOfAccounts = pgTable("chart_of_accounts", {
 ])
 
 export type ChartOfAccount = typeof chartOfAccounts.$inferSelect
-export type NewChartOfAccountInsert = typeof chartOfAccounts.$inferInsert
+export type NewChartOfAccount = typeof chartOfAccounts.$inferInsert
