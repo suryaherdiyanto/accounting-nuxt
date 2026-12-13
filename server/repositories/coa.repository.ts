@@ -1,12 +1,45 @@
 import { ChartOfAccount, chartOfAccounts } from "../database/schema";
 import { db } from "../database";
-import { eq } from "drizzle-orm";
+import { and, eq, ilike, or } from "drizzle-orm";
+import { buildOrder } from "../utils/order";
+import { SortOrder } from "../types/sort";
+
+enum ChartOfAccountType {
+	Assets = "Assets",
+	Liabilities = "Liabilities",
+	Equity = "Equity",
+	Income = "Income",
+	Expenses = "Expenses"
+}
 
 type NewChartOfAccount = {
     name: string,
     code: string,
-    account_type: "Assets" | "Liabilities" | "Equity" | "Income" | "Expenses",
+    account_type: ChartOfAccountType,
     balance?: number
+}
+
+type ChartOfAccountFilterable = {
+	code?: string,
+	account_type?: ChartOfAccountType,
+}
+
+type ChartOfAccountSearchable = {
+	name?: string,
+}
+
+type ChartOfAccountSortable = {
+	created_at?: SortOrder,
+	updated_at?: SortOrder,
+	balance?: SortOrder
+}
+
+type ChartOfAccountQuery = {
+	filter?: ChartOfAccountFilterable,
+	search?: ChartOfAccountSearchable,
+	sort?: ChartOfAccountSortable,
+	limit: number,
+	offset: number
 }
 
 const findById = async (id: number): Promise<ChartOfAccount | null> => {
@@ -17,6 +50,10 @@ const findById = async (id: number): Promise<ChartOfAccount | null> => {
     })
 
     return coa || null
+}
+
+const countAll = async (): Promise<number> => {
+	return await db.$count(chartOfAccounts)
 }
 
 const findByName = async (userId: number, name: string): Promise<ChartOfAccount | null> => {
@@ -54,6 +91,42 @@ const findByCode = async (userId: number, code: string): Promise<ChartOfAccount 
     return coa || null
 }
 
+const query = async (userId: number, query: ChartOfAccountQuery): Promise<ChartOfAccount[]> => {
+	const orderClauses = Object.entries(query.sort || {}).map(([column, order]) => ({
+		column,
+		order: order
+	}))
+	const orders = buildOrder(orderClauses)
+	const conditions = query.filter ? Object.entries(query.filter).map(([column, value]) => eq(chartOfAccounts[column as keyof ChartOfAccount], value)) : []
+
+	return await db.select().from(chartOfAccounts).where(
+						and(
+							eq(chartOfAccounts.user_id, userId),
+							...conditions,
+							ilike (
+								chartOfAccounts.name, `%${query.search?.name || ''}%`
+							)
+						)
+					)
+					.limit(query.limit)
+					.offset(query.offset)
+					.orderBy(...orders)
+}
+
+const countQuery = async (userId: number, query: ChartOfAccountQuery): Promise<number> => {
+	const conditions = query.filter ? Object.entries(query.filter).map(([column, value]) => eq(chartOfAccounts[column as keyof ChartOfAccount], value)) : []
+
+	return await db.$count(chartOfAccounts, 
+					and(
+						eq(chartOfAccounts.user_id, userId),
+						...conditions,
+						ilike (
+							chartOfAccounts.name, `%${query.search?.name || ''}%`
+						)
+					)
+			)
+}
+
 const countByUserId = async (userId: number): Promise<number> => {
     return await db.$count(chartOfAccounts, eq(chartOfAccounts.user_id, userId))
 }
@@ -89,5 +162,8 @@ export default {
     countByUserId,
     findByCode,
     create,
-    createMany
+    createMany,
+	query,
+	countQuery,
+	countAll
 }
