@@ -5,7 +5,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import coaService, { initialChartOfAccounts } from "../../server/services/coa.service"
 import { db } from "../../server/database";
-import { chartOfAccounts, users, type NewChartOfAccount } from "../../server/database/schema";
+import { chartOfAccounts, users } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 
 
