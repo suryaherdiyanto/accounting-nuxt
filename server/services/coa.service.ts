@@ -1,9 +1,9 @@
 
-import { ChartOfAccount } from "../database/schema";
+import { ChartOfAccount, NewChartOfAccount } from "../database/schema";
 import coaRepo from "../repositories/coa.repository";
 import { PaginatedResults } from "../types/paginate";
 
-export const initialChartOfAccounts = [
+export const initialChartOfAccounts: Pick<NewChartOfAccount, "code" | "name" | "account_type">[] = [
     { code: "1000", name: "Kas", account_type: "Assets" },
     { code: "1010", name: "Bank", account_type: "Assets" },
     { code: "1020", name: "Piutang Usaha", account_type: "Assets" },
