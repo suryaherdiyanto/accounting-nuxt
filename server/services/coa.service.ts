@@ -1,9 +1,9 @@
 
-import { ChartOfAccount, NewChartOfAccount } from "../database/schema";
+import { ChartOfAccount } from "../database/schema";
 import coaRepo from "../repositories/coa.repository";
 import { PaginatedResults } from "../types/paginate";
 
-export const initialChartOfAccounts: Pick<NewChartOfAccount, "code" | "name" | "account_type">[] = [
+export const initialChartOfAccounts: Pick<ChartOfAccount, "code" | "name" | "account_type">[] = [
     { code: "1000", name: "Kas", account_type: "Assets" },
     { code: "1010", name: "Bank", account_type: "Assets" },
     { code: "1020", name: "Piutang Usaha", account_type: "Assets" },
@@ -51,11 +51,21 @@ const countByUserId = async (userId: number) => {
 
 const paginate = async (userId: number, page: number, perPage: number): Promise<PaginatedResults<ChartOfAccount>> => {
     const offset = (page - 1) * perPage
-    const total = await coaRepo.countByUserId(userId)
-    const chartOfAccounts = await coaRepo.getByUserId(userId, perPage, offset)
+    const total = await coaRepo.countQuery(userId, {
+		limit: perPage,
+		offset
+	})
+	const maxPage = Math.ceil(total / perPage)
+    const chartOfAccounts = await coaRepo.query(userId, {
+		limit: perPage,
+		offset
+	})
 
     return {
         total: total,
+		totalPages: maxPage,
+		firstPage: 1,
+		lastPage: maxPage,
         perPage: perPage,
         items: chartOfAccounts
     }
