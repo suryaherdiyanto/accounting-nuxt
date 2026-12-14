@@ -1,6 +1,6 @@
-import { ChartOfAccount, chartOfAccounts } from "../database/schema";
+import { ChartOfAccount, chartOfAccounts, NewChartOfAccount } from "../database/schema";
 import { db } from "../database";
-import { and, eq, ilike, or } from "drizzle-orm";
+import { and, eq, ilike } from "drizzle-orm";
 import { buildOrder } from "../utils/order";
 import { SortOrder } from "../types/sort";
 
@@ -10,13 +10,6 @@ enum ChartOfAccountType {
 	Equity = "Equity",
 	Income = "Income",
 	Expenses = "Expenses"
-}
-
-type NewChartOfAccount = {
-    name: string,
-    code: string,
-    account_type: ChartOfAccountType,
-    balance?: number
 }
 
 type ChartOfAccountFilterable = {
