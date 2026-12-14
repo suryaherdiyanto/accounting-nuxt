@@ -51,6 +51,11 @@ const countByUserId = async (userId: number) => {
 
 const paginate = async (userId: number, page: number, perPage: number): Promise<PaginatedResults<ChartOfAccount>> => {
     const offset = (page - 1) * perPage
+
+	if (page < 1 || perPage < 1) {
+		throw new Error("page or perPage must be greater than 0")
+	}
+
     const total = await coaRepo.countQuery(userId, {
 		limit: perPage,
 		offset

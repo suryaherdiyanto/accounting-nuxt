@@ -37,4 +37,32 @@ describe("Chart of Account Service", () => {
             expect(coa?.name).toBe("Piutang Usaha")
         })
     })
+
+	describe("paginate", () => {
+		it("should paginate chart of accounts", async () => {
+			const result = await coaService.paginate(1, 1, 5)
+
+			expect(result).not.toBeNull()
+			expect(result.items.length).toBe(5)
+			expect(result.total).toBe(27)
+			expect(result.totalPages).toBe(6)
+		})
+		it("should return empty items if page exceeds total pages", async () => {
+			const result = await coaService.paginate(1, 7, 5)
+			expect(result.items.length).toBe(0)
+		})
+		it("should return correct items for the last page", async () => {
+			const result = await coaService.paginate(1, 6, 5)
+			expect(result.items.length).toBe(2)
+		})
+		it("should throw error, when page or perpage less than 1", async () => {
+			await expect(coaService.paginate(1, 0 ,5)).rejects.toThrow("page or perPage must be greater than 0")
+
+			await expect(coaService.paginate(1, -1, 5)).rejects.toThrow("page or perPage must be greater than 0")
+
+			await expect(coaService.paginate(1, 1, 0)).rejects.toThrow("page or perPage must be greater than 0")
+
+			await expect(coaService.paginate(1, 1, -5)).rejects.toThrow("page or perPage must be greater than 0")
+		})
+	})
 })
