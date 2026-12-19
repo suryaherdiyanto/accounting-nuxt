@@ -6,7 +6,7 @@ import coaRepo from "../server/repositories/coa.repository"
 import userRepo from "../server/repositories/user.repository"
 import { initialChartOfAccounts } from "../server/services/coa.service"
 
-const SEED_EMAIL = "user@example.com"
+const SEED_EMAIL = "test@example.com"
 
 async function seedUser() {
     const existing = await userRepo.findByEmail(SEED_EMAIL)
