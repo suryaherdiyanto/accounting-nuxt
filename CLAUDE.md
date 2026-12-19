@@ -29,7 +29,7 @@ Input Form Spec:
 - All logic related to data query should be done under `./server/services` folder.
 
 # Querying Style
-Should use drizzle-orm prefer relational query style instead of sql like query, example:
+Should use drizzle-orm prefer relational query style for simple query instead of sql like query, example:
 ```ts
 const result = await db.query.users.findMany({
   with: {
@@ -37,7 +37,22 @@ const result = await db.query.users.findMany({
   },
 });
 ```
+You can use the sql like query when working on the much complex query for example dynamically apply query based on certain conditions.example:
+```ts
+	const conditions = query.filter ? Object.entries(query.filter).map(([column, value]) => eq(chartOfAccounts[column as keyof ChartOfAccount], value)) : []
+
+	return await db.select().from(chartOfAccounts).where(
+						and(
+							eq(chartOfAccounts.user_id, userId),
+							...conditions,
+							ilike (
+								chartOfAccounts.name, `%${query.search?.name || ''}%`
+							)
+						)
+					)
+```
 
 # Testing
 All services must covered by e2e test, you can see on `./test/e2e/user.service.test.ts` for example, the test must cover the happy path and
 the unhappy path, for example if the user input invalid data or the data not found in the database.
+You may also write the test on the e2e using playwright, only do this when explicitly tell in the prompt as this is quite time consuming or I needs to test certain flow
