@@ -8,7 +8,7 @@ export interface SidenavMenuItem {
 
 export const sidenavMenu: SidenavMenuItem[] = [
   { title: "Akunting" },
-  { label: "Lis Akun", icon: 'iconify lucide--chart-bar', to: '#' },
+  { label: "Lis Akun", icon: 'iconify lucide--chart-bar', to: '/app/coa' },
   { label: "Jurnal", icon: 'iconify lucide--file-text', to: '#' },
 
   { title: "Manajemen" },
