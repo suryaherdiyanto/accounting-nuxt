@@ -52,6 +52,55 @@ You can use the sql like query when working on the much complex query for exampl
 					)
 ```
 
+# Resource
+The resource is the terms for list, create, edit pages, these pages are meant to manage resource e.g `users`, `invoices`, `vendors` etc. Here the list specs for each page, by default create a full resource page meaning with the edit and create page along side it, otherwise it would be a simple resource meaning without the edit and create page, those action just trigger a modal:
+  - General layout
+    For each resource page must wrapped with this page layout with this spec:
+      - Has main title this should be place outside main card
+      - Has breadcrumb below the main title
+      - The main card, this is where the main content take in place wether it's table, form etc.
+
+  - List page:
+    - Table
+        Here where we can see list of the resource, here we have table to list data using the table component. It should support orderable when user click on the column title the order is defined on repository e.g `coa.repository.ts` there you can define what column can be sorted default is blank unless explicitly tell in the prompt.
+
+        Each row must have the `action` column places on the very right for each row, the default action is view, edit, and delete other than that it should be wrapped into `more` action which list all the action other than 3. the action column should only contains icon only where user hover it then the tooltips will show up with the text above it and for the each more action items should have icon and the text each list.
+
+        Actions:
+          - View(eye icon)
+            View the detailed record in the modal, the modal should show inforlist of the record.
+          - Edit(pencil icon)
+            It goes to edit page, or shows modal with prepopulated data based record we want to edit.
+
+    - Search
+        Search bar can be place above the table inside card main content, place it on the right side. It should trigger the search with debounce 300ms
+
+    - Create new action
+        The create new button should be place on the card's title section, on the right side use primary small button as default and has icon plus on the left side and the call to action on the right. This button can be link to create resource page or just a modal showing the form the default is create resource page.
+
+    - Filters
+        Don't add filters unless specified, but if do here how's it should like:
+          - Filters should be place between the table and the search bar.
+          - Each filters column contains label on the top and the filter input on the bottom.
+          - No apply button on the filter, it should be imediately apply the filter on selected.
+
+    - Pagination
+      Pagination should be place below the table on the right side, default per page is 15 items.
+
+  - Create page:
+    Only create this page when resource full type otherwise don't create it. Inside the page should be use same layout as list page just inside the card is now the form instead of table.
+
+    At the bottom has 3 button, `Simpan`, `Simpan & buat baru`, `Kembali`
+    - Simpan:
+      Save data, go to list page, show success notification
+    - Simpan & buat baru:
+        Save data, show success notification and clear the form
+    - Kembali:
+        Go back to list page
+
+  - Edit page:
+    it's quite same thing as create page just the form data already been populated
+
 # Testing
 All services must covered by e2e test, you can see on `./test/e2e/user.service.test.ts` for example, the test must cover the happy path and
 the unhappy path, for example if the user input invalid data or the data not found in the database.
