@@ -11,6 +11,9 @@ defineProps<{
                 <div class="card-title">
                     <slot name="title">{{ title }}</slot>
                 </div>
+                <div v-if="$slots.action" class="flex items-center gap-2 font-normal">
+                    <slot name="action" />
+                </div>
             </h6>
 
             <div class="text-default-500">
@@ -22,10 +25,8 @@ defineProps<{
             </div>
         </div>
 
-        <div class="card-footer">
-            <div v-if="$slots.footer" class="card-footer">
-                <slot name="footer" />
-            </div>
+        <div v-if="$slots.footer" class="card-footer">
+            <slot name="footer" />
         </div>
     </div>
 </template>
