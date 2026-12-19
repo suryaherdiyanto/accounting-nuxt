@@ -71,6 +71,8 @@ The resource is the terms for list, create, edit pages, these pages are meant to
             View the detailed record in the modal, the modal should show inforlist of the record.
           - Edit(pencil icon)
             It goes to edit page, or shows modal with prepopulated data based record we want to edit.
+          - Delete(trash icon)
+            Delete the record it should showing the confirmation modal first before deleting, and if on the model it contains `deleted_at` field it should be perform the soft delete instead of hard delete meaning deleting the record on the database.
 
     - Search
         Search bar can be place above the table inside card main content, place it on the right side. It should trigger the search with debounce 300ms
