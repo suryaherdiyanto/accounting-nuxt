@@ -141,7 +141,8 @@ const countByUserId = async (userId: number): Promise<number> => {
     return await db.$count(chartOfAccounts, and(eq(chartOfAccounts.user_id, userId), isNull(chartOfAccounts.deleted_at)))
 }
 
-const create = async (userId: number, data: NewChartOfAccount): Promise<ChartOfAccount | null> => {
+// user_id comes from the `userId` argument, so callers don't pass it in the data
+const create = async (userId: number, data: Omit<NewChartOfAccount, "user_id">): Promise<ChartOfAccount | null> => {
     const result = await db.insert(chartOfAccounts).values({
         user_id: userId,
         name: data.name,
@@ -182,7 +183,7 @@ const softDelete = async (userId: number, id: number): Promise<boolean> => {
     return result.length > 0
 }
 
-const createMany = async (userId: number, data: NewChartOfAccount[]) => {
+const createMany = async (userId: number, data: Omit<NewChartOfAccount, "user_id">[]) => {
     await db.insert(chartOfAccounts).values(
         data.map(item => ({
             user_id: userId,
