@@ -46,7 +46,9 @@ const year = new Date().getFullYear()
             <TheTopbar />
 
             <main class="p-6">
-                <slot />
+                <div class="container">
+                    <slot />
+                </div>
             </main>
 
             <footer class="mt-auto footer flex items-center py-5 border-t border-default-200">
