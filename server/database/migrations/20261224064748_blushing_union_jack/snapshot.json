@@ -1,0 +1,131 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "9cf203bd-0682-4db2-8870-bb3d0d131636",
+  "prevIds": [
+    "d6a1c8db-845f-4e04-b394-a45571fd7704"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "storage_type"
+      ],
+      "writes": [
+        "s|enum|public.storage_type",
+        "n|enum|public.storage_type",
+        "e|enum|public.storage_type",
+        "n|type|public.storage_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "filemanagers",
+        "storage"
+      ],
+      "writes": [
+        "s|col|public.filemanagers.storage",
+        "n|col|public.filemanagers.storage",
+        "e|col|public.filemanagers.storage"
+      ],
+      "reads": [
+        "n|tbl|public.filemanagers",
+        "n|sch|public",
+        "n|enum|public.storage_type"
+      ]
+    },
+    {
+      "statementType": "recreate_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "filemanagers",
+        "idx_user_id_extension"
+      ],
+      "writes": [
+        "s|idx|public.idx_user_id_extension",
+        "n|idx|public.idx_user_id_extension",
+        "e|idx|public.idx_user_id_extension",
+        "n|rel|public.idx_user_id_extension"
+      ],
+      "reads": [
+        "n|tbl|public.filemanagers",
+        "n|sch|public",
+        "n|col|public.filemanagers.user_id",
+        "n|col|public.filemanagers.storage",
+        "n|col|public.filemanagers.extension"
+      ],
+      "sharedWrites": [],
+      "sqlHash": "b3abe27b6346b6c6"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "storage_type",
+        "values": [
+          "local",
+          "s3",
+          "gcs"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "filemanagers",
+        "name": "storage",
+        "type": "storage_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "indexes\u0000[\"public\",\"idx_user_id_extension\"]",
+      "set": {
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "storage",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "extension",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ]
+      }
+    }
+  ]
+}
