@@ -52,7 +52,11 @@ describe('login', () => {
     expect(cookie).toContain('nuxt-session=')
 
     const session = await fetch('/api/_auth/session', { headers: { cookie } })
-    expect((await session.json()).user.email).toBe(email)
+    const { user } = await session.json()
+    expect(user.email).toBe(email)
+    // only the obfuscated id and the email reach the client
+    expect(Object.keys(user).sort()).toEqual(['email', 'id'])
+    expect(user.id).toMatch(/^[A-Za-z0-9]{10,}$/)
   })
 
   it('rejects an unregistered email', async () => {

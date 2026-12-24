@@ -50,7 +50,7 @@ const viewOpen = computed({
 const emptyForm = (): CoaFormData => ({ code: '', name: '', account_type: '' })
 
 const formOpen = ref(false)
-const editingId = ref<number | null>(null)
+const editingId = ref<string | null>(null)
 const form = ref<CoaFormData>(emptyForm())
 const formErrors = ref<Record<string, string>>({})
 const saving = ref(false)

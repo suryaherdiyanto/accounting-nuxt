@@ -19,6 +19,7 @@
   "dependencies": {
     "drizzle-orm": "^1.0.0-rc.5",
     "flatpickr": "^4.6.13",
+    "hashids": "^2.3.0",
     "nuxt": "^4.6.2",
     "nuxt-auth-utils": "^0.5.32",
     "pg": "^8.23.1",

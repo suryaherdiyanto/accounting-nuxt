@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import coaService, { sortableColumns } from '~~/server/services/coa.service'
 import { SortOrder } from '~~/server/types/sort'
+import { requireUserId } from '~~/server/utils/auth'
+import { toCoaResponse } from '~~/server/utils/responses/coa'
 
 const querySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),
@@ -11,7 +13,7 @@ const querySchema = z.object({
 })
 
 export default defineEventHandler(async (event) => {
-	const { user } = await requireUserSession(event)
+	const userId = await requireUserId(event)
 
 	const parsed = querySchema.safeParse(getQuery(event))
 	if (!parsed.success) {
@@ -20,8 +22,10 @@ export default defineEventHandler(async (event) => {
 
 	const { page, per_page, search, sort, order } = parsed.data
 
-	return await coaService.paginate(user.id, page, per_page, {
+	const result = await coaService.paginate(userId, page, per_page, {
 		search,
 		sort: sort ? { column: sort, direction: order } : undefined,
 	})
+
+	return { ...result, items: result.items.map(toCoaResponse) }
 })
