@@ -39,12 +39,35 @@ onMounted(() => {
 
 type Coa = NonNullable<typeof data.value>['items'][number]
 
+/* Actions */
+const fetching = ref(false)
+
+// The list may be stale, get the current record before acting on it
+async function fetchCoa(row: Coa): Promise<Coa | null> {
+    fetching.value = true
+
+    try {
+        return await $fetch<Coa>(`/api/coa/${row.id}`)
+    } catch (error: any) {
+        toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        // e.g. the record was deleted elsewhere
+        await refresh()
+        return null
+    } finally {
+        fetching.value = false
+    }
+}
+
 /* View */
 const viewing = ref<Coa | null>(null)
 const viewOpen = computed({
     get: () => viewing.value !== null,
     set: (value) => { if (!value) viewing.value = null },
 })
+
+async function openView(row: Coa) {
+    viewing.value = await fetchCoa(row)
+}
 
 /* Create / edit */
 const emptyForm = (): CoaFormData => ({ code: '', name: '', account_type: '' })
@@ -62,9 +85,12 @@ function openCreate() {
     formOpen.value = true
 }
 
-function openEdit(row: Coa) {
-    editingId.value = row.id
-    form.value = { code: row.code, name: row.name, account_type: row.account_type }
+async function openEdit(row: Coa) {
+    const coa = await fetchCoa(row)
+    if (!coa) return
+
+    editingId.value = coa.id
+    form.value = { code: coa.code, name: coa.name, account_type: coa.account_type }
     formErrors.value = {}
     formOpen.value = true
 }
@@ -99,6 +125,10 @@ const deleteOpen = computed({
     set: (value) => { if (!value) deleting.value = null },
 })
 const removing = ref(false)
+
+async function openDelete(row: Coa) {
+    deleting.value = await fetchCoa(row)
+}
 
 async function remove() {
     if (!deleting.value) return
@@ -152,9 +182,9 @@ async function remove() {
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
-                        <AppActionButton icon="iconify lucide--eye" label="Lihat" @click="viewing = row" />
-                        <AppActionButton icon="iconify lucide--pencil" label="Ubah" @click="openEdit(row)" />
-                        <AppActionButton icon="iconify lucide--trash-2" label="Hapus" variant="danger" @click="deleting = row" />
+                        <AppActionButton icon="iconify lucide--eye" label="Lihat" :disabled="fetching" @click="openView(row)" />
+                        <AppActionButton icon="iconify lucide--pencil" label="Ubah" :disabled="fetching" @click="openEdit(row)" />
+                        <AppActionButton icon="iconify lucide--trash-2" label="Hapus" variant="danger" :disabled="fetching" @click="openDelete(row)" />
                     </div>
                 </template>
             </AppTable>

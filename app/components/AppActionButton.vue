@@ -22,7 +22,7 @@ const variants = {
             type="button"
             :aria-label="label"
             v-bind="$attrs"
-            :class="['btn size-8 text-default-500 hover:bg-default-100 dark:hover:bg-default-200', variants[variant]]"
+            :class="['btn size-8 text-default-500 hover:bg-default-100 dark:hover:bg-default-200 disabled:opacity-50', variants[variant]]"
         >
             <i :class="[icon, 'size-4']"></i>
         </button>
