@@ -62,6 +62,8 @@ The resource is the terms for list, create, edit pages, these pages are meant to
 
   - General Behavior
     - The search, filter, and pagination should watch for query parameter on the URL, so when user refresh the page the state should be preserved, and also when user share the URL to other user the state should be preserved as well.
+    - On view, edit, and delete action, it should fetch the data from the database first before showing the modal or going to edit page, this is to make sure the data is up to date and not stale.
+    - User `hashids` library when exposing the id to the frontend, so the id will be obfuscated and not easily guessable, this is to prevent user from guessing the id and access other user's data. But on the `repository` we still using the real id to query the database, so we need to decode the hashid first before querying the database.
 
   - List page:
     - Table
