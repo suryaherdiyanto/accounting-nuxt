@@ -30,11 +30,12 @@ watch(open, (value) => {
 
 <template>
     <Teleport to="body">
+        <!-- The backdrop fades, the panel inside it zooms -->
         <Transition
-            enter-active-class="transition duration-200 ease-out"
-            enter-from-class="opacity-0"
-            leave-active-class="transition duration-150 ease-in"
-            leave-to-class="opacity-0"
+            enter-active-class="transition duration-200 ease-out [&_[role=dialog]]:transition [&_[role=dialog]]:duration-200 [&_[role=dialog]]:ease-out"
+            enter-from-class="opacity-0 [&_[role=dialog]]:scale-90"
+            leave-active-class="transition duration-150 ease-in [&_[role=dialog]]:transition [&_[role=dialog]]:duration-150 [&_[role=dialog]]:ease-in"
+            leave-to-class="opacity-0 [&_[role=dialog]]:scale-90"
         >
             <div
                 v-if="open"
