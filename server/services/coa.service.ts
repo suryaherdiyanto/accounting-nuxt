@@ -1,22 +1,10 @@
 
-import { z } from "zod";
 import { ChartOfAccount } from "../database/schema";
-import coaRepo, { ChartOfAccountSortable } from "../repositories/coa.repository";
+import coaRepo from "../repositories/coa.repository";
+import { ChartOfAccountInput, coaSchema, sortableColumns } from "../schemas/coa";
 import { PaginatedResults } from "../types/paginate";
 import { SortOrder } from "../types/sort";
 import { NotFoundError, ValidationError } from "../utils/errors";
-
-export const accountTypes = ["Assets", "Liabilities", "Equity", "Income", "Expenses"] as const
-// Columns the list may be ordered by, must match `ChartOfAccountSortable` in the repository
-export const sortableColumns = ["created_at", "updated_at", "balance"] as const satisfies readonly (keyof ChartOfAccountSortable)[]
-
-const coaSchema = z.object({
-    code: z.string({ error: "Kode akun wajib diisi" }).trim().min(1, "Kode akun wajib diisi").max(20, "Kode akun maksimal 20 karakter"),
-    name: z.string({ error: "Nama akun wajib diisi" }).trim().min(1, "Nama akun wajib diisi").max(100, "Nama akun maksimal 100 karakter"),
-    account_type: z.enum(accountTypes, { error: (issue) => issue.input === undefined || issue.input === "" ? "Tipe akun wajib dipilih" : "Tipe akun tidak valid" }),
-})
-
-export type ChartOfAccountInput = z.infer<typeof coaSchema>
 
 const parseInput = (input: unknown): ChartOfAccountInput => {
     const result = coaSchema.safeParse(input)

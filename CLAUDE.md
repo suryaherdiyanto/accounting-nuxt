@@ -61,6 +61,7 @@ The resource is the terms for list, create, edit pages, these pages are meant to
       - The main card, this is where the main content take in place wether it's table, form etc.
 
   - General Behavior
+    - querySchema must be places on the `server/schemas/{resource_name}.ts`
     - The search, filter, and pagination should watch for query parameter on the URL, so when user refresh the page the state should be preserved, and also when user share the URL to other user the state should be preserved as well.
     - On view, edit, and delete action, it should fetch the data from the database first before showing the modal or going to edit page, this is to make sure the data is up to date and not stale.
     - User `hashids` library when exposing the id to the frontend, so the id will be obfuscated and not easily guessable, this is to prevent user from guessing the id and access other user's data. But on the `repository` we still using the real id to query the database, so we need to decode the hashid first before querying the database.
@@ -95,7 +96,7 @@ The resource is the terms for list, create, edit pages, these pages are meant to
       Pagination should be place below the table on the right side, default per page is 15 items.
 
   - Create page:
-    Only create this page when resource full type otherwise don't create it. Inside the page should be use same layout as list page just inside the card is now the form instead of table.
+    Only create this page when resource full type otherwise don't create it. Inside the page should be use same layout as list page just inside the card is now the form instead of table. The validation schema should be placed on `server/schemas/{resource_name}.ts`
 
     At the bottom has 3 button, `Simpan`, `Simpan & buat baru`, `Kembali`
     - Simpan:
