@@ -1,18 +1,31 @@
 import crypto from 'crypto';
 import { writeFileSync, readFileSync } from 'fs';
 
+const keys = ['NUXT_SESSION_PASSWORD', 'HASHID_SALT'];
+
+// Replaces the `KEY=` line, or appends it when the file doesn't have one yet
+function setEnv(content, key, value) {
+	const line = new RegExp(`^${key}=.*$`, 'm');
+
+	if (line.test(content)) {
+		return content.replace(line, `${key}=${value}`);
+	}
+
+	const separator = content === '' || content.endsWith('\n') ? '' : '\n';
+
+	return `${content}${separator}${key}=${value}\n`;
+}
+
 function run() {
+	let envContent = readFileSync('.env', 'utf-8');
 
-	const randomBytes = crypto.randomBytes(32);
-	const randomBase64 = randomBytes.toString('base64');
-	const envContent = readFileSync('.env', 'utf-8');
+	for (const key of keys) {
+		const value = crypto.randomBytes(32).toString('base64');
+		console.log(`Generate ${key}: ${value}`);
+		envContent = setEnv(envContent, key, value);
+	}
 
-	console.log(`Generate key: ${randomBase64}`);
-
-	// write the key to .env file as APP_KEY
-	//Remove existing APP_KEY line if it exists
-	const updatedEnvContent = envContent.replace(/^NUXT_SESSION_PASSWORD=.*$/m, 'NUXT_SESSION_PASSWORD=' + randomBase64);
-	writeFileSync('.env', `${updatedEnvContent}`);
+	writeFileSync('.env', envContent);
 
 	process.exit(0);
 }
