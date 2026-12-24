@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableColumn, TableOrder } from '~/components/AppTable.vue'
+import type { TableColumn } from '~/components/AppTable.vue'
 import type { CoaFormData } from '~/components/forms/CoaForm.vue'
 
 const config = useRuntimeConfig()
@@ -17,34 +17,27 @@ const columns: TableColumn[] = [
     { key: 'actions', label: 'Aksi', class: 'w-32 text-center' },
 ]
 
-/* List */
-// One object, replaced as a whole, so a change (e.g. search + back to page 1) triggers a single request
-const params = ref<{ page: number, search: string, order: TableOrder | null }>({ page: 1, search: '', order: null })
-
-const page = computed({
-    get: () => params.value.page,
-    set: (value) => { params.value = { ...params.value, page: value } },
-})
+/* List, the state lives in the URL query */
+const { page, search, order, setSearch, setOrder, clampPage } = useListQuery(
+    columns.filter(column => column.sortable).map(column => column.key),
+)
 
 const { data, status, refresh } = await useFetch('/api/coa', {
     query: computed(() => ({
-        page: params.value.page,
+        page: page.value,
         per_page: PER_PAGE,
-        search: params.value.search || undefined,
-        sort: params.value.order?.column,
-        order: params.value.order?.direction,
+        search: search.value || undefined,
+        sort: order.value?.column,
+        order: order.value?.direction,
     })),
 })
 
+// Client only, the URL can't be changed while server rendering
+onMounted(() => {
+    watch(data, (value) => { if (value) clampPage(value.totalPages) }, { immediate: true })
+})
+
 type Coa = NonNullable<typeof data.value>['items'][number]
-
-function onSearch(keyword: string) {
-    params.value = { ...params.value, search: keyword, page: 1 }
-}
-
-function onOrder(value: TableOrder | null) {
-    params.value = { ...params.value, order: value, page: 1 }
-}
 
 /* View */
 const viewing = ref<Coa | null>(null)
@@ -116,9 +109,8 @@ async function remove() {
         toast.success('Akun berhasil dihapus')
         deleting.value = null
 
-        // The last row of the last page was removed, step back
-        if (data.value?.items.length === 1 && page.value > 1) page.value--
-        else await refresh()
+        // If this was the last row of the last page, clampPage steps back
+        await refresh()
     } catch (error: any) {
         toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
     } finally {
@@ -143,11 +135,12 @@ async function remove() {
             <AppTable
                 :columns="columns"
                 :rows="data?.items ?? []"
-                :order="params.order"
+                :search="search"
+                :order="order"
                 :loading="status === 'pending' && !data"
                 search-placeholder="Cari nama akun..."
-                @search="onSearch"
-                @order="onOrder"
+                @search="setSearch"
+                @order="setOrder"
             >
                 <template #cell-account_type="{ row }">
                     <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[row.account_type]]">

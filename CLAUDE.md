@@ -60,6 +60,9 @@ The resource is the terms for list, create, edit pages, these pages are meant to
       - Has breadcrumb below the main title
       - The main card, this is where the main content take in place wether it's table, form etc.
 
+  - General Behavior
+    - The search, filter, and pagination should watch for query parameter on the URL, so when user refresh the page the state should be preserved, and also when user share the URL to other user the state should be preserved as well.
+
   - List page:
     - Table
         Here where we can see list of the resource, here we have table to list data using the table component. It should support orderable when user click on the column title the order is defined on repository e.g `coa.repository.ts` there you can define what column can be sorted default is blank unless explicitly tell in the prompt.

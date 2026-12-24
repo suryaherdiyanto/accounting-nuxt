@@ -19,6 +19,8 @@ const props = withDefaults(defineProps<{
     selectable?: boolean
     searchable?: boolean
     searchPlaceholder?: string
+    // Current keyword, used to prefill the search input
+    search?: string
     // Current order, used to show the active indicator on the header
     order?: TableOrder | null
     loading?: boolean
@@ -28,6 +30,7 @@ const props = withDefaults(defineProps<{
     selectable: false,
     searchable: true,
     searchPlaceholder: 'Cari...',
+    search: '',
     order: null,
     loading: false,
     emptyText: 'Tidak ada data',
@@ -48,12 +51,27 @@ defineSlots<{
 }>()
 
 /* Search (debounced 300ms) */
-const keyword = ref('')
+const keyword = ref(props.search)
+// Last keyword emitted or received, so a keyword coming from the parent isn't emitted back
+let applied = props.search
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 
 watch(keyword, (value) => {
     clearTimeout(searchTimer)
-    searchTimer = setTimeout(() => emit('search', value), 300)
+    if (value === applied) return
+
+    searchTimer = setTimeout(() => {
+        applied = value
+        emit('search', value)
+    }, 300)
+})
+// Changed from outside, e.g. the browser back button
+watch(() => props.search, (value) => {
+    if (value === applied) return
+
+    clearTimeout(searchTimer)
+    applied = value
+    keyword.value = value
 })
 onBeforeUnmount(() => clearTimeout(searchTimer))
 

@@ -53,6 +53,22 @@ describe('AppTable', () => {
 		expect(wrapper.emitted('search')).toEqual([['kas']])
 	})
 
+	it('prefills the search and follows outside changes without emitting them back', async () => {
+		const wrapper = await mountSuspended(AppTable, { props: { columns, rows, search: 'kas' } })
+		vi.useFakeTimers()
+		const input = wrapper.find<HTMLInputElement>('input[type="search"]')
+		expect(input.element.value).toBe('kas')
+
+		await wrapper.setProps({ search: 'bank' })
+		expect(input.element.value).toBe('bank')
+		vi.advanceTimersByTime(300)
+		expect(wrapper.emitted('search')).toBeUndefined()
+
+		await input.setValue('')
+		vi.advanceTimersByTime(300)
+		expect(wrapper.emitted('search')).toEqual([['']])
+	})
+
 	it('returns selected row data', async () => {
 		const wrapper = await mountSuspended(AppTable, { props: { columns, rows, selectable: true } })
 		const boxes = wrapper.findAll('tbody input[type="checkbox"]')
