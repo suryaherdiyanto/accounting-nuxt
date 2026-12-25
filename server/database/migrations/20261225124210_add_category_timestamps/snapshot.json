@@ -1,0 +1,195 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "e41af53c-82c9-4b79-9a14-a41688b04c0b",
+  "prevIds": [
+    "186dece4-b907-42b8-8de0-acc811a1b296"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "categories"
+      ],
+      "writes": [
+        "s|uq|public.categories.uniq_user_id_name",
+        "n|uq|public.categories.uniq_user_id_name",
+        "e|uq|public.categories.uniq_user_id_name",
+        "n|con|public.categories.uniq_user_id_name",
+        "n|rel|public.uniq_user_id_name"
+      ],
+      "reads": [
+        "n|tbl|public.categories",
+        "n|sch|public",
+        "e|col|public.categories.user_id",
+        "e|col|public.categories.name"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.categories.name.user_id"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "categories",
+        "created_at"
+      ],
+      "writes": [
+        "s|col|public.categories.created_at",
+        "n|col|public.categories.created_at",
+        "e|col|public.categories.created_at"
+      ],
+      "reads": [
+        "n|tbl|public.categories",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "categories",
+        "updated_at"
+      ],
+      "writes": [
+        "s|col|public.categories.updated_at",
+        "n|col|public.categories.updated_at",
+        "e|col|public.categories.updated_at"
+      ],
+      "reads": [
+        "n|tbl|public.categories",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "categories",
+        "deleted_at"
+      ],
+      "writes": [
+        "s|col|public.categories.deleted_at",
+        "n|col|public.categories.deleted_at",
+        "e|col|public.categories.deleted_at"
+      ],
+      "reads": [
+        "n|tbl|public.categories",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "categories",
+        "uniq_user_id_name"
+      ],
+      "writes": [
+        "s|idx|public.uniq_user_id_name",
+        "n|idx|public.uniq_user_id_name",
+        "e|idx|public.uniq_user_id_name",
+        "n|rel|public.uniq_user_id_name"
+      ],
+      "reads": [
+        "n|tbl|public.categories",
+        "n|sch|public",
+        "n|col|public.categories.user_id",
+        "n|col|public.categories.name"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "categories",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "categories",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "categories",
+        "name": "deleted_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "categories",
+        "name": "uniq_user_id_name",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "(\"deleted_at\" is null)",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"categories\",\"uniq_user_id_name\"]"
+    }
+  ]
+}

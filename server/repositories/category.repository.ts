@@ -1,4 +1,4 @@
-import { and, eq, ilike } from "drizzle-orm";
+import { and, eq, ilike, isNull } from "drizzle-orm";
 import { db } from "../database";
 import { category, Category, NewCategory } from "../database/schema";
 
@@ -12,12 +12,13 @@ export type CategoryQuery = {
     offset: number
 }
 
-// Scoped to the owner
+// Scoped to the owner and ignores soft-deleted rows
 const findByIdAndUserId = async (userId: number, id: number): Promise<Category | null> => {
     const result = await db.query.category.findFirst({
         where: {
             id: id,
-            userId: userId
+            userId: userId,
+            deletedAt: { isNull: true }
         }
     })
 
@@ -28,7 +29,8 @@ const findBySlug = async (userId: number, slug: string): Promise<Category | null
     const result = await db.query.category.findFirst({
         where: {
             userId: userId,
-            slug: slug
+            slug: slug,
+            deletedAt: { isNull: true }
         }
     })
 
@@ -40,7 +42,8 @@ const findByName = async (userId: number, name: string): Promise<Category | null
     const result = await db.query.category.findFirst({
         where: {
             userId: userId,
-            name: { ilike: name.replace(/[\\%_]/g, '\\$&') }
+            name: { ilike: name.replace(/[\\%_]/g, '\\$&') },
+            deletedAt: { isNull: true }
         }
     })
 
@@ -51,7 +54,8 @@ const query = async (userId: number, query: CategoryQuery): Promise<Category[]> 
     return await db.query.category.findMany({
         where: {
             userId: userId,
-            name: { ilike: `%${query.search?.name || ''}%` }
+            name: { ilike: `%${query.search?.name || ''}%` },
+            deletedAt: { isNull: true }
         },
         limit: query.limit,
         offset: query.offset,
@@ -66,12 +70,13 @@ const query = async (userId: number, query: CategoryQuery): Promise<Category[]> 
 const countQuery = async (userId: number, query: CategoryQuery): Promise<number> => {
     return await db.$count(category, and(
         eq(category.userId, userId),
+        isNull(category.deletedAt),
         ilike(category.name, `%${query.search?.name || ''}%`)
     ))
 }
 
 const countByUserId = async (userId: number): Promise<number> => {
-    return await db.$count(category, eq(category.userId, userId))
+    return await db.$count(category, and(eq(category.userId, userId), isNull(category.deletedAt)))
 }
 
 // userId comes from the `userId` argument, so callers don't pass it in the data
@@ -89,17 +94,18 @@ type UpdateCategory = Partial<Pick<NewCategory, "name" | "slug" | "description">
 
 const update = async (userId: number, id: number, data: UpdateCategory): Promise<Category | null> => {
     const result = await db.update(category)
-        .set(data)
-        .where(and(eq(category.id, id), eq(category.userId, userId)))
+        .set({ ...data, updatedAt: new Date() })
+        .where(and(eq(category.id, id), eq(category.userId, userId), isNull(category.deletedAt)))
         .returning()
 
     return result[0] || null
 }
 
-// The table has no `deleted_at`, so this is a hard delete
+// Soft delete, the row stays for the audit trail
 const remove = async (userId: number, id: number): Promise<boolean> => {
-    const result = await db.delete(category)
-        .where(and(eq(category.id, id), eq(category.userId, userId)))
+    const result = await db.update(category)
+        .set({ deletedAt: new Date() })
+        .where(and(eq(category.id, id), eq(category.userId, userId), isNull(category.deletedAt)))
         .returning({ id: category.id })
 
     return result.length > 0

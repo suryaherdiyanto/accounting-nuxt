@@ -1,12 +1,13 @@
 import "dotenv/config"
 import { drizzle } from "drizzle-orm/node-postgres";
+import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator"
 import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import categoryService, { initialCategories } from "../../server/services/category.service"
 import categoryRepo from "../../server/repositories/category.repository"
 import { db } from "../../server/database";
-import { users } from "../../server/database/schema";
+import { category as categories, users } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 import { NotFoundError, ValidationError } from "../../server/utils/errors";
 
@@ -140,6 +141,7 @@ describe("Category Service", () => {
             const updated = await categoryService.update(1, created.id, { name: "Kemasan Produk", description: "y" })
 
             expect(updated).toMatchObject({ name: "Kemasan Produk", slug: "kemasan-produk", description: "y" })
+            expect(updated.updatedAt.getTime()).not.toBe(created.updatedAt.getTime())
         })
         it("should clear the description", async () => {
             const created = await categoryService.create(1, { name: "Bersihkan", description: "x" })
@@ -184,6 +186,25 @@ describe("Category Service", () => {
 
             expect(await categoryService.findByIdAndUserId(1, created.id)).toBeNull()
             await expect(categoryService.create(1, { name: "Hapus", description: "x" })).resolves.toBeDefined()
+        })
+        it("should keep the row and mark it as deleted", async () => {
+            const created = await categoryService.create(1, { name: "Arsip", description: "x" })
+
+            await categoryService.remove(1, created.id)
+
+            const [row] = await db.select().from(categories).where(eq(categories.id, created.id))
+            expect(row?.deletedAt).toBeInstanceOf(Date)
+        })
+        it("should hide a deleted category and reject changes to it", async () => {
+            const created = await categoryService.create(1, { name: "Usang", description: "x" })
+            const { total } = await categoryService.paginate(1, 1, 100)
+
+            await categoryService.remove(1, created.id)
+
+            expect((await categoryService.paginate(1, 1, 100)).total).toBe(total - 1)
+            expect((await categoryService.paginate(1, 1, 100, { search: "Usang" })).items).toEqual([])
+            await expect(categoryService.update(1, created.id, { name: "Usang" })).rejects.toBeInstanceOf(NotFoundError)
+            await expect(categoryService.remove(1, created.id)).rejects.toBeInstanceOf(NotFoundError)
         })
         it("should throw not found when the category does not exist", async () => {
             await expect(categoryService.remove(1, 99999)).rejects.toBeInstanceOf(NotFoundError)
