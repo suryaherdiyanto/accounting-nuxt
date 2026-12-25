@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import AppFileUpload from '~/components/forms/AppFileUpload.vue'
 
 const file = (name: string, type = 'application/pdf', size = 10) =>
@@ -83,6 +84,100 @@ describe('AppFileUpload', () => {
 		await drop(file('a.pdf'))
 
 		expect(names()).toEqual([])
+	})
+
+	describe('with autoUpload', () => {
+		// Stands in for the API, the test decides how each request ends
+		class FakeXhr {
+			static requests: FakeXhr[] = []
+			upload: { onprogress?: (event: object) => void } = {}
+			onload?: () => void
+			onabort?: () => void
+			status = 0
+			response: unknown
+			url = ''
+			body?: FormData
+			aborted = false
+
+			open(_method: string, url: string) { this.url = url }
+			setRequestHeader() {}
+			send(body: FormData) {
+				this.body = body
+				FakeXhr.requests.push(this)
+			}
+
+			get file() { return this.body!.get('file') as File }
+
+			abort() {
+				this.aborted = true
+				this.onabort?.()
+			}
+
+			async respond(status: number, response: unknown) {
+				Object.assign(this, { status, response })
+				this.onload?.()
+				await flushPromises()
+			}
+		}
+
+		beforeEach(() => {
+			FakeXhr.requests = []
+			vi.stubGlobal('XMLHttpRequest', FakeXhr)
+		})
+		afterEach(() => vi.unstubAllGlobals())
+
+		it('uploads each added file once and shows its progress', async () => {
+			const { wrapper, drop } = await mount({ autoUpload: true, multiple: true })
+
+			await drop(file('nota #1.pdf'))
+			await drop(file('b.pdf'))
+
+			expect(FakeXhr.requests.map(request => [request.url, request.file.name])).toEqual([['/api/files', 'nota #1.pdf'], ['/api/files', 'b.pdf']])
+			const [first] = FakeXhr.requests
+
+			first!.upload.onprogress!({ lengthComputable: true, loaded: 4, total: 10 })
+			await flushPromises()
+			expect(wrapper.find('[role="progressbar"]').attributes('aria-valuenow')).toBe('40')
+
+			await first!.respond(201, [{ id: 'abc' }])
+			expect(wrapper.find('[role="progressbar"]').attributes('aria-valuenow')).toBe('100')
+			expect(wrapper.emitted('uploaded')).toEqual([[(wrapper.props('modelValue') as File[])[0], { id: 'abc' }]])
+		})
+
+		it('cancels the upload of a removed or replaced file', async () => {
+			const { wrapper, drop, names } = await mount({ autoUpload: true })
+
+			await drop(file('a.pdf'))
+			await drop(file('b.pdf'))
+			await wrapper.find('button[aria-label="Hapus b.pdf"]').trigger('click')
+			await flushPromises()
+
+			expect(FakeXhr.requests.map(request => request.aborted)).toEqual([true, true])
+			expect(names()).toEqual([])
+			expect(wrapper.emitted('uploadError')).toBeUndefined()
+		})
+
+		it('drops a failed file, shows why, and allows retrying', async () => {
+			const { wrapper, drop, names } = await mount({ autoUpload: true })
+
+			await drop(file('a.pdf'))
+			await FakeXhr.requests[0]!.respond(422, { message: 'Tipe berkas tidak didukung' })
+
+			expect(names()).toEqual([])
+			expect(wrapper.text()).toContain('Gagal mengunggah a.pdf: Tipe berkas tidak didukung')
+			expect(wrapper.emitted('uploadError')).toHaveLength(1)
+
+			await drop(file('a.pdf'))
+			expect(FakeXhr.requests).toHaveLength(2)
+		})
+
+		it('applies the API limits by default', async () => {
+			const { drop } = await mount({ autoUpload: true })
+
+			await drop(file('virus.exe', 'application/octet-stream'))
+
+			expect(FakeXhr.requests).toHaveLength(0)
+		})
 	})
 
 	it('shows the progress bar only for files with progress', async () => {

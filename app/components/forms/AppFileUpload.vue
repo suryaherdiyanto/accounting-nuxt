@@ -1,5 +1,7 @@
 <script setup lang="ts">
-// Dashed dropzone. It only collects and validates files, uploading them is up to the parent.
+import { MAX_UPLOAD_SIZE, UPLOAD_ACCEPT, type UploadedFile } from '#shared/upload'
+
+// Dashed dropzone. It collects and validates files, and uploads them when `autoUpload` is set.
 const props = withDefaults(defineProps<{
     label?: string
     errorMessage?: string
@@ -13,6 +15,8 @@ const props = withDefaults(defineProps<{
     maxSize?: number
     // Only used with `multiple`
     maxFiles?: number
+    // Sends each file to `/api/files` as it is added. `accept` and `maxSize` default to the API's limits
+    autoUpload?: boolean
     // Upload progress (0-100) per file, the bar is hidden for files without one
     progress?: Map<File, number>
 }>(), {
@@ -24,7 +28,14 @@ const files = defineModel<File[]>({ default: () => [] })
 const emit = defineEmits<{
     // Files that failed `accept`, `maxSize` or `maxFiles`
     reject: [files: File[]]
+    // Only with `autoUpload`
+    uploaded: [file: File, uploaded: UploadedFile]
+    // The file is taken out of the list again
+    uploadError: [file: File, message: string]
 }>()
+
+const accept = computed(() => props.accept ?? (props.autoUpload ? UPLOAD_ACCEPT : undefined))
+const maxSize = computed(() => props.maxSize ?? (props.autoUpload ? MAX_UPLOAD_SIZE : undefined))
 
 const id = useId()
 const input = ref<HTMLInputElement>()
@@ -42,12 +53,12 @@ const rejection = ref('')
 
 // The native `accept` only filters the file picker, dropped files are checked here
 function isAccepted(file: File) {
-    if (!props.accept) return true
+    if (!accept.value) return true
 
     const name = file.name.toLowerCase()
     const type = file.type.toLowerCase()
 
-    return props.accept.split(',').map(rule => rule.trim().toLowerCase()).filter(Boolean).some((rule) => {
+    return accept.value.split(',').map(rule => rule.trim().toLowerCase()).filter(Boolean).some((rule) => {
         if (rule.startsWith('.')) return name.endsWith(rule)
         if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1))
         return type === rule
@@ -70,7 +81,7 @@ function add(selected: FileList | null | undefined) {
 
         let error = ''
         if (!isAccepted(file)) error = `Tipe berkas ${file.name} tidak didukung`
-        else if (props.maxSize && file.size > props.maxSize) error = `Ukuran ${file.name} melebihi ${formatSize(props.maxSize)}`
+        else if (maxSize.value && file.size > maxSize.value) error = `Ukuran ${file.name} melebihi ${formatSize(maxSize.value)}`
         else if (next.length >= limit) error = `Maksimal ${limit} berkas`
 
         if (error) {
@@ -99,6 +110,20 @@ function onChange() {
     // Otherwise picking a removed file again doesn't fire `change`
     if (input.value) input.value.value = ''
 }
+
+/* Uploading */
+const { progress: uploadProgress } = useFileUpload(files, {
+    enabled: () => props.autoUpload,
+    onUploaded: (file, uploaded) => emit('uploaded', file, uploaded),
+    onFailed: (file, message) => {
+        rejection.value = `Gagal mengunggah ${file.name}: ${message}`
+        // So it can be picked again to retry
+        files.value = files.value.filter(item => item !== file)
+        emit('uploadError', file, message)
+    },
+})
+
+const progressOf = (file: File) => uploadProgress.get(file) ?? props.progress?.get(file)
 
 /* Drag and drop */
 const dragging = ref(false)
@@ -164,8 +189,8 @@ const error = computed(() => props.errorMessage || rejection.value)
             >
                 <i class="iconify lucide--cloud-upload pointer-events-none mb-3 size-12 text-default-500"></i>
                 <span class="pointer-events-none text-base text-default-500">Letakkan berkas di sini atau klik untuk mengunggah</span>
-                <span v-if="props.maxSize" class="pointer-events-none mt-2 text-sm text-default-400">
-                    Maksimal {{ formatSize(props.maxSize) }} per berkas
+                <span v-if="maxSize" class="pointer-events-none mt-2 text-sm text-default-400">
+                    Maksimal {{ formatSize(maxSize) }} per berkas
                 </span>
             </button>
 
@@ -173,7 +198,7 @@ const error = computed(() => props.errorMessage || rejection.value)
                 ref="input"
                 type="file"
                 class="hidden"
-                :accept="props.accept"
+                :accept="accept"
                 :multiple="props.multiple"
                 :disabled="props.disabled"
                 @change="onChange"
@@ -200,15 +225,15 @@ const error = computed(() => props.errorMessage || rejection.value)
                     </div>
 
                     <div
-                        v-if="props.progress?.has(file)"
+                        v-if="progressOf(file) !== undefined"
                         role="progressbar"
                         :aria-label="`Mengunggah ${file.name}`"
                         aria-valuemin="0"
                         aria-valuemax="100"
-                        :aria-valuenow="props.progress.get(file)"
+                        :aria-valuenow="progressOf(file)"
                         class="mt-1.5 h-1.5 w-full overflow-hidden rounded bg-default-100"
                     >
-                        <div class="h-full bg-primary transition-all duration-300 ease-in-out" :style="{ width: `${props.progress.get(file)}%` }"></div>
+                        <div class="h-full bg-primary transition-all duration-300 ease-in-out" :style="{ width: `${progressOf(file)}%` }"></div>
                     </div>
                 </div>
 

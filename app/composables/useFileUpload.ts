@@ -1,0 +1,82 @@
+import type { UploadedFile } from '#shared/upload'
+
+// One request per file, so each has its own progress and can be cancelled.
+// XHR because `fetch` can't report upload progress
+function send(file: File, onProgress: (percent: number) => void) {
+    const xhr = new XMLHttpRequest()
+    const response = new Promise<UploadedFile>((resolve, reject) => {
+        xhr.upload.onprogress = (event) => {
+            // 100 is reserved for when the server has answered
+            if (event.lengthComputable) onProgress(Math.min(99, Math.round(event.loaded / event.total * 100)))
+        }
+        xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.response[0])
+            else reject(new Error(xhr.response?.message || 'Terjadi kesalahan pada server'))
+        }
+        xhr.onerror = () => reject(new Error('Koneksi ke server gagal'))
+        xhr.onabort = () => reject(new Error('Unggahan dibatalkan'))
+
+        xhr.open('POST', '/api/files')
+        xhr.responseType = 'json'
+        xhr.setRequestHeader('Accept', 'application/json')
+        // No Content-Type, the browser adds it with the boundary
+        const form = new FormData()
+        form.append('file', file)
+        xhr.send(form)
+    })
+
+    return { response, abort: () => xhr.abort() }
+}
+
+// Keeps the server in step with a list of files: uploads the new ones, cancels the removed ones
+export function useFileUpload(files: Ref<File[]>, options: {
+    enabled: () => boolean
+    onUploaded: (file: File, uploaded: UploadedFile) => void
+    onFailed: (file: File, message: string) => void
+}) {
+    const progress = shallowReactive(new Map<File, number>())
+    // Also holds finished uploads, so a file is never sent twice
+    const uploads = new Map<File, () => void>()
+
+    function forget(file: File) {
+        const abort = uploads.get(file)
+        uploads.delete(file)
+        progress.delete(file)
+        abort?.()
+    }
+
+    function start(file: File) {
+        const request = send(file, (percent) => {
+            if (uploads.get(file) === request.abort) progress.set(file, percent)
+        })
+        uploads.set(file, request.abort)
+        progress.set(file, 0)
+
+        // A removed file's request is no longer the current one, its outcome is ignored
+        request.response.then((uploaded) => {
+            if (uploads.get(file) !== request.abort) return
+            progress.set(file, 100)
+            options.onUploaded(file, uploaded)
+        }, (error: Error) => {
+            if (uploads.get(file) !== request.abort) return
+            forget(file)
+            options.onFailed(file, error.message)
+        })
+    }
+
+    function sync(current: File[]) {
+        for (const file of uploads.keys()) {
+            if (!current.includes(file)) forget(file)
+        }
+        for (const file of current) {
+            if (!uploads.has(file)) start(file)
+        }
+    }
+
+    onMounted(() => {
+        if (options.enabled()) watch(files, sync, { immediate: true, deep: true })
+    })
+    onBeforeUnmount(() => sync([]))
+
+    return { progress }
+}
