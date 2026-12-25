@@ -19,4 +19,8 @@ export default class StorageService {
 	public async get(path: string): Promise<File | null> {
 		return await this.driver.get(path);
 	}
+
+	public async delete(filename: string, dir?: string): Promise<void> {
+		await this.driver.delete(filename, dir);
+	}
 }
