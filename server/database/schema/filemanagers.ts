@@ -16,5 +16,5 @@ export const fileManagers = pgTable("filemanagers", {
 	index("idx_user_id_extension").on(table.userId, table.storage, table.extension)
 ])
 
-export const NewFileManager = fileManagers.$inferInsert
-export const FileManager = fileManagers.$inferSelect
+export type NewFileManager = typeof fileManagers.$inferInsert
+export type FileManager = typeof fileManagers.$inferSelect
