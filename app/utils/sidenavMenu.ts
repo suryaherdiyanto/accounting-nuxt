@@ -13,7 +13,7 @@ export const sidenavMenu: SidenavMenuItem[] = [
 
   { title: "Manajemen" },
   { label: "Produk", icon: 'iconify lucide--package', to: '#' },
-  { label: "Kategori", icon: 'iconify lucide--tags', to: '#' },
+  { label: "Kategori", icon: 'iconify lucide--tags', to: '/app/categories' },
   { label: "Customer", icon: 'iconify lucide--user', to: '#' },
   { label: "Vendor", icon: 'iconify lucide--users', to: '#' },
 
