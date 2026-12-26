@@ -1,17 +1,4 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
-export type TableColumn = {
-    key: string
-    label: string
-    // Only sortable columns emit `order`. Keep in sync with the repository's sortable columns.
-    sortable?: boolean
-    class?: string
-}
-
-export type TableOrder = {
-    column: string
-    direction: 'asc' | 'desc'
-}
-
 const props = withDefaults(defineProps<{
     columns: TableColumn[]
     rows: T[]

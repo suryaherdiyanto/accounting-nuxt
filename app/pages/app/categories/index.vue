@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { TableColumn } from '~/components/AppTable.vue'
 import type { CategoryFormData } from '~/components/forms/CategoryForm.vue'
 
 const config = useRuntimeConfig()
 useHead({ title: config.public.appName + ' - Kategori' })
 
-const PER_PAGE = 15
 const toast = useToast()
 
 const columns: TableColumn[] = [
@@ -16,19 +14,14 @@ const columns: TableColumn[] = [
 ]
 
 /* List, the state lives in the URL query */
-const { page, search, setSearch, clampPage } = useListQuery()
+const { listQuery, setSearch } = useListQuery()
 
 const { data, status, refresh } = await useFetch('/api/categories', {
     query: computed(() => ({
-        page: page.value,
-        per_page: PER_PAGE,
-        search: search.value || undefined,
+        page: listQuery.page,
+        per_page: listQuery.perPage,
+        search: listQuery.search,
     })),
-})
-
-// Client only, the URL can't be changed while server rendering
-onMounted(() => {
-    watch(data, (value) => { if (value) clampPage(value.totalPages) }, { immediate: true })
 })
 
 type Category = NonNullable<typeof data.value>['items'][number]
@@ -159,7 +152,7 @@ async function remove() {
             <AppTable
                 :columns="columns"
                 :rows="data?.items ?? []"
-                :search="search"
+                :search="listQuery?.search || undefined"
                 :loading="status === 'pending' && !data"
                 search-placeholder="Cari nama kategori..."
                 @search="setSearch"
@@ -175,7 +168,7 @@ async function remove() {
                 </template>
             </AppTable>
 
-            <AppPagination v-model:page="page" :total="data?.total ?? 0" :total-pages="data?.totalPages ?? 0" :per-page="PER_PAGE" />
+            <AppPagination v-model:page="listQuery.page" :total="data?.total ?? 0" :total-pages="data?.totalPages ?? 0" :per-page="listQuery.perPage" />
         </div>
     </AppCard>
 

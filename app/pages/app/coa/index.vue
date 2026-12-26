@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { TableColumn } from '~/components/AppTable.vue'
 import type { CoaFormData } from '~/components/forms/CoaForm.vue'
 
 const config = useRuntimeConfig()
 useHead({ title: config.public.appName + ' - Lis Akun' })
 
-const PER_PAGE = 15
 const toast = useToast()
 
 const columns: TableColumn[] = [
@@ -18,23 +16,16 @@ const columns: TableColumn[] = [
 ]
 
 /* List, the state lives in the URL query */
-const { page, search, order, setSearch, setOrder, clampPage } = useListQuery(
-    columns.filter(column => column.sortable).map(column => column.key),
-)
+const { listQuery, setSearch, setOrder } = useListQuery()
 
 const { data, status, refresh } = await useFetch('/api/coa', {
     query: computed(() => ({
-        page: page.value,
-        per_page: PER_PAGE,
-        search: search.value || undefined,
-        sort: order.value?.column,
-        order: order.value?.direction,
+        page: listQuery.page,
+        per_page: listQuery.perPage,
+        search: listQuery.search,
+        sort: listQuery.sort?.column,
+        order: listQuery.sort?.direction,
     })),
-})
-
-// Client only, the URL can't be changed while server rendering
-onMounted(() => {
-    watch(data, (value) => { if (value) clampPage(value.totalPages) }, { immediate: true })
 })
 
 type Coa = NonNullable<typeof data.value>['items'][number]
@@ -165,8 +156,8 @@ async function remove() {
             <AppTable
                 :columns="columns"
                 :rows="data?.items ?? []"
-                :search="search"
-                :order="order"
+                :search="listQuery?.search || undefined"
+                :order="listQuery?.sort || null"
                 :loading="status === 'pending' && !data"
                 search-placeholder="Cari nama akun..."
                 @search="setSearch"
@@ -189,7 +180,7 @@ async function remove() {
                 </template>
             </AppTable>
 
-            <AppPagination v-model:page="page" :total="data?.total ?? 0" :total-pages="data?.totalPages ?? 0" :per-page="PER_PAGE" />
+            <AppPagination v-model:page="listQuery.page" :total="data?.total ?? 0" :total-pages="data?.totalPages ?? 0" :per-page="listQuery.perPage" />
         </div>
     </AppCard>
 
