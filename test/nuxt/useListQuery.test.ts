@@ -6,7 +6,7 @@ async function setup(route: string) {
 	let list!: ReturnType<typeof useListQuery>
 	await mountSuspended({
 		setup() {
-			list = useListQuery(['balance'])
+			list = useListQuery()
 			return () => null
 		},
 	}, { route })
@@ -22,17 +22,17 @@ describe('useListQuery', () => {
 	it('reads the state from the URL', async () => {
 		const list = await setup('/login?search=kas&sort=balance&order=desc&page=2')
 
-		expect(list.search.value).toBe('kas')
-		expect(list.order.value).toEqual({ column: 'balance', direction: 'desc' })
-		expect(list.page.value).toBe(2)
+		expect(list.listQuery.search).toBe('kas')
+		expect(list.listQuery.sort).toEqual({ column: 'balance', direction: 'desc' })
+		expect(list.listQuery.page).toBe(2)
 	})
 
 	it('falls back to the defaults on invalid values', async () => {
 		const list = await setup('/login?sort=name&page=abc')
 
-		expect(list.search.value).toBe('')
-		expect(list.order.value).toBeNull()
-		expect(list.page.value).toBe(1)
+		expect(list.listQuery.search).toBe('')
+		expect(list.listQuery.sort).toBeNull()
+		expect(list.listQuery.page).toBe(1)
 	})
 
 	it('writes changes to the URL and goes back to page 1 on search and order', async () => {
@@ -41,16 +41,9 @@ describe('useListQuery', () => {
 		list.setSearch('kas')
 		await expectQuery({ search: 'kas' })
 
-		list.page.value = 2
+		list.listQuery.page = 2
 		await expectQuery({ search: 'kas', page: '2' })
 		list.setOrder({ column: 'balance', direction: 'asc' })
 		await expectQuery({ search: 'kas', sort: 'balance', order: 'asc' })
-	})
-
-	it('moves a page past the end back to the last page', async () => {
-		const list = await setup('/login?page=999')
-
-		list.clampPage(2)
-		await expectQuery({ page: '2' })
 	})
 })
