@@ -5,7 +5,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import countryService, { initialCountries } from "../../server/services/country.service"
 import { db } from "../../server/database";
-import { country as countries } from "../../server/database/schema";
+import { countries } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 
 
@@ -33,7 +33,7 @@ describe("Country Service", () => {
         it("should insert every country from the json source", async () => {
             expect(await countryService.seed()).toBe(initialCountries.length)
 
-            const result = await db.query.country.findFirst({ where: { code_iso: "ID" } })
+            const result = await db.query.countries.findFirst({ where: { code_iso: "ID" } })
 
             expect(result?.name).toBe("Indonesia")
             expect(await db.$count(countries)).toBe(initialCountries.length)
