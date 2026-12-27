@@ -5,6 +5,7 @@ const config = useRuntimeConfig()
 useHead({ title: config.public.appName + ' - Lis Akun' })
 
 const toast = useToast()
+const { $csrfFetch } = useNuxtApp()
 
 const columns: TableColumn[] = [
     { key: 'code', label: 'Kode' },
@@ -40,7 +41,7 @@ async function fetchCoa(row: Coa): Promise<Coa | null> {
     try {
         return await $fetch<Coa>(`/api/coa/${row.id}`)
     } catch (error: any) {
-        toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        toast.error(getErrorMessage(error))
         // e.g. the record was deleted elsewhere
         await refresh()
         return null
@@ -92,9 +93,9 @@ async function save() {
 
     try {
         if (editingId.value === null) {
-            await $fetch('/api/coa', { method: 'POST', body: form.value })
+            await $csrfFetch('/api/coa', { method: 'POST', body: form.value })
         } else {
-            await $fetch(`/api/coa/${editingId.value}`, { method: 'PUT', body: form.value })
+            await $csrfFetch(`/api/coa/${editingId.value}`, { method: 'PUT', body: form.value })
         }
 
         toast.success(editingId.value === null ? 'Akun berhasil ditambahkan' : 'Akun berhasil diperbarui')
@@ -103,7 +104,7 @@ async function save() {
     } catch (error: any) {
         const errors = error?.data?.data?.errors
         if (errors) formErrors.value = errors
-        else toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        else toast.error(getErrorMessage(error))
     } finally {
         saving.value = false
     }
@@ -126,14 +127,14 @@ async function remove() {
     removing.value = true
 
     try {
-        await $fetch(`/api/coa/${deleting.value.id}`, { method: 'DELETE' })
+        await $csrfFetch(`/api/coa/${deleting.value.id}`, { method: 'DELETE' })
         toast.success('Akun berhasil dihapus')
         deleting.value = null
 
         // If this was the last row of the last page, clampPage steps back
         await refresh()
     } catch (error: any) {
-        toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        toast.error(getErrorMessage(error))
     } finally {
         removing.value = false
     }

@@ -100,7 +100,8 @@ describe('AppFileUpload', () => {
 			aborted = false
 
 			open(_method: string, url: string) { this.url = url }
-			setRequestHeader() {}
+			headers: Record<string, string> = {}
+			setRequestHeader(name: string, value: string) { this.headers[name] = value }
 			send(body: FormData) {
 				this.body = body
 				FakeXhr.requests.push(this)
@@ -125,6 +126,17 @@ describe('AppFileUpload', () => {
 			vi.stubGlobal('XMLHttpRequest', FakeXhr)
 		})
 		afterEach(() => vi.unstubAllGlobals())
+
+		it('sends the CSRF token of the page', async () => {
+			const meta = Object.assign(document.createElement('meta'), { name: 'csrf-token', content: 'token-123' })
+			document.head.append(meta)
+			const { drop } = await mount({ autoUpload: true })
+
+			await drop(file('a.pdf'))
+
+			expect(FakeXhr.requests[0]!.headers['csrf-token']).toBe('token-123')
+			meta.remove()
+		})
 
 		it('uploads each added file once and shows its progress', async () => {
 			const { wrapper, drop } = await mount({ autoUpload: true, multiple: true })

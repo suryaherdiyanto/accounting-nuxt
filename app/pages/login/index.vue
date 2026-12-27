@@ -4,16 +4,17 @@ const errorMessage = ref('')
 const loading = ref(false)
 const { fetch: refreshSession } = useUserSession()
 const toast = useToast()
+const { $csrfFetch } = useNuxtApp()
 
 async function login() {
     errorMessage.value = ''
     loading.value = true
     try {
-        await $fetch('/api/auth/login', { method: 'POST', body: { email: email.value } })
+        await $csrfFetch('/api/auth/login', { method: 'POST', body: { email: email.value } })
         await refreshSession()
         await navigateTo('/app/dashboard')
     } catch (e: any) {
-        toast.error(e?.data?.message || 'Terjadi kesalahan, silakan coba lagi.')
+        toast.error(getErrorMessage(e))
     } finally {
         loading.value = false
     }

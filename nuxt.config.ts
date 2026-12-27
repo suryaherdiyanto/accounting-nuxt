@@ -2,7 +2,11 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/google-fonts', 'nuxt-auth-utils', '@nuxt/test-utils/module'],
+  modules: ['@nuxtjs/google-fonts', 'nuxt-auth-utils', 'nuxt-csurf', '@nuxt/test-utils/module'],
+  csurf: {
+    // DELETE isn't protected by default
+    methodsToProtect: ['POST', 'PUT', 'PATCH', 'DELETE'],
+  },
   runtimeConfig: {
     public: {
       appName: process.env.APP_NAME

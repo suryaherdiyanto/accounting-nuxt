@@ -6,6 +6,7 @@ import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { fetch, setup } from '@nuxt/test-utils/e2e'
 import { dropTablesAndTypes } from '../../server/utils/migration'
+import { csrfHeaders } from './csrf'
 
 // The server reads PG_*; point it at the test database before it is built/started.
 process.env.PG_HOST = process.env.PG_TEST_HOST
@@ -25,12 +26,15 @@ const pool = new Pool({
 
 await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)) })
 
-const login = (body: unknown) =>
-  fetch('/api/auth/login', {
+const login = async (body: unknown) => {
+  const csrf = await csrfHeaders()
+
+  return fetch('/api/auth/login', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { ...csrf, 'content-type': 'application/json' },
     body: JSON.stringify(body),
   })
+}
 
 describe('login', () => {
   beforeAll(async () => {

@@ -17,11 +17,13 @@ const notificationTabs = [
 ]
 const activeNotificationTab = ref('semua')
 
-const { user, clear } = useUserSession()
+const { user, fetch: refreshSession } = useUserSession()
+const { $csrfFetch } = useNuxtApp()
 
 async function logout() {
-    await $fetch('/api/auth/logout', { method: 'POST' })
-    await clear()
+    await $csrfFetch('/api/auth/logout', { method: 'POST' })
+    // Not `clear()`, its DELETE request is sent without the CSRF token
+    await refreshSession()
     await navigateTo('/login')
 }
 

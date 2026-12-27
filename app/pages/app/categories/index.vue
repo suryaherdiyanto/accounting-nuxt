@@ -5,6 +5,7 @@ const config = useRuntimeConfig()
 useHead({ title: config.public.appName + ' - Kategori' })
 
 const toast = useToast()
+const { $csrfFetch } = useNuxtApp()
 
 const columns: TableColumn[] = [
     { key: 'name', label: 'Nama Kategori' },
@@ -36,7 +37,7 @@ async function fetchCategory(row: Category): Promise<Category | null> {
     try {
         return await $fetch<Category>(`/api/categories/${row.id}`)
     } catch (error: any) {
-        toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        toast.error(getErrorMessage(error))
         // e.g. the record was deleted elsewhere
         await refresh()
         return null
@@ -88,9 +89,9 @@ async function save() {
 
     try {
         if (editingId.value === null) {
-            await $fetch('/api/categories', { method: 'POST', body: form.value })
+            await $csrfFetch('/api/categories', { method: 'POST', body: form.value })
         } else {
-            await $fetch(`/api/categories/${editingId.value}`, { method: 'PUT', body: form.value })
+            await $csrfFetch(`/api/categories/${editingId.value}`, { method: 'PUT', body: form.value })
         }
 
         toast.success(editingId.value === null ? 'Kategori berhasil ditambahkan' : 'Kategori berhasil diperbarui')
@@ -99,7 +100,7 @@ async function save() {
     } catch (error: any) {
         const errors = error?.data?.data?.errors
         if (errors) formErrors.value = errors
-        else toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        else toast.error(getErrorMessage(error))
     } finally {
         saving.value = false
     }
@@ -122,14 +123,14 @@ async function remove() {
     removing.value = true
 
     try {
-        await $fetch(`/api/categories/${deleting.value.id}`, { method: 'DELETE' })
+        await $csrfFetch(`/api/categories/${deleting.value.id}`, { method: 'DELETE' })
         toast.success('Kategori berhasil dihapus')
         deleting.value = null
 
         // If this was the last row of the last page, clampPage steps back
         await refresh()
     } catch (error: any) {
-        toast.error(error?.data?.message ?? 'Terjadi kesalahan, silakan coba lagi')
+        toast.error(getErrorMessage(error))
     } finally {
         removing.value = false
     }

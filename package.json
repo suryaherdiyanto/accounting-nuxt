@@ -24,6 +24,7 @@
     "hashids": "^2.3.0",
     "nuxt": "^4.6.2",
     "nuxt-auth-utils": "^0.5.32",
+    "nuxt-csurf": "^1.7.0",
     "pg": "^8.23.1",
     "preline": "^4.2.0",
     "typescript": "^7.0.2",

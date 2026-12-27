@@ -11,7 +11,7 @@ function send(file: File, onProgress: (percent: number) => void) {
         }
         xhr.onload = () => {
             if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.response[0])
-            else reject(new Error(xhr.response?.message || 'Terjadi kesalahan pada server'))
+            else reject(new Error(getErrorMessage({ statusCode: xhr.status, data: xhr.response }, 'Terjadi kesalahan pada server')))
         }
         xhr.onerror = () => reject(new Error('Koneksi ke server gagal'))
         xhr.onabort = () => reject(new Error('Unggahan dibatalkan'))
@@ -19,6 +19,9 @@ function send(file: File, onProgress: (percent: number) => void) {
         xhr.open('POST', '/api/files')
         xhr.responseType = 'json'
         xhr.setRequestHeader('Accept', 'application/json')
+        // XHR isn't covered by `$csrfFetch`
+        const { csrf, headerName } = useCsrf()
+        if (csrf) xhr.setRequestHeader(headerName, csrf)
         // No Content-Type, the browser adds it with the boundary
         const form = new FormData()
         form.append('file', file)
