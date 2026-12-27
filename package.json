@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare",
     "key:generate": "node ./scripts/key-generate.js",
     "db:seed": "jiti ./scripts/seed.js",
+    "db:seed:reference": "jiti ./scripts/seed-reference.js",
     "db:drop": "node ./scripts/db-drop.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
