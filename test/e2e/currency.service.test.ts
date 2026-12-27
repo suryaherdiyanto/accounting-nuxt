@@ -5,7 +5,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import currencyService, { initialCurrencies } from "../../server/services/currency.service"
 import { db } from "../../server/database";
-import { currency as currencies } from "../../server/database/schema";
+import { currencies } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 
 
@@ -33,7 +33,7 @@ describe("Currency Service", () => {
         it("should insert every currency using the native symbol", async () => {
             expect(await currencyService.seed()).toBe(initialCurrencies.length)
 
-            const result = await db.query.currency.findFirst({ where: { code: "CAD" } })
+            const result = await db.query.currencies.findFirst({ where: { code: "CAD" } })
 
             expect(result?.name).toBe("Canadian Dollar")
             expect(result?.symbol).toBe("$")
