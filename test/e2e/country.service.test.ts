@@ -1,0 +1,60 @@
+import "dotenv/config"
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator"
+import { Pool } from "pg";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import countryService, { initialCountries } from "../../server/services/country.service"
+import { db } from "../../server/database";
+import { country as countries } from "../../server/database/schema";
+import { dropTablesAndTypes } from "../../server/utils/migration";
+
+
+const pool = new Pool({
+  host: process.env.PG_TEST_HOST,
+  port: Number(process.env.PG_TEST_PORT),
+  user: process.env.PG_TEST_USER,
+  password: process.env.PG_TEST_PASSWORD,
+  database: process.env.PG_TEST_DB,
+})
+
+describe("Country Service", () => {
+    beforeAll(async () => {
+        await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations'})
+    })
+    beforeEach(async () => {
+        await db.delete(countries)
+    })
+    afterAll(async () => {
+        await dropTablesAndTypes(pool)
+        await pool.end()
+    })
+
+    describe("seed", () => {
+        it("should insert every country from the json source", async () => {
+            expect(await countryService.seed()).toBe(initialCountries.length)
+
+            const result = await db.query.country.findFirst({ where: { code_iso: "ID" } })
+
+            expect(result?.name).toBe("Indonesia")
+            expect(await db.$count(countries)).toBe(initialCountries.length)
+        })
+        it("should not insert duplicates when run again", async () => {
+            await countryService.seed()
+
+            expect(await countryService.seed()).toBe(0)
+            expect(await db.$count(countries)).toBe(initialCountries.length)
+        })
+        it("should only insert the missing countries", async () => {
+            await countryService.seed(initialCountries.slice(0, 2))
+
+            expect(await countryService.seed()).toBe(initialCountries.length - 2)
+            expect(await db.$count(countries)).toBe(initialCountries.length)
+        })
+        it("should insert nothing when one of the rows is invalid", async () => {
+            const data = [{ name: "Indonesia", code_iso: "ID" }, { name: "Invalid", code_iso: "TOOLONG" }]
+
+            await expect(countryService.seed(data)).rejects.toThrow()
+            expect(await db.$count(countries)).toBe(0)
+        })
+    })
+})
