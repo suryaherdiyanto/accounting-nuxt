@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { writeFileSync, readFileSync } from 'fs';
 
-const keys = ['NUXT_SESSION_PASSWORD', 'HASHID_SALT'];
+const keys = ['NUXT_SESSION_PASSWORD', 'NUXT_APP_SECRET', 'HASHID_SALT'];
 
 // Replaces the `KEY=` line, or appends it when the file doesn't have one yet
 function setEnv(content, key, value) {
