@@ -56,7 +56,7 @@ describe("Category Service", () => {
             expect(result.total).toBe(0)
             expect(result.items).toEqual([])
         })
-        it("should not return categories of other users", async () => {
+        it("should not return categories of other organizations", async () => {
             expect((await categoryService.paginate(2, 1, 15)).total).toBe(0)
         })
         it("should throw error when page or perPage is less than 1", async () => {
@@ -71,7 +71,7 @@ describe("Category Service", () => {
 
             expect(category.name).toBe("Alat Tulis & Café")
             expect(category.slug).toBe("alat-tulis-cafe")
-            expect(category.userId).toBe(1)
+            expect(category.organizationId).toBe(1)
         })
         it("should reject empty fields", async () => {
             const error = await categoryService.create(1, { name: "", description: "" }).catch(e => e)
@@ -128,10 +128,10 @@ describe("Category Service", () => {
         it("should not treat LIKE wildcards in the name as a duplicate", async () => {
             await expect(categoryService.create(1, { name: "J_sa", description: "x" })).resolves.toMatchObject({ slug: "j-sa" })
         })
-        it("should allow the same name for another user", async () => {
+        it("should allow the same name for another organization", async () => {
             const category = await categoryService.create(2, { name: "Jasa", description: "x" })
 
-            expect(category.userId).toBe(2)
+            expect(category.organizationId).toBe(2)
         })
     })
 
@@ -171,10 +171,10 @@ describe("Category Service", () => {
         it("should throw not found when the category does not exist", async () => {
             await expect(categoryService.update(1, 99999, { name: "X", description: "x" })).rejects.toBeInstanceOf(NotFoundError)
         })
-        it("should not update a category owned by another user", async () => {
+        it("should not update a category owned by another organization", async () => {
             await expect(categoryService.update(2, 1, { name: "Hijack", description: "x" })).rejects.toBeInstanceOf(NotFoundError)
 
-            expect((await categoryService.findByIdAndUserId(1, 1))?.name).toBe("Barang Dagang")
+            expect((await categoryService.findByIdAndOrganizationId(1, 1))?.name).toBe("Barang Dagang")
         })
     })
 
@@ -184,7 +184,7 @@ describe("Category Service", () => {
 
             await categoryService.remove(1, created.id)
 
-            expect(await categoryService.findByIdAndUserId(1, created.id)).toBeNull()
+            expect(await categoryService.findByIdAndOrganizationId(1, created.id)).toBeNull()
             await expect(categoryService.create(1, { name: "Hapus", description: "x" })).resolves.toBeDefined()
         })
         it("should keep the row and mark it as deleted", async () => {
@@ -209,10 +209,10 @@ describe("Category Service", () => {
         it("should throw not found when the category does not exist", async () => {
             await expect(categoryService.remove(1, 99999)).rejects.toBeInstanceOf(NotFoundError)
         })
-        it("should not delete a category owned by another user", async () => {
+        it("should not delete a category owned by another organization", async () => {
             await expect(categoryService.remove(2, 1)).rejects.toBeInstanceOf(NotFoundError)
 
-            expect(await categoryService.findByIdAndUserId(1, 1)).not.toBeNull()
+            expect(await categoryService.findByIdAndOrganizationId(1, 1)).not.toBeNull()
         })
     })
 })

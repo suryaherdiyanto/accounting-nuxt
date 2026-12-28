@@ -55,7 +55,7 @@ describe("File Service", () => {
 		it("should write the file and record it", async () => {
 			const file = await upload("Laporan Akhir.TXT", source("halo dunia"))
 
-			expect(file).toMatchObject({ userId: 1, filename: "Laporan Akhir.TXT", extension: "txt", size: 10, storage: "local" })
+			expect(file).toMatchObject({ organizationId: 1, filename: "Laporan Akhir.TXT", extension: "txt", size: 10, storage: "local" })
 			expect(await readFile(join(uploadPath, file.path), "utf8")).toBe("halo dunia")
 		})
 		it("should keep a file arriving in many chunks intact", async () => {

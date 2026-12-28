@@ -1,10 +1,10 @@
 import { querySchema } from '~~/server/schemas/coa'
 import coaService from '~~/server/services/coa.service'
-import { requireUserId } from '~~/server/utils/auth'
+import { requireOrganizationId } from '~~/server/utils/organization'
 import { toCoaResponse } from '~~/server/utils/responses/coa'
 
 export default defineEventHandler(async (event) => {
-	const userId = await requireUserId(event)
+	const organizationId = await requireOrganizationId(event)
 
 	const parsed = querySchema.safeParse(getQuery(event))
 	if (!parsed.success) {
@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
 
 	const { page, per_page, search, sort, order } = parsed.data
 
-	const result = await coaService.paginate(userId, page, per_page, {
+	const result = await coaService.paginate(organizationId, page, per_page, {
 		search,
 		sort: sort ? { column: sort, direction: order } : undefined,
 	})

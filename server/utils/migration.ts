@@ -6,6 +6,7 @@ export const dropTablesAndTypes = async (pool: Pool) => {
     await pool.query('DROP TABLE IF EXISTS categories CASCADE')
     await pool.query('DROP TABLE IF EXISTS countries CASCADE')
     await pool.query('DROP TABLE IF EXISTS currencies CASCADE')
+    await pool.query('DROP TABLE IF EXISTS users_organizations CASCADE')
     await pool.query('DROP TABLE IF EXISTS organizations CASCADE')
     await pool.query('DROP TABLE IF EXISTS business_sectors CASCADE')
     await pool.query('DROP TABLE IF EXISTS timezones CASCADE')

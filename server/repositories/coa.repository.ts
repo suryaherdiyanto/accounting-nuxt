@@ -45,12 +45,12 @@ const findById = async (id: number): Promise<ChartOfAccount | null> => {
     return coa || null
 }
 
-// Scoped to the owner and ignores soft-deleted rows
-const findByIdAndUserId = async (userId: number, id: number): Promise<ChartOfAccount | null> => {
+// Scoped to the organization and ignores soft-deleted rows
+const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<ChartOfAccount | null> => {
     const coa = await db.query.chartOfAccounts.findFirst({
         where: {
             id: id,
-            user_id: userId,
+            organization_id: organizationId,
             deleted_at: { isNull: true }
         }
     })
@@ -62,10 +62,10 @@ const countAll = async (): Promise<number> => {
 	return await db.$count(chartOfAccounts)
 }
 
-const findByName = async (userId: number, name: string): Promise<ChartOfAccount | null> => {
+const findByName = async (organizationId: number, name: string): Promise<ChartOfAccount | null> => {
     const coa = await db.query.chartOfAccounts.findFirst({
         where: {
-            user_id: userId,
+            organization_id: organizationId,
             name: name
         }
     })
@@ -73,10 +73,10 @@ const findByName = async (userId: number, name: string): Promise<ChartOfAccount 
     return coa || null
 }
 
-const getByUserId = async (userId: number, limit?: number, offset?: number): Promise<ChartOfAccount[]> => {
+const getByOrganizationId = async (organizationId: number, limit?: number, offset?: number): Promise<ChartOfAccount[]> => {
     return await db.query.chartOfAccounts.findMany({
         where: {
-            user_id: userId,
+            organization_id: organizationId,
             deleted_at: { isNull: true }
         },
         limit: limit,
@@ -87,10 +87,10 @@ const getByUserId = async (userId: number, limit?: number, offset?: number): Pro
     })
 }
 
-const findByCode = async (userId: number, code: string): Promise<ChartOfAccount | null> => {
+const findByCode = async (organizationId: number, code: string): Promise<ChartOfAccount | null> => {
     const coa = await db.query.chartOfAccounts.findFirst({
         where: {
-            user_id: userId,
+            organization_id: organizationId,
             code: code
         }
     })
@@ -98,7 +98,7 @@ const findByCode = async (userId: number, code: string): Promise<ChartOfAccount 
     return coa || null
 }
 
-const query = async (userId: number, query: ChartOfAccountQuery): Promise<ChartOfAccount[]> => {
+const query = async (organizationId: number, query: ChartOfAccountQuery): Promise<ChartOfAccount[]> => {
 	const orderClauses = Object.entries(query.sort || {}).map(([column, order]) => ({
 		column,
 		order: order
@@ -108,7 +108,7 @@ const query = async (userId: number, query: ChartOfAccountQuery): Promise<ChartO
 
 	return await db.select().from(chartOfAccounts).where(
 						and(
-							eq(chartOfAccounts.user_id, userId),
+							eq(chartOfAccounts.organization_id, organizationId),
 							isNull(chartOfAccounts.deleted_at),
 							...conditions,
 							ilike (
@@ -122,12 +122,12 @@ const query = async (userId: number, query: ChartOfAccountQuery): Promise<ChartO
 					.orderBy(...orders, asc(chartOfAccounts.id))
 }
 
-const countQuery = async (userId: number, query: ChartOfAccountQuery): Promise<number> => {
+const countQuery = async (organizationId: number, query: ChartOfAccountQuery): Promise<number> => {
 	const conditions = query.filter ? Object.entries(query.filter).map(([column, value]) => eq(chartOfAccounts[column as keyof ChartOfAccount], value)) : []
 
 	return await db.$count(chartOfAccounts, 
 					and(
-						eq(chartOfAccounts.user_id, userId),
+						eq(chartOfAccounts.organization_id, organizationId),
 						isNull(chartOfAccounts.deleted_at),
 						...conditions,
 						ilike (
@@ -137,14 +137,14 @@ const countQuery = async (userId: number, query: ChartOfAccountQuery): Promise<n
 			)
 }
 
-const countByUserId = async (userId: number): Promise<number> => {
-    return await db.$count(chartOfAccounts, and(eq(chartOfAccounts.user_id, userId), isNull(chartOfAccounts.deleted_at)))
+const countByOrganizationId = async (organizationId: number): Promise<number> => {
+    return await db.$count(chartOfAccounts, and(eq(chartOfAccounts.organization_id, organizationId), isNull(chartOfAccounts.deleted_at)))
 }
 
-// user_id comes from the `userId` argument, so callers don't pass it in the data
-const create = async (userId: number, data: Omit<NewChartOfAccount, "user_id">): Promise<ChartOfAccount | null> => {
+// organization_id comes from the `organizationId` argument, so callers don't pass it in the data
+const create = async (organizationId: number, data: Omit<NewChartOfAccount, "organization_id">): Promise<ChartOfAccount | null> => {
     const result = await db.insert(chartOfAccounts).values({
-        user_id: userId,
+        organization_id: organizationId,
         name: data.name,
         code: data.code,
         account_type: data.account_type,
@@ -156,12 +156,12 @@ const create = async (userId: number, data: Omit<NewChartOfAccount, "user_id">):
 
 type UpdateChartOfAccount = Partial<Pick<NewChartOfAccount, "name" | "code" | "account_type">>
 
-const update = async (userId: number, id: number, data: UpdateChartOfAccount): Promise<ChartOfAccount | null> => {
+const update = async (organizationId: number, id: number, data: UpdateChartOfAccount): Promise<ChartOfAccount | null> => {
     const result = await db.update(chartOfAccounts)
         .set({ ...data, updated_at: new Date() })
         .where(and(
             eq(chartOfAccounts.id, id),
-            eq(chartOfAccounts.user_id, userId),
+            eq(chartOfAccounts.organization_id, organizationId),
             isNull(chartOfAccounts.deleted_at)
         ))
         .returning()
@@ -170,12 +170,12 @@ const update = async (userId: number, id: number, data: UpdateChartOfAccount): P
 }
 
 // Soft delete, the row stays for the audit trail
-const softDelete = async (userId: number, id: number): Promise<boolean> => {
+const softDelete = async (organizationId: number, id: number): Promise<boolean> => {
     const result = await db.update(chartOfAccounts)
         .set({ deleted_at: new Date() })
         .where(and(
             eq(chartOfAccounts.id, id),
-            eq(chartOfAccounts.user_id, userId),
+            eq(chartOfAccounts.organization_id, organizationId),
             isNull(chartOfAccounts.deleted_at)
         ))
         .returning({ id: chartOfAccounts.id })
@@ -183,10 +183,10 @@ const softDelete = async (userId: number, id: number): Promise<boolean> => {
     return result.length > 0
 }
 
-const createMany = async (userId: number, data: Omit<NewChartOfAccount, "user_id">[]) => {
+const createMany = async (organizationId: number, data: Omit<NewChartOfAccount, "organization_id">[]) => {
     await db.insert(chartOfAccounts).values(
         data.map(item => ({
-            user_id: userId,
+            organization_id: organizationId,
             name: item.name,
             code: item.code,
             account_type: item.account_type,
@@ -197,12 +197,12 @@ const createMany = async (userId: number, data: Omit<NewChartOfAccount, "user_id
 
 export default {
     findById,
-    findByIdAndUserId,
+    findByIdAndOrganizationId,
     update,
     softDelete,
     findByName,
-    getByUserId,
-    countByUserId,
+    getByOrganizationId,
+    countByOrganizationId,
     findByCode,
     create,
     createMany,

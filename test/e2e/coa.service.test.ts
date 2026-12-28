@@ -19,7 +19,7 @@ const pool = new Pool({
   password: process.env.PG_TEST_PASSWORD,
   database: process.env.PG_TEST_DB,
 })
-const initialAccounts = initialChartOfAccounts.map(account => ({ ...account, user_id: 1 }))
+const initialAccounts = initialChartOfAccounts.map(account => ({ ...account, organization_id: 1 }))
 
 describe("Chart of Account Service", () => {
     beforeAll(async () => {
@@ -82,7 +82,7 @@ describe("Chart of Account Service", () => {
 			expect(result.total).toBe(0)
 			expect(result.items).toEqual([])
 		})
-		it("should not return accounts of other users", async () => {
+		it("should not return accounts of other organizations", async () => {
 			const result = await coaService.paginate(2, 1, 15)
 
 			expect(result.total).toBe(0)
@@ -107,7 +107,7 @@ describe("Chart of Account Service", () => {
 
 			expect(coa.id).toBeDefined()
 			expect(coa.code).toBe("6000")
-			expect(coa.user_id).toBe(1)
+			expect(coa.organization_id).toBe(1)
 			expect(coa.balance).toBe(0)
 		})
 		it("should reject empty or invalid fields", async () => {
@@ -127,17 +127,17 @@ describe("Chart of Account Service", () => {
 			await expect(coaService.create(1, {})).rejects.toBeInstanceOf(ValidationError)
 			await expect(coaService.create(1, null)).rejects.toBeInstanceOf(ValidationError)
 		})
-		it("should reject duplicate code for the same user", async () => {
+		it("should reject duplicate code for the same organization", async () => {
 			const error = await coaService.create(1, { code: "1000", name: "Kas Kecil", account_type: "Assets" }).catch(e => e)
 
 			expect(error).toBeInstanceOf(ValidationError)
 			expect(error.errors.code).toBe("Kode akun sudah digunakan")
 		})
-		it("should allow the same code for another user", async () => {
+		it("should allow the same code for another organization", async () => {
 			await db.insert(users).values({ email: "other@example.com" })
 			const coa = await coaService.create(2, { code: "1000", name: "Kas", account_type: "Assets" })
 
-			expect(coa.user_id).toBe(2)
+			expect(coa.organization_id).toBe(2)
 		})
 	})
 
@@ -169,10 +169,10 @@ describe("Chart of Account Service", () => {
 		it("should throw not found when the account does not exist", async () => {
 			await expect(coaService.update(1, 99999, { code: "7000", name: "X", account_type: "Assets" })).rejects.toBeInstanceOf(NotFoundError)
 		})
-		it("should not update an account owned by another user", async () => {
+		it("should not update an account owned by another organization", async () => {
 			await expect(coaService.update(2, 1, { code: "7001", name: "Hijack", account_type: "Assets" })).rejects.toBeInstanceOf(NotFoundError)
 
-			expect((await coaService.findByIdAndUserId(1, 1))?.name).toBe("Kas")
+			expect((await coaService.findByIdAndOrganizationId(1, 1))?.name).toBe("Kas")
 		})
 	})
 
@@ -183,7 +183,7 @@ describe("Chart of Account Service", () => {
 
 			await coaService.remove(1, coa.id)
 
-			expect(await coaService.findByIdAndUserId(1, coa.id)).toBeNull()
+			expect(await coaService.findByIdAndOrganizationId(1, coa.id)).toBeNull()
 			expect((await coaService.paginate(1, 1, 5)).total).toBe(before - 1)
 			expect((await coaService.paginate(1, 1, 5, { search: "Beban Hapus" })).total).toBe(0)
 		})
@@ -196,10 +196,10 @@ describe("Chart of Account Service", () => {
 		it("should throw not found when the account does not exist", async () => {
 			await expect(coaService.remove(1, 99999)).rejects.toBeInstanceOf(NotFoundError)
 		})
-		it("should not delete an account owned by another user", async () => {
+		it("should not delete an account owned by another organization", async () => {
 			await expect(coaService.remove(2, 1)).rejects.toBeInstanceOf(NotFoundError)
 
-			expect(await coaService.findByIdAndUserId(1, 1)).not.toBeNull()
+			expect(await coaService.findByIdAndOrganizationId(1, 1)).not.toBeNull()
 		})
 	})
 })

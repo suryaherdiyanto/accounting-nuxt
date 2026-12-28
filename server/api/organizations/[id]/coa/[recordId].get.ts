@@ -1,13 +1,13 @@
 import coaService from '~~/server/services/coa.service'
-import { requireUserId } from '~~/server/utils/auth'
+import { requireOrganizationId } from '~~/server/utils/organization'
 import { toCoaResponse } from '~~/server/utils/responses/coa'
 import { decodeId } from '~~/server/utils/hashid'
 
 export default defineEventHandler(async (event) => {
-	const userId = await requireUserId(event)
-	const id = decodeId(getRouterParam(event, 'id'))
+	const organizationId = await requireOrganizationId(event)
+	const id = decodeId(getRouterParam(event, 'recordId'))
 
-	const coa = id !== null ? await coaService.findByIdAndUserId(userId, id) : null
+	const coa = id !== null ? await coaService.findByIdAndOrganizationId(organizationId, id) : null
 	if (!coa) {
 		throw createError({ statusCode: 404, message: 'Akun tidak ditemukan' })
 	}

@@ -9,11 +9,11 @@ export const fileManagers = pgTable("filemanagers", {
 	size: bigint("size", { mode: "number" }).notNull(), // Size in bytes
 	path: varchar("path").notNull(),
 	storage: storageEnum("storage").notNull(),
-	userId: bigint("user_id", { mode: "number" }).notNull(),
+	organizationId: bigint("organization_id", { mode: "number" }).notNull(),
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 	updatedAt: timestamp("updated_at").notNull().defaultNow(),
 }, (table) => [
-	index("idx_user_id_extension").on(table.userId, table.storage, table.extension)
+	index("idx_organization_id_extension").on(table.organizationId, table.storage, table.extension)
 ])
 
 export type NewFileManager = typeof fileManagers.$inferInsert

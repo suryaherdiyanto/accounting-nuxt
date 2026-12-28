@@ -22,9 +22,9 @@ const parseInput = (input: unknown): ChartOfAccountInput => {
     return result.data
 }
 
-// Includes soft-deleted accounts, the DB unique constraint on (user_id, code) still applies to them
-const assertCodeAvailable = async (userId: number, code: string, ignoreId?: number) => {
-    const existing = await coaRepo.findByCode(userId, code)
+// Includes soft-deleted accounts, the DB unique constraint on (organization_id, code) still applies to them
+const assertCodeAvailable = async (organizationId: number, code: string, ignoreId?: number) => {
+    const existing = await coaRepo.findByCode(organizationId, code)
 
     if (existing && existing.id !== ignoreId) {
         throw new ValidationError({ code: "Kode akun sudah digunakan" })
@@ -65,16 +65,16 @@ const findById = async (id: number) => {
     return await coaRepo.findById(id)
 }
 
-const findByName = async (userId: number, name: string) => {
-    return await coaRepo.findByName(userId, name)
+const findByName = async (organizationId: number, name: string) => {
+    return await coaRepo.findByName(organizationId, name)
 }
 
-const getByUserId = async (userId: number) => {
-    return await coaRepo.getByUserId(userId)
+const getByOrganizationId = async (organizationId: number) => {
+    return await coaRepo.getByOrganizationId(organizationId)
 }
 
-const countByUserId = async (userId: number) => {
-    return await coaRepo.countByUserId(userId)
+const countByOrganizationId = async (organizationId: number) => {
+    return await coaRepo.countByOrganizationId(organizationId)
 }
 
 type PaginateOptions = {
@@ -82,7 +82,7 @@ type PaginateOptions = {
     sort?: { column: string, direction: SortOrder }
 }
 
-const paginate = async (userId: number, page: number, perPage: number, options: PaginateOptions = {}): Promise<PaginatedResults<ChartOfAccount>> => {
+const paginate = async (organizationId: number, page: number, perPage: number, options: PaginateOptions = {}): Promise<PaginatedResults<ChartOfAccount>> => {
 	if (page < 1 || perPage < 1) {
 		throw new Error("page or perPage must be greater than 0")
 	}
@@ -101,9 +101,9 @@ const paginate = async (userId: number, page: number, perPage: number, options: 
         sort: sort ? { [sort.column]: sort.direction } : undefined,
 	}
 
-    const total = await coaRepo.countQuery(userId, query)
+    const total = await coaRepo.countQuery(organizationId, query)
 	const maxPage = Math.ceil(total / perPage)
-    const chartOfAccounts = await coaRepo.query(userId, query)
+    const chartOfAccounts = await coaRepo.query(organizationId, query)
 
     return {
         total: total,
@@ -115,44 +115,44 @@ const paginate = async (userId: number, page: number, perPage: number, options: 
     }
 }
 
-const findByIdAndUserId = async (userId: number, id: number) => {
-    return await coaRepo.findByIdAndUserId(userId, id)
+const findByIdAndOrganizationId = async (organizationId: number, id: number) => {
+    return await coaRepo.findByIdAndOrganizationId(organizationId, id)
 }
 
-const create = async (userId: number, input: unknown): Promise<ChartOfAccount> => {
+const create = async (organizationId: number, input: unknown): Promise<ChartOfAccount> => {
     const data = parseInput(input)
-    await assertCodeAvailable(userId, data.code)
+    await assertCodeAvailable(organizationId, data.code)
 
-    const coa = await coaRepo.create(userId, data)
+    const coa = await coaRepo.create(organizationId, data)
     if (!coa) throw new Error("Gagal menyimpan akun")
 
     return coa
 }
 
-const update = async (userId: number, id: number, input: unknown): Promise<ChartOfAccount> => {
+const update = async (organizationId: number, id: number, input: unknown): Promise<ChartOfAccount> => {
     const data = parseInput(input)
 
-    if (!await coaRepo.findByIdAndUserId(userId, id)) throw new NotFoundError("Akun tidak ditemukan")
-    await assertCodeAvailable(userId, data.code, id)
+    if (!await coaRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("Akun tidak ditemukan")
+    await assertCodeAvailable(organizationId, data.code, id)
 
-    const coa = await coaRepo.update(userId, id, data)
+    const coa = await coaRepo.update(organizationId, id, data)
     if (!coa) throw new NotFoundError("Akun tidak ditemukan")
 
     return coa
 }
 
-const remove = async (userId: number, id: number): Promise<void> => {
-    if (!await coaRepo.softDelete(userId, id)) throw new NotFoundError("Akun tidak ditemukan")
+const remove = async (organizationId: number, id: number): Promise<void> => {
+    if (!await coaRepo.softDelete(organizationId, id)) throw new NotFoundError("Akun tidak ditemukan")
 }
 
 export default {
     initialChartOfAccounts,
     findById,
     findByName,
-    getByUserId,
-    countByUserId,
+    getByOrganizationId,
+    countByOrganizationId,
     paginate,
-    findByIdAndUserId,
+    findByIdAndOrganizationId,
     create,
     update,
     remove

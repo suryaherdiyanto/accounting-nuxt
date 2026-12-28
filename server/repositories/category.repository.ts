@@ -12,12 +12,12 @@ export type CategoryQuery = {
     offset: number
 }
 
-// Scoped to the owner and ignores soft-deleted rows
-const findByIdAndUserId = async (userId: number, id: number): Promise<Category | null> => {
+// Scoped to the organization and ignores soft-deleted rows
+const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<Category | null> => {
     const result = await db.query.category.findFirst({
         where: {
             id: id,
-            userId: userId,
+            organizationId: organizationId,
             deletedAt: { isNull: true }
         }
     })
@@ -25,10 +25,10 @@ const findByIdAndUserId = async (userId: number, id: number): Promise<Category |
     return result || null
 }
 
-const findBySlug = async (userId: number, slug: string): Promise<Category | null> => {
+const findBySlug = async (organizationId: number, slug: string): Promise<Category | null> => {
     const result = await db.query.category.findFirst({
         where: {
-            userId: userId,
+            organizationId: organizationId,
             slug: slug,
             deletedAt: { isNull: true }
         }
@@ -38,10 +38,10 @@ const findBySlug = async (userId: number, slug: string): Promise<Category | null
 }
 
 // Case insensitive, the wildcards of LIKE are escaped to match them literally
-const findByName = async (userId: number, name: string): Promise<Category | null> => {
+const findByName = async (organizationId: number, name: string): Promise<Category | null> => {
     const result = await db.query.category.findFirst({
         where: {
-            userId: userId,
+            organizationId: organizationId,
             name: { ilike: name.replace(/[\\%_]/g, '\\$&') },
             deletedAt: { isNull: true }
         }
@@ -50,10 +50,10 @@ const findByName = async (userId: number, name: string): Promise<Category | null
     return result || null
 }
 
-const query = async (userId: number, query: CategoryQuery): Promise<Category[]> => {
+const query = async (organizationId: number, query: CategoryQuery): Promise<Category[]> => {
     return await db.query.category.findMany({
         where: {
-            userId: userId,
+            organizationId: organizationId,
             name: { ilike: `%${query.search?.name || ''}%` },
             deletedAt: { isNull: true }
         },
@@ -67,57 +67,57 @@ const query = async (userId: number, query: CategoryQuery): Promise<Category[]> 
     })
 }
 
-const countQuery = async (userId: number, query: CategoryQuery): Promise<number> => {
+const countQuery = async (organizationId: number, query: CategoryQuery): Promise<number> => {
     return await db.$count(category, and(
-        eq(category.userId, userId),
+        eq(category.organizationId, organizationId),
         isNull(category.deletedAt),
         ilike(category.name, `%${query.search?.name || ''}%`)
     ))
 }
 
-const countByUserId = async (userId: number): Promise<number> => {
-    return await db.$count(category, and(eq(category.userId, userId), isNull(category.deletedAt)))
+const countByOrganizationId = async (organizationId: number): Promise<number> => {
+    return await db.$count(category, and(eq(category.organizationId, organizationId), isNull(category.deletedAt)))
 }
 
-// userId comes from the `userId` argument, so callers don't pass it in the data
-const create = async (userId: number, data: Omit<NewCategory, "userId">): Promise<Category | null> => {
-    const result = await db.insert(category).values({ ...data, userId }).returning()
+// organizationId comes from the `organizationId` argument, so callers don't pass it in the data
+const create = async (organizationId: number, data: Omit<NewCategory, "organizationId">): Promise<Category | null> => {
+    const result = await db.insert(category).values({ ...data, organizationId }).returning()
 
     return result[0] || null
 }
 
-const createMany = async (userId: number, data: Omit<NewCategory, "userId">[]) => {
-    await db.insert(category).values(data.map(item => ({ ...item, userId })))
+const createMany = async (organizationId: number, data: Omit<NewCategory, "organizationId">[]) => {
+    await db.insert(category).values(data.map(item => ({ ...item, organizationId })))
 }
 
 type UpdateCategory = Partial<Pick<NewCategory, "name" | "slug" | "description">>
 
-const update = async (userId: number, id: number, data: UpdateCategory): Promise<Category | null> => {
+const update = async (organizationId: number, id: number, data: UpdateCategory): Promise<Category | null> => {
     const result = await db.update(category)
         .set({ ...data, updatedAt: new Date() })
-        .where(and(eq(category.id, id), eq(category.userId, userId), isNull(category.deletedAt)))
+        .where(and(eq(category.id, id), eq(category.organizationId, organizationId), isNull(category.deletedAt)))
         .returning()
 
     return result[0] || null
 }
 
 // Soft delete, the row stays for the audit trail
-const remove = async (userId: number, id: number): Promise<boolean> => {
+const remove = async (organizationId: number, id: number): Promise<boolean> => {
     const result = await db.update(category)
         .set({ deletedAt: new Date() })
-        .where(and(eq(category.id, id), eq(category.userId, userId), isNull(category.deletedAt)))
+        .where(and(eq(category.id, id), eq(category.organizationId, organizationId), isNull(category.deletedAt)))
         .returning({ id: category.id })
 
     return result.length > 0
 }
 
 export default {
-    findByIdAndUserId,
+    findByIdAndOrganizationId,
     findBySlug,
     findByName,
     query,
     countQuery,
-    countByUserId,
+    countByOrganizationId,
     create,
     createMany,
     update,

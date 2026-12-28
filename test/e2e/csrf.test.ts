@@ -11,13 +11,16 @@ const mutations = [
   ['POST', '/api/auth/login'],
   ['POST', '/api/auth/logout'],
   ['DELETE', '/api/_auth/session'],
-  ['POST', '/api/categories'],
-  ['PUT', '/api/categories/abc'],
-  ['DELETE', '/api/categories/abc'],
-  ['POST', '/api/coa'],
-  ['PUT', '/api/coa/abc'],
-  ['DELETE', '/api/coa/abc'],
-  ['POST', '/api/files'],
+  ['POST', '/api/organizations'],
+  ['PUT', '/api/organizations/abc'],
+  ['DELETE', '/api/organizations/abc'],
+  ['POST', '/api/organizations/abc/categories'],
+  ['PUT', '/api/organizations/abc/categories/abc'],
+  ['DELETE', '/api/organizations/abc/categories/abc'],
+  ['POST', '/api/organizations/abc/coa'],
+  ['PUT', '/api/organizations/abc/coa/abc'],
+  ['DELETE', '/api/organizations/abc/coa/abc'],
+  ['POST', '/api/organizations/abc/files'],
 ] as const
 
 describe('CSRF protection', () => {

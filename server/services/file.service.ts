@@ -18,7 +18,7 @@ type UploadPart = {
 	open: () => ReadableStream<Uint8Array>
 }
 
-const upload = async (userId: number, { open, ...input }: UploadPart): Promise<FileManager> => {
+const upload = async (organizationId: number, { open, ...input }: UploadPart): Promise<FileManager> => {
 	const result = uploadSchema.safeParse(input)
 	if (!result.success) throw new ValidationError({ filename: result.error.issues[0]!.message })
 
@@ -29,7 +29,7 @@ const upload = async (userId: number, { open, ...input }: UploadPart): Promise<F
 
 	// Never the client's name on disk, it may contain path segments or collide
 	const storedName = `${randomUUID()}.${extension}`
-	const dir = String(userId)
+	const dir = String(organizationId)
 	let size = 0
 
 	const counter = new TransformStream<Uint8Array, Uint8Array>({
@@ -45,7 +45,7 @@ const upload = async (userId: number, { open, ...input }: UploadPart): Promise<F
 	try {
 		if (size === 0) throw new ValidationError({ file: "Berkas kosong" })
 
-		const file = await fileManagerRepo.create(userId, {
+		const file = await fileManagerRepo.create(organizationId, {
 			filename,
 			extension,
 			size,
@@ -63,7 +63,7 @@ const upload = async (userId: number, { open, ...input }: UploadPart): Promise<F
 }
 
 // All or nothing: when one file is refused, those saved before it are removed again
-const uploadMany = async (userId: number, parts: AsyncIterable<UploadPart>): Promise<FileManager[]> => {
+const uploadMany = async (organizationId: number, parts: AsyncIterable<UploadPart>): Promise<FileManager[]> => {
 	const saved: FileManager[] = []
 
 	try {
@@ -71,7 +71,7 @@ const uploadMany = async (userId: number, parts: AsyncIterable<UploadPart>): Pro
 			if (saved.length === MAX_UPLOAD_FILES) {
 				throw new ValidationError({ file: `Maksimal ${MAX_UPLOAD_FILES} berkas per unggahan` })
 			}
-			saved.push(await upload(userId, part))
+			saved.push(await upload(organizationId, part))
 		}
 		if (!saved.length) throw new ValidationError({ file: "Tidak ada berkas yang diunggah" })
 
@@ -79,7 +79,7 @@ const uploadMany = async (userId: number, parts: AsyncIterable<UploadPart>): Pro
 	} catch (error) {
 		// `allSettled`, a failed cleanup must not hide why the upload failed
 		await Promise.allSettled(saved.map(async (file) => {
-			await fileManagerRepo.remove(userId, file.id)
+			await fileManagerRepo.remove(organizationId, file.id)
 			await storage.delete(file.path)
 		}))
 		throw error

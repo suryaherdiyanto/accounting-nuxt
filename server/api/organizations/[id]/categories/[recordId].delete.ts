@@ -1,19 +1,19 @@
 import categoryService from '~~/server/services/category.service'
-import { requireUserId } from '~~/server/utils/auth'
-import { toCategoryResponse } from '~~/server/utils/responses/category'
+import { requireOrganizationId } from '~~/server/utils/organization'
 import { decodeId } from '~~/server/utils/hashid'
 import { toHttpError } from '~~/server/utils/errors'
 
 export default defineEventHandler(async (event) => {
-	const userId = await requireUserId(event)
-	const id = decodeId(getRouterParam(event, 'id'))
+	const organizationId = await requireOrganizationId(event)
+	const id = decodeId(getRouterParam(event, 'recordId'))
 
 	if (id === null) {
 		throw createError({ statusCode: 404, message: 'Kategori tidak ditemukan' })
 	}
 
 	try {
-		return toCategoryResponse(await categoryService.update(userId, id, await readBody(event)))
+		await categoryService.remove(organizationId, id)
+		return { ok: true }
 	} catch (error) {
 		throw toHttpError(error)
 	}

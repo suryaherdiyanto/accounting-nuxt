@@ -1,5 +1,5 @@
 import fileService from '~~/server/services/file.service'
-import { requireUserId } from '~~/server/utils/auth'
+import { requireOrganizationId } from '~~/server/utils/organization'
 import { toFileResponse } from '~~/server/utils/responses/file'
 import { toHttpError } from '~~/server/utils/errors'
 import { readMultipart } from '~~/server/utils/multipart'
@@ -9,7 +9,7 @@ const invalidForm = () => createError({ statusCode: 400, message: 'Form multipar
 // `multipart/form-data` with one or more files, under any field name.
 // Answers with the list of files, and keeps none of them when one is refused
 export default defineEventHandler(async (event) => {
-	const userId = await requireUserId(event)
+	const organizationId = await requireOrganizationId(event)
 	const { req } = event.node
 
 	if (!getRequestHeader(event, 'content-type')?.toLowerCase().startsWith('multipart/form-data')) {
@@ -25,7 +25,7 @@ export default defineEventHandler(async (event) => {
 	}
 
 	try {
-		const files = await fileService.uploadMany(userId, form.files)
+		const files = await fileService.uploadMany(organizationId, form.files)
 
 		setResponseStatus(event, 201)
 		return files.map(toFileResponse)

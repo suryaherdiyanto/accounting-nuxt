@@ -29,10 +29,10 @@ const parseInput = (input: unknown): CategoryInput & { slug: string } => {
     return { ...result.data, slug }
 }
 
-const assertAvailable = async (userId: number, { name, slug }: { name: string, slug: string }, ignoreId?: number) => {
+const assertAvailable = async (organizationId: number, { name, slug }: { name: string, slug: string }, ignoreId?: number) => {
     const [sameName, sameSlug] = await Promise.all([
-        categoryRepo.findByName(userId, name),
-        categoryRepo.findBySlug(userId, slug),
+        categoryRepo.findByName(organizationId, name),
+        categoryRepo.findBySlug(organizationId, slug),
     ])
     const errors: Record<string, string> = {}
 
@@ -52,7 +52,7 @@ export const initialCategories: Pick<Category, "name" | "slug" | "description">[
     { name: "Lain-lain", description: "Produk yang tidak termasuk kategori lainnya" },
 ].map(category => ({ ...category, slug: slugify(category.name) }))
 
-const paginate = async (userId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<Category>> => {
+const paginate = async (organizationId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<Category>> => {
     if (page < 1 || perPage < 1) {
         throw new Error("page or perPage must be greater than 0")
     }
@@ -63,7 +63,7 @@ const paginate = async (userId: number, page: number, perPage: number, options: 
         search: options.search ? { name: options.search } : undefined,
     }
 
-    const total = await categoryRepo.countQuery(userId, query)
+    const total = await categoryRepo.countQuery(organizationId, query)
     const maxPage = Math.ceil(total / perPage)
 
     return {
@@ -72,44 +72,44 @@ const paginate = async (userId: number, page: number, perPage: number, options: 
         firstPage: 1,
         lastPage: maxPage,
         perPage: perPage,
-        items: await categoryRepo.query(userId, query)
+        items: await categoryRepo.query(organizationId, query)
     }
 }
 
-const findByIdAndUserId = async (userId: number, id: number) => {
-    return await categoryRepo.findByIdAndUserId(userId, id)
+const findByIdAndOrganizationId = async (organizationId: number, id: number) => {
+    return await categoryRepo.findByIdAndOrganizationId(organizationId, id)
 }
 
-const create = async (userId: number, input: unknown): Promise<Category> => {
+const create = async (organizationId: number, input: unknown): Promise<Category> => {
     const data = parseInput(input)
-    await assertAvailable(userId, data)
+    await assertAvailable(organizationId, data)
 
-    const category = await categoryRepo.create(userId, data)
+    const category = await categoryRepo.create(organizationId, data)
     if (!category) throw new Error("Gagal menyimpan kategori")
 
     return category
 }
 
-const update = async (userId: number, id: number, input: unknown): Promise<Category> => {
+const update = async (organizationId: number, id: number, input: unknown): Promise<Category> => {
     const data = parseInput(input)
 
-    if (!await categoryRepo.findByIdAndUserId(userId, id)) throw new NotFoundError("Kategori tidak ditemukan")
-    await assertAvailable(userId, data, id)
+    if (!await categoryRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("Kategori tidak ditemukan")
+    await assertAvailable(organizationId, data, id)
 
-    const category = await categoryRepo.update(userId, id, data)
+    const category = await categoryRepo.update(organizationId, id, data)
     if (!category) throw new NotFoundError("Kategori tidak ditemukan")
 
     return category
 }
 
-const remove = async (userId: number, id: number): Promise<void> => {
-    if (!await categoryRepo.remove(userId, id)) throw new NotFoundError("Kategori tidak ditemukan")
+const remove = async (organizationId: number, id: number): Promise<void> => {
+    if (!await categoryRepo.remove(organizationId, id)) throw new NotFoundError("Kategori tidak ditemukan")
 }
 
 export default {
     initialCategories,
     paginate,
-    findByIdAndUserId,
+    findByIdAndOrganizationId,
     create,
     update,
     remove
