@@ -1,0 +1,5375 @@
+[
+    {
+        "timezone": "Africa/Abidjan",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Accra",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Addis_Ababa",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Algiers",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "CET",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Asmara",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Asmera",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Bamako",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Bangui",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Banjul",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Bissau",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Blantyre",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Brazzaville",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Bujumbura",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Cairo",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Africa/Casablanca",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "+00",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "+00",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Ceuta",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Africa/Conakry",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Dakar",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Dar_es_Salaam",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Djibouti",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Douala",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/El_Aaiun",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "+00",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "+00",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Freetown",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Gaborone",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Harare",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Johannesburg",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "SAST",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "SAST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Juba",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Kampala",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Khartoum",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Kigali",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Kinshasa",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Lagos",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Libreville",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Lome",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Luanda",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Lubumbashi",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Lusaka",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Malabo",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Maputo",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Maseru",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "SAST",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "SAST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Mbabane",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "SAST",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "SAST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Mogadishu",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Monrovia",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Nairobi",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Ndjamena",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Niamey",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Nouakchott",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Ouagadougou",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Porto-Novo",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "WAT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Sao_Tome",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Timbuktu",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Tripoli",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "EET",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Tunis",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "CET",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Africa/Windhoek",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "CAT",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Adak",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-09:00",
+        "abbreviation_july": "HDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Anchorage",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Anguilla",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Antigua",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Araguaina",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Buenos_Aires",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Catamarca",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/ComodRivadavia",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Cordoba",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Jujuy",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/La_Rioja",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Mendoza",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Rio_Gallegos",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Salta",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/San_Juan",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/San_Luis",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Tucuman",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Argentina/Ushuaia",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Aruba",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Asuncion",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Atikokan",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Atka",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-09:00",
+        "abbreviation_july": "HDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Bahia",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Bahia_Banderas",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Barbados",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Belem",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Belize",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Blanc-Sablon",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Boa_Vista",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Bogota",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Boise",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Buenos_Aires",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cambridge_Bay",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Campo_Grande",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cancun",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Caracas",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Catamarca",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cayenne",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cayman",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Chicago",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Chihuahua",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Ciudad_Juarez",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Coral_Harbour",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cordoba",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Costa_Rica",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Coyhaique",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Creston",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Cuiaba",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Curacao",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Danmarkshavn",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Dawson",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Dawson_Creek",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Denver",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Detroit",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Dominica",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Edmonton",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Eirunepe",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/El_Salvador",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Ensenada",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Fort_Nelson",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Fort_Wayne",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Fortaleza",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Glace_Bay",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Godthab",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-01:00",
+        "abbreviation_july": "-01",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Goose_Bay",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Grand_Turk",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Grenada",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Guadeloupe",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Guatemala",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Guayaquil",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Guyana",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Halifax",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Havana",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "CDT",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Hermosillo",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Indiana/Indianapolis",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Knox",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Marengo",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Petersburg",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Tell_City",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Vevay",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Vincennes",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indiana/Winamac",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Indianapolis",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Inuvik",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Iqaluit",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Jamaica",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Jujuy",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Juneau",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Kentucky/Louisville",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Kentucky/Monticello",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Knox_IN",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Kralendijk",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/La_Paz",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Lima",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Los_Angeles",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Louisville",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Lower_Princes",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Maceio",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Managua",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Manaus",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Marigot",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Martinique",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Matamoros",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Mazatlan",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Mendoza",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Menominee",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Merida",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Metlakatla",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Mexico_City",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Miquelon",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-02:00",
+        "abbreviation_july": "-02",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Moncton",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Monterrey",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Montevideo",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Montreal",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Montserrat",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Nassau",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/New_York",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Nipigon",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Nome",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Noronha",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-02:00",
+        "abbreviation_july": "-02",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/North_Dakota/Beulah",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/North_Dakota/Center",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/North_Dakota/New_Salem",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Nuuk",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-01:00",
+        "abbreviation_july": "-01",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Ojinaga",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Panama",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Pangnirtung",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Paramaribo",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Phoenix",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Port-au-Prince",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Port_of_Spain",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Porto_Acre",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Porto_Velho",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Puerto_Rico",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Punta_Arenas",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Rainy_River",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Rankin_Inlet",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Recife",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Regina",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Resolute",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Rio_Branco",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Rosario",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Santa_Isabel",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Santarem",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Santiago",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Santo_Domingo",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Sao_Paulo",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Scoresbysund",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-01:00",
+        "abbreviation_july": "-01",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Shiprock",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Sitka",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/St_Barthelemy",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/St_Johns",
+        "utc_offset": -3.5,
+        "utc_offset_january_2027": "-03:30",
+        "abbreviation_january": "NST",
+        "utc_offset_july_2027": "-02:30",
+        "abbreviation_july": "NDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/St_Kitts",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/St_Lucia",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/St_Thomas",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/St_Vincent",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Swift_Current",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Tegucigalpa",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Thule",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Thunder_Bay",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Tijuana",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Toronto",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Tortola",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Vancouver",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Virgin",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "AST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Whitehorse",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Winnipeg",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "America/Yakutat",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "America/Yellowknife",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/Casey",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/Davis",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/DumontDUrville",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/Macquarie",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Antarctica/Mawson",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/McMurdo",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "NZDT",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "NZST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Antarctica/Palmer",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/Rothera",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/South_Pole",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "NZDT",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "NZST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Antarctica/Syowa",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Antarctica/Troll",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "+00",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "+02",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Antarctica/Vostok",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Arctic/Longyearbyen",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Aden",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Almaty",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Amman",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Anadyr",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Aqtau",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Aqtobe",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ashgabat",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ashkhabad",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Atyrau",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Baghdad",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Bahrain",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Baku",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Bangkok",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Barnaul",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Beirut",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Bishkek",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Brunei",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Calcutta",
+        "utc_offset": 5.5,
+        "utc_offset_january_2027": "+05:30",
+        "abbreviation_january": "IST",
+        "utc_offset_july_2027": "+05:30",
+        "abbreviation_july": "IST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Chita",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Choibalsan",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Chongqing",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Chungking",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Colombo",
+        "utc_offset": 5.5,
+        "utc_offset_january_2027": "+05:30",
+        "abbreviation_january": "+0530",
+        "utc_offset_july_2027": "+05:30",
+        "abbreviation_july": "+0530",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Dacca",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Damascus",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Dhaka",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Dili",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Dubai",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Dushanbe",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Famagusta",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Gaza",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Harbin",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Hebron",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Ho_Chi_Minh",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Hong_Kong",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "HKT",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "HKT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Hovd",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Irkutsk",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Istanbul",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Jakarta",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "WIB",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "WIB",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Jayapura",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "WIT",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "WIT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Jerusalem",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "IST",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "IDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Kabul",
+        "utc_offset": 4.5,
+        "utc_offset_january_2027": "+04:30",
+        "abbreviation_january": "+0430",
+        "utc_offset_july_2027": "+04:30",
+        "abbreviation_july": "+0430",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kamchatka",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Karachi",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "PKT",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "PKT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kashgar",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kathmandu",
+        "utc_offset": 5.75,
+        "utc_offset_january_2027": "+05:45",
+        "abbreviation_january": "+0545",
+        "utc_offset_july_2027": "+05:45",
+        "abbreviation_july": "+0545",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Katmandu",
+        "utc_offset": 5.75,
+        "utc_offset_january_2027": "+05:45",
+        "abbreviation_january": "+0545",
+        "utc_offset_july_2027": "+05:45",
+        "abbreviation_july": "+0545",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Khandyga",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kolkata",
+        "utc_offset": 5.5,
+        "utc_offset_january_2027": "+05:30",
+        "abbreviation_january": "IST",
+        "utc_offset_july_2027": "+05:30",
+        "abbreviation_july": "IST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Krasnoyarsk",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kuala_Lumpur",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kuching",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Kuwait",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Macao",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Macau",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Magadan",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Makassar",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "WITA",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "WITA",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Manila",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "PST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Muscat",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Nicosia",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Novokuznetsk",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Novosibirsk",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Omsk",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Oral",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Phnom_Penh",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Pontianak",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "WIB",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "WIB",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Pyongyang",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "KST",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "KST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Qatar",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Qostanay",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Qyzylorda",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Rangoon",
+        "utc_offset": 6.5,
+        "utc_offset_january_2027": "+06:30",
+        "abbreviation_january": "+0630",
+        "utc_offset_july_2027": "+06:30",
+        "abbreviation_july": "+0630",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Riyadh",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Saigon",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Sakhalin",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Samarkand",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Seoul",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "KST",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "KST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Shanghai",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Singapore",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Srednekolymsk",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Taipei",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tashkent",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tbilisi",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tehran",
+        "utc_offset": 3.5,
+        "utc_offset_january_2027": "+03:30",
+        "abbreviation_january": "+0330",
+        "utc_offset_july_2027": "+03:30",
+        "abbreviation_july": "+0330",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tel_Aviv",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "IST",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "IDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Asia/Thimbu",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Thimphu",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tokyo",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "JST",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "JST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Tomsk",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ujung_Pandang",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "WITA",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "WITA",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ulaanbaatar",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ulan_Bator",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Urumqi",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Ust-Nera",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Vientiane",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Vladivostok",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Yakutsk",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Yangon",
+        "utc_offset": 6.5,
+        "utc_offset_january_2027": "+06:30",
+        "abbreviation_january": "+0630",
+        "utc_offset_july_2027": "+06:30",
+        "abbreviation_july": "+0630",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Yekaterinburg",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Asia/Yerevan",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Atlantic/Azores",
+        "utc_offset": -1,
+        "utc_offset_january_2027": "-01:00",
+        "abbreviation_january": "-01",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "+00",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Bermuda",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Canary",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Cape_Verde",
+        "utc_offset": -1,
+        "utc_offset_january_2027": "-01:00",
+        "abbreviation_january": "-01",
+        "utc_offset_july_2027": "-01:00",
+        "abbreviation_july": "-01",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Atlantic/Faeroe",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Faroe",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Jan_Mayen",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Madeira",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Atlantic/Reykjavik",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Atlantic/South_Georgia",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-02:00",
+        "abbreviation_july": "-02",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Atlantic/St_Helena",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Atlantic/Stanley",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/ACT",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Adelaide",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+10:30",
+        "abbreviation_january": "ACDT",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Brisbane",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "AEST",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Broken_Hill",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+10:30",
+        "abbreviation_january": "ACDT",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Canberra",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Currie",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Darwin",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+09:30",
+        "abbreviation_january": "ACST",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Eucla",
+        "utc_offset": 8.75,
+        "utc_offset_january_2027": "+08:45",
+        "abbreviation_january": "+0845",
+        "utc_offset_july_2027": "+08:45",
+        "abbreviation_july": "+0845",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Hobart",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/LHI",
+        "utc_offset": 10.5,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+10:30",
+        "abbreviation_july": "+1030",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Lindeman",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "AEST",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Lord_Howe",
+        "utc_offset": 10.5,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+10:30",
+        "abbreviation_july": "+1030",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Melbourne",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/NSW",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/North",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+09:30",
+        "abbreviation_january": "ACST",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Perth",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "AWST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "AWST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Queensland",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "AEST",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/South",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+10:30",
+        "abbreviation_january": "ACDT",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Sydney",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Tasmania",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/Victoria",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "AEDT",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "AEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Australia/West",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "AWST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "AWST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Australia/Yancowinna",
+        "utc_offset": 9.5,
+        "utc_offset_january_2027": "+10:30",
+        "abbreviation_january": "ACDT",
+        "utc_offset_july_2027": "+09:30",
+        "abbreviation_july": "ACST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Brazil/Acre",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Brazil/DeNoronha",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-02:00",
+        "abbreviation_july": "-02",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Brazil/East",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Brazil/West",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "CET",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "CST6CDT",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Canada/Atlantic",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "AST",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "ADT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Canada/Central",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Canada/Eastern",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Canada/Mountain",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Canada/Newfoundland",
+        "utc_offset": -3.5,
+        "utc_offset_january_2027": "-03:30",
+        "abbreviation_january": "NST",
+        "utc_offset_july_2027": "-02:30",
+        "abbreviation_july": "NDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Canada/Pacific",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Canada/Saskatchewan",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Canada/Yukon",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Chile/Continental",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Chile/EasterIsland",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "-06",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Cuba",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "CDT",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "EET",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "EST",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "EST5EDT",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Egypt",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Eire",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "IST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Etc/GMT",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+1",
+        "utc_offset": -1,
+        "utc_offset_january_2027": "-01:00",
+        "abbreviation_january": "-01",
+        "utc_offset_july_2027": "-01:00",
+        "abbreviation_july": "-01",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+10",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "-10",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "-10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+11",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "-11",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "-11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+12",
+        "utc_offset": -12,
+        "utc_offset_january_2027": "-12:00",
+        "abbreviation_january": "-12",
+        "utc_offset_july_2027": "-12:00",
+        "abbreviation_july": "-12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+2",
+        "utc_offset": -2,
+        "utc_offset_january_2027": "-02:00",
+        "abbreviation_january": "-02",
+        "utc_offset_july_2027": "-02:00",
+        "abbreviation_july": "-02",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+3",
+        "utc_offset": -3,
+        "utc_offset_january_2027": "-03:00",
+        "abbreviation_january": "-03",
+        "utc_offset_july_2027": "-03:00",
+        "abbreviation_july": "-03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+4",
+        "utc_offset": -4,
+        "utc_offset_january_2027": "-04:00",
+        "abbreviation_january": "-04",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "-04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+5",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "-05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+6",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "-06",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "-06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+7",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "-07",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "-07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+8",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "-08",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "-08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT+9",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "-09",
+        "utc_offset_july_2027": "-09:00",
+        "abbreviation_july": "-09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-1",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "+01",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "+01",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-10",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-11",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-12",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-13",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-14",
+        "utc_offset": 14,
+        "utc_offset_january_2027": "+14:00",
+        "abbreviation_january": "+14",
+        "utc_offset_july_2027": "+14:00",
+        "abbreviation_july": "+14",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-2",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "+02",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "+02",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-3",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-4",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-5",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-6",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-7",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-8",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT-9",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/GMT0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/Greenwich",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/UCT",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/UTC",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/Universal",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Etc/Zulu",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Amsterdam",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Andorra",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Astrakhan",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Athens",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Belfast",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Belgrade",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Berlin",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Bratislava",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Brussels",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Bucharest",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Budapest",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Busingen",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Chisinau",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Copenhagen",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Dublin",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "IST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Gibraltar",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Guernsey",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Helsinki",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Isle_of_Man",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Istanbul",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Jersey",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Kaliningrad",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "EET",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Kiev",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Kirov",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "MSK",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "MSK",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Kyiv",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Lisbon",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Ljubljana",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/London",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Luxembourg",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Madrid",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Malta",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Mariehamn",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Minsk",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Monaco",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Moscow",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "MSK",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "MSK",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Nicosia",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Oslo",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Paris",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Podgorica",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Prague",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Riga",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Rome",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Samara",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/San_Marino",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Sarajevo",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Saratov",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Simferopol",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "MSK",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "MSK",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Skopje",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Sofia",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Stockholm",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Tallinn",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Tirane",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Tiraspol",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Ulyanovsk",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Uzhgorod",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Vaduz",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Vatican",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Vienna",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Vilnius",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Volgograd",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "MSK",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "MSK",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Europe/Warsaw",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Zagreb",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Zaporozhye",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Europe/Zurich",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "GB",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "GB-Eire",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "BST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "GMT",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "GMT+0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "GMT-0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "GMT0",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Greenwich",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "HST",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "HST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Hongkong",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "HKT",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "HKT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Iceland",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "GMT",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "GMT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Antananarivo",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Chagos",
+        "utc_offset": 6,
+        "utc_offset_january_2027": "+06:00",
+        "abbreviation_january": "+06",
+        "utc_offset_july_2027": "+06:00",
+        "abbreviation_july": "+06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Christmas",
+        "utc_offset": 7,
+        "utc_offset_january_2027": "+07:00",
+        "abbreviation_january": "+07",
+        "utc_offset_july_2027": "+07:00",
+        "abbreviation_july": "+07",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Cocos",
+        "utc_offset": 6.5,
+        "utc_offset_january_2027": "+06:30",
+        "abbreviation_january": "+0630",
+        "utc_offset_july_2027": "+06:30",
+        "abbreviation_july": "+0630",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Comoro",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Kerguelen",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Mahe",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Maldives",
+        "utc_offset": 5,
+        "utc_offset_january_2027": "+05:00",
+        "abbreviation_january": "+05",
+        "utc_offset_july_2027": "+05:00",
+        "abbreviation_july": "+05",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Mauritius",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Mayotte",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "EAT",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "EAT",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Indian/Reunion",
+        "utc_offset": 4,
+        "utc_offset_january_2027": "+04:00",
+        "abbreviation_january": "+04",
+        "utc_offset_july_2027": "+04:00",
+        "abbreviation_july": "+04",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Iran",
+        "utc_offset": 3.5,
+        "utc_offset_january_2027": "+03:30",
+        "abbreviation_january": "+0330",
+        "utc_offset_july_2027": "+03:30",
+        "abbreviation_july": "+0330",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Israel",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "IST",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "IDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Jamaica",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "EST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Japan",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "JST",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "JST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Kwajalein",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Libya",
+        "utc_offset": 2,
+        "utc_offset_january_2027": "+02:00",
+        "abbreviation_january": "EET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "EET",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "MET",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "MET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "MEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "MST",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "MST7MDT",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Mexico/BajaNorte",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Mexico/BajaSur",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Mexico/General",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "NZ",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "NZDT",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "NZST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "NZ-CHAT",
+        "utc_offset": 12.75,
+        "utc_offset_january_2027": "+13:45",
+        "abbreviation_january": "+1345",
+        "utc_offset_july_2027": "+12:45",
+        "abbreviation_july": "+1245",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Navajo",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "PRC",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "PST8PDT",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Pacific/Apia",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Auckland",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "NZDT",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "NZST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Pacific/Bougainville",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Chatham",
+        "utc_offset": 12.75,
+        "utc_offset_january_2027": "+13:45",
+        "abbreviation_january": "+1345",
+        "utc_offset_july_2027": "+12:45",
+        "abbreviation_july": "+1245",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Pacific/Chuuk",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Easter",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "-05",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "-06",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Pacific/Efate",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Enderbury",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Fakaofo",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Fiji",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Funafuti",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Galapagos",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "-06",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "-06",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Gambier",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "-09",
+        "utc_offset_july_2027": "-09:00",
+        "abbreviation_july": "-09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Guadalcanal",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Guam",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "ChST",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "ChST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Honolulu",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "HST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Johnston",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "HST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Kanton",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Kiritimati",
+        "utc_offset": 14,
+        "utc_offset_january_2027": "+14:00",
+        "abbreviation_january": "+14",
+        "utc_offset_july_2027": "+14:00",
+        "abbreviation_july": "+14",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Kosrae",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Kwajalein",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Majuro",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Marquesas",
+        "utc_offset": -9.5,
+        "utc_offset_january_2027": "-09:30",
+        "abbreviation_january": "-0930",
+        "utc_offset_july_2027": "-09:30",
+        "abbreviation_july": "-0930",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Midway",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "SST",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "SST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Nauru",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Niue",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "-11",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "-11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Norfolk",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Pacific/Noumea",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Pago_Pago",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "SST",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "SST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Palau",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "+09",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "+09",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Pitcairn",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "-08",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "-08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Pohnpei",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Ponape",
+        "utc_offset": 11,
+        "utc_offset_january_2027": "+11:00",
+        "abbreviation_january": "+11",
+        "utc_offset_july_2027": "+11:00",
+        "abbreviation_july": "+11",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Port_Moresby",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Rarotonga",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "-10",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "-10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Saipan",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "ChST",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "ChST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Samoa",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "SST",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "SST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Tahiti",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "-10",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "-10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Tarawa",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Tongatapu",
+        "utc_offset": 13,
+        "utc_offset_january_2027": "+13:00",
+        "abbreviation_january": "+13",
+        "utc_offset_july_2027": "+13:00",
+        "abbreviation_july": "+13",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Truk",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Wake",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Wallis",
+        "utc_offset": 12,
+        "utc_offset_january_2027": "+12:00",
+        "abbreviation_january": "+12",
+        "utc_offset_july_2027": "+12:00",
+        "abbreviation_july": "+12",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Pacific/Yap",
+        "utc_offset": 10,
+        "utc_offset_january_2027": "+10:00",
+        "abbreviation_january": "+10",
+        "utc_offset_july_2027": "+10:00",
+        "abbreviation_july": "+10",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Poland",
+        "utc_offset": 1,
+        "utc_offset_january_2027": "+01:00",
+        "abbreviation_january": "CET",
+        "utc_offset_july_2027": "+02:00",
+        "abbreviation_july": "CEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Portugal",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "ROC",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "CST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "ROK",
+        "utc_offset": 9,
+        "utc_offset_january_2027": "+09:00",
+        "abbreviation_january": "KST",
+        "utc_offset_july_2027": "+09:00",
+        "abbreviation_july": "KST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Singapore",
+        "utc_offset": 8,
+        "utc_offset_january_2027": "+08:00",
+        "abbreviation_january": "+08",
+        "utc_offset_july_2027": "+08:00",
+        "abbreviation_july": "+08",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Turkey",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "+03",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "+03",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "UCT",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "US/Alaska",
+        "utc_offset": -9,
+        "utc_offset_january_2027": "-09:00",
+        "abbreviation_january": "AKST",
+        "utc_offset_july_2027": "-08:00",
+        "abbreviation_july": "AKDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Aleutian",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-09:00",
+        "abbreviation_july": "HDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Arizona",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "MST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "US/Central",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/East-Indiana",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Eastern",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Hawaii",
+        "utc_offset": -10,
+        "utc_offset_january_2027": "-10:00",
+        "abbreviation_january": "HST",
+        "utc_offset_july_2027": "-10:00",
+        "abbreviation_july": "HST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "US/Indiana-Starke",
+        "utc_offset": -6,
+        "utc_offset_january_2027": "-06:00",
+        "abbreviation_january": "CST",
+        "utc_offset_july_2027": "-05:00",
+        "abbreviation_july": "CDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Michigan",
+        "utc_offset": -5,
+        "utc_offset_january_2027": "-05:00",
+        "abbreviation_january": "EST",
+        "utc_offset_july_2027": "-04:00",
+        "abbreviation_july": "EDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Mountain",
+        "utc_offset": -7,
+        "utc_offset_january_2027": "-07:00",
+        "abbreviation_january": "MST",
+        "utc_offset_july_2027": "-06:00",
+        "abbreviation_july": "MDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Pacific",
+        "utc_offset": -8,
+        "utc_offset_january_2027": "-08:00",
+        "abbreviation_january": "PST",
+        "utc_offset_july_2027": "-07:00",
+        "abbreviation_july": "PDT",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "US/Samoa",
+        "utc_offset": -11,
+        "utc_offset_january_2027": "-11:00",
+        "abbreviation_january": "SST",
+        "utc_offset_july_2027": "-11:00",
+        "abbreviation_july": "SST",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "UTC",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "Universal",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "W-SU",
+        "utc_offset": 3,
+        "utc_offset_january_2027": "+03:00",
+        "abbreviation_january": "MSK",
+        "utc_offset_july_2027": "+03:00",
+        "abbreviation_july": "MSK",
+        "offset_changes_in_2027": false
+    },
+    {
+        "timezone": "WET",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "WET",
+        "utc_offset_july_2027": "+01:00",
+        "abbreviation_july": "WEST",
+        "offset_changes_in_2027": true
+    },
+    {
+        "timezone": "Zulu",
+        "utc_offset": 0,
+        "utc_offset_january_2027": "+00:00",
+        "abbreviation_january": "UTC",
+        "utc_offset_july_2027": "+00:00",
+        "abbreviation_july": "UTC",
+        "offset_changes_in_2027": false
+    }
+]
