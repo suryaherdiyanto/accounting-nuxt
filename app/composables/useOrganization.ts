@@ -1,6 +1,7 @@
 export type CurrentOrganization = {
     id: string
     name: string
+    logo: string | null
 }
 
 // The organization of the current `/app/{id}` page, set by the auth middleware before the page opens

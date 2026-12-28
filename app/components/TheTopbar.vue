@@ -138,14 +138,16 @@ const languages = ['Indonesia', 'English']
                             <h6 class="mb-2 text-default-500">Selamat datang</h6>
                             <div class="flex gap-3">
                                 <div class="relative inline-block">
-                                    <div class="size-12 rounded bg-primary/10 text-primary flex items-center justify-center">
+                                    <div v-if="organization?.logo" class="size-12 rounded bg-primary/10 text-primary flex items-center justify-center">
+                                        <img :src="organization?.logo" alt="Logo" class="w-full h-full object-cover rounded" />
+                                    </div>
+                                    <div v-else class="size-12 rounded bg-primary/10 text-primary flex items-center justify-center">
                                         <i class="iconify lucide--user size-6"></i>
                                     </div>
                                     <span class="-top-1 -end-1 absolute size-2.5 bg-green-400 border-2 border-white rounded-full"></span>
                                 </div>
-                                <div>
-                                    <h6 class="mb-1 text-sm font-semibold text-default-800">{{ user?.email }}</h6>
-                                    <p class="text-default-500">Administrator</p>
+                                <div class="flex flex-col justify-center">
+                                    <h6 class="mb-1 text-sm font-semibold text-default-800">{{ organization?.name }}</h6>
                                 </div>
                             </div>
                         </div>
