@@ -1,4 +1,4 @@
-import { bigserial, pgEnum, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { bigserial, index, pgEnum, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const organizations = pgTable("organizations", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -6,10 +6,18 @@ export const organizations = pgTable("organizations", {
   logo: text("logo"),
   description: text("description"),
   sector_id: bigserial("sector_id", { mode: "number" }).notNull(),
+  email: varchar("email"),
+  phone: varchar("phone"),
+  timezone: varchar("timezone").notNull(),
+  user_id: bigserial("user_id", { mode: "number" }).notNull(),
+  country_id: bigserial("country_id", { mode: "number" }).notNull(),
+  currency_id: bigserial("currency_id", { mode: "number" }).notNull(),
   created_at: timestamp("created_at").defaultNow(),
   updated_at: timestamp("updated_at").defaultNow(),
   deleted_at: timestamp("deleted_at")
-});
+}, (table) => [
+  index("user_id").on(table.user_id),
+]);
 
 export type Organization = typeof organizations.$inferSelect;
 export type NewOrganization = typeof organizations.$inferInsert;
