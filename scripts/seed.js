@@ -3,6 +3,11 @@ import "dotenv/config"
 import { db } from "../server/database"
 import { users } from "../server/database/schema"
 import categoryRepo from "../server/repositories/category.repository"
+import businessSectorRepo from "../server/repositories/business_sector.repository"
+import countryRepo from "../server/repositories/country.repository"
+import currencyRepo from "../server/repositories/currency.repository"
+import timezoneRepo from "../server/repositories/timezone.repository"
+import organizationService from "../server/services/organization.service"
 import coaRepo from "../server/repositories/coa.repository"
 import userRepo from "../server/repositories/user.repository"
 import { initialCategories } from "../server/services/category.service"
@@ -26,23 +31,55 @@ async function seedUser() {
     return user
 }
 
-async function seedChartOfAccounts(userId) {
-    if (await coaRepo.countByUserId(userId) > 0) {
+async function seedOrganization(userId) {
+    const { owned } = await organizationService.getByUserId(userId)
+    if (owned[0]) {
+        console.log("Organization already exists, skipping:", owned[0].name)
+        return owned[0]
+    }
+
+    const [sectors, countries, currencies, timezones] = await Promise.all([
+        businessSectorRepo.findAll(), countryRepo.findAll(), currencyRepo.findAll(), timezoneRepo.findAll()
+    ])
+    const sector = sectors[0]
+    const country = countries.find(item => item.name === "Indonesia")
+    const currency = currencies.find(item => item.code === "IDR")
+    const timezone = timezones.find(item => item.name === "Asia/Jakarta")
+    if (!sector || !country || !currency || !timezone) {
+        throw new Error("Reference data is missing, run `npm run db:seed:reference` first")
+    }
+
+    const organization = await organizationService.create(userId, {
+        name: "Organisasi Contoh",
+        sector_id: sector.id,
+        country_id: country.id,
+        currency_id: currency.id,
+        timezone_id: timezone.id,
+        fiscal_month_start: 1,
+        fiscal_year_start: new Date().getFullYear()
+    })
+
+    console.log("Seeded organization:", organization.name)
+    return organization
+}
+
+async function seedChartOfAccounts(organizationId) {
+    if (await coaRepo.countByOrganizationId(organizationId) > 0) {
         console.log("Chart of accounts already exists, skipping")
         return
     }
 
-    await coaRepo.createMany(userId, initialChartOfAccounts)
+    await coaRepo.createMany(organizationId, initialChartOfAccounts)
     console.log(`Seeded ${initialChartOfAccounts.length} chart of accounts`)
 }
 
-async function seedCategories(userId) {
-    if (await categoryRepo.countByUserId(userId) > 0) {
+async function seedCategories(organizationId) {
+    if (await categoryRepo.countByOrganizationId(organizationId) > 0) {
         console.log("Categories already exist, skipping")
         return
     }
 
-    await categoryRepo.createMany(userId, initialCategories)
+    await categoryRepo.createMany(organizationId, initialCategories)
     console.log(`Seeded ${initialCategories.length} categories`)
 }
 
@@ -50,8 +87,9 @@ async function run() {
     console.log("Running seed script...")
 
     const user = await seedUser()
-    await seedChartOfAccounts(user.id)
-    await seedCategories(user.id)
+    const organization = await seedOrganization(user.id)
+    await seedChartOfAccounts(organization.id)
+    await seedCategories(organization.id)
 
     console.log("Done.")
 }
