@@ -1,0 +1,64 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "0e8ff524-bd34-4f8d-ab5c-21dd014f6f19",
+  "prevIds": [
+    "eedf9a92-3100-4450-83a0-7cd464245d3c"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "timezone"
+      ],
+      "writes": [
+        "s|col|public.organizations.timezone",
+        "n|col|public.organizations.timezone",
+        "s|col|public.organizations.timezone_id",
+        "n|col|public.organizations.timezone_id"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "timezone_id"
+      ],
+      "writes": [
+        "s|colprop|public.organizations.timezone_id.type",
+        "s|colprop|public.organizations.timezone_id.default"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public",
+        "n|col|public.organizations.timezone_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"organizations\",\"timezone\"]",
+      "set": {
+        "name": "timezone_id"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"organizations\",\"timezone_id\"]",
+      "set": {
+        "type": "bigserial"
+      }
+    }
+  ]
+}
