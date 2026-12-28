@@ -15,7 +15,20 @@ const createMany = async (data: CreateTimezone[]) => {
     await db.insert(timezones).values(data)
 }
 
+const findAll = async () => {
+    return await db.query.timezones.findMany({
+        columns: { id: true, name: true },
+        orderBy: { name: "asc" }
+    })
+}
+
+const exists = async (id: number): Promise<boolean> => {
+    return !!await db.query.timezones.findFirst({ columns: { id: true }, where: { id: id } })
+}
+
 export default {
+    findAll,
+    exists,
     findAllNames,
     createMany
 }

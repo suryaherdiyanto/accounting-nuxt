@@ -15,7 +15,20 @@ const createMany = async (data: CreateCurrency[]) => {
     await db.insert(currencies).values(data)
 }
 
+const findAll = async () => {
+    return await db.query.currencies.findMany({
+        columns: { id: true, name: true, code: true },
+        orderBy: { name: "asc" }
+    })
+}
+
+const exists = async (id: number): Promise<boolean> => {
+    return !!await db.query.currencies.findFirst({ columns: { id: true }, where: { id: id } })
+}
+
 export default {
+    findAll,
+    exists,
     findAllCodes,
     createMany
 }
