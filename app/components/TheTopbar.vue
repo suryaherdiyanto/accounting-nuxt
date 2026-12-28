@@ -17,15 +17,9 @@ const notificationTabs = [
 ]
 const activeNotificationTab = ref('semua')
 
-const { user, fetch: refreshSession } = useUserSession()
-const { $csrfFetch } = useNuxtApp()
-
-async function logout() {
-    await $csrfFetch('/api/auth/logout', { method: 'POST' })
-    // Not `clear()`, its DELETE request is sent without the CSRF token
-    await refreshSession()
-    await navigateTo('/login')
-}
+const { user } = useUserSession()
+const { organization } = useOrganization()
+const logout = useLogout()
 
 const languages = ['Indonesia', 'English']
 </script>
@@ -37,6 +31,11 @@ const languages = ['Indonesia', 'English']
                 <button id="button-toggle-menu" type="button" class="btn btn-icon size-9 bg-default-400/10 hover:bg-default-150 rounded" aria-label="Buka menu" @click="sidenavOpen = !sidenavOpen">
                     <i class="iconify lucide--align-left text-xl"></i>
                 </button>
+
+                <NuxtLink to="/organizations" title="Ganti Organisasi" class="flex min-w-0 items-center gap-2 font-semibold text-default-800 hover:text-primary">
+                    <i class="iconify lucide--building-2 size-4.5 shrink-0"></i>
+                    <span class="max-w-48 truncate">{{ organization?.name }}</span>
+                </NuxtLink>
 
                 <div class="lg:flex hidden items-center relative">
                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -177,6 +176,11 @@ const languages = ['Indonesia', 'English']
                                 <i class="iconify lucide--gem size-4"></i>
                                 Upgrade Pro
                             </a>
+
+                            <NuxtLink to="/organizations" class="flex items-center gap-x-3.5 py-1.5 font-medium px-3 text-default-600 hover:bg-default-150 rounded">
+                                <i class="iconify lucide--building-2 size-4"></i>
+                                Ganti Organisasi
+                            </NuxtLink>
 
                             <div class="border-t border-default-200 -mx-2 my-1"></div>
 

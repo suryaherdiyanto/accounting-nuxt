@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<{
     maxSize?: number
     // Only used with `multiple`
     maxFiles?: number
-    // Sends each file to `/api/files` as it is added. `accept` and `maxSize` default to the API's limits
+    // Sends each file to the current organization's `files` API as it is added. `accept` and `maxSize` default to the API's limits
     autoUpload?: boolean
     // Upload progress (0-100) per file, the bar is hidden for files without one
     progress?: Map<File, number>

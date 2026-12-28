@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
+const { appPath } = useOrganization()
 const openMenus = ref<Set<string>>(new Set())
 
 function toggleMenu(key: string) {
@@ -39,15 +40,17 @@ function onAfterLeave(el: Element) {
     menu.style.marginTop = ''
 }
 
+const linkOf = (item: SidenavMenuItem) => item.to && item.to !== '#' ? appPath(item.to) : '#'
+
 function isActive(item: SidenavMenuItem): boolean {
-    if (item.to && item.to !== '#') return route.path === item.to
+    if (item.to && item.to !== '#') return route.path === appPath(item.to)
     return !!item.children?.some(isActive)
 }
 </script>
 
 <template>
     <aside id="app-menu" class="app-menu">
-        <NuxtLink to="/app/dashboard" class="logo-box sticky top-0 flex min-h-topbar-height items-center justify-start px-6 backdrop-blur-xs">
+        <NuxtLink :to="appPath('/dashboard')" class="logo-box sticky top-0 flex min-h-topbar-height items-center justify-start px-6 backdrop-blur-xs">
             <span class="logo-lg font-tourney text-2xl font-bold text-primary">Kaskara</span>
             <span class="logo-sm font-tourney text-2xl font-bold text-primary">K</span>
         </NuxtLink>
@@ -87,7 +90,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                                 <Transition :css="false" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
                                                     <ul v-show="openMenus.has(`${i}-${j}`)" class="sub-menu">
                                                         <li v-for="(sub, k) in child.children" :key="k" class="menu-item">
-                                                            <NuxtLink :to="sub.to ?? '#'" class="menu-link" active-class="active">
+                                                            <NuxtLink :to="linkOf(sub)" class="menu-link" active-class="active">
                                                                 <span class="menu-text">{{ sub.label }}</span>
                                                             </NuxtLink>
                                                         </li>
@@ -95,7 +98,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                                 </Transition>
                                             </template>
 
-                                            <NuxtLink v-else :to="child.to ?? '#'" class="menu-link" :class="{ active: isActive(child) }">
+                                            <NuxtLink v-else :to="linkOf(child)" class="menu-link" :class="{ active: isActive(child) }">
                                                 <span class="menu-text">{{ child.label }}</span>
                                             </NuxtLink>
                                         </li>
@@ -104,7 +107,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                 </Transition>
                             </template>
 
-                            <NuxtLink v-else :to="item.to ?? '#'" class="menu-link" :class="{ active: isActive(item) }">
+                            <NuxtLink v-else :to="linkOf(item)" class="menu-link" :class="{ active: isActive(item) }">
                                 <span v-if="item.icon" class="menu-icon"><i :class="item.icon"></i></span>
                                 <span class="menu-text">{{ item.label }}</span>
                             </NuxtLink>

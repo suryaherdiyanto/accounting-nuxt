@@ -2,7 +2,7 @@ import type { UploadedFile } from '#shared/upload'
 
 // One request per file, so each has its own progress and can be cancelled.
 // XHR because `fetch` can't report upload progress
-function send(file: File, onProgress: (percent: number) => void) {
+function send(url: string, file: File, onProgress: (percent: number) => void) {
     const xhr = new XMLHttpRequest()
     const response = new Promise<UploadedFile>((resolve, reject) => {
         xhr.upload.onprogress = (event) => {
@@ -16,7 +16,7 @@ function send(file: File, onProgress: (percent: number) => void) {
         xhr.onerror = () => reject(new Error('Koneksi ke server gagal'))
         xhr.onabort = () => reject(new Error('Unggahan dibatalkan'))
 
-        xhr.open('POST', '/api/files')
+        xhr.open('POST', url)
         xhr.responseType = 'json'
         xhr.setRequestHeader('Accept', 'application/json')
         // XHR isn't covered by `$csrfFetch`
@@ -37,6 +37,7 @@ export function useFileUpload(files: Ref<File[]>, options: {
     onUploaded: (file: File, uploaded: UploadedFile) => void
     onFailed: (file: File, message: string) => void
 }) {
+    const { organization } = useOrganization()
     const progress = shallowReactive(new Map<File, number>())
     // Also holds finished uploads, so a file is never sent twice
     const uploads = new Map<File, () => void>()
@@ -49,7 +50,7 @@ export function useFileUpload(files: Ref<File[]>, options: {
     }
 
     function start(file: File) {
-        const request = send(file, (percent) => {
+        const request = send(`/api/organizations/${organization.value?.id}/files`, file, (percent) => {
             if (uploads.get(file) === request.abort) progress.set(file, percent)
         })
         uploads.set(file, request.abort)

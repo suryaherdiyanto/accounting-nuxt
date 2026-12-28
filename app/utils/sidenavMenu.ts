@@ -2,18 +2,19 @@ export interface SidenavMenuItem {
   title?: string
   label?: string
   icon?: string
+  // Within the organization, '/coa' opens '/{id}/coa'
   to?: string
   children?: SidenavMenuItem[]
 }
 
 export const sidenavMenu: SidenavMenuItem[] = [
   { title: "Akunting" },
-  { label: "Lis Akun", icon: 'iconify lucide--chart-bar', to: '/app/coa' },
+  { label: "Lis Akun", icon: 'iconify lucide--chart-bar', to: '/coa' },
   { label: "Jurnal", icon: 'iconify lucide--file-text', to: '#' },
 
   { title: "Manajemen" },
   { label: "Produk", icon: 'iconify lucide--package', to: '#' },
-  { label: "Kategori", icon: 'iconify lucide--tags', to: '/app/categories' },
+  { label: "Kategori", icon: 'iconify lucide--tags', to: '/categories' },
   { label: "Customer", icon: 'iconify lucide--user', to: '#' },
   { label: "Vendor", icon: 'iconify lucide--users', to: '#' },
 

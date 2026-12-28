@@ -12,7 +12,7 @@ async function login() {
     try {
         await $csrfFetch('/api/auth/login', { method: 'POST', body: { email: email.value } })
         await refreshSession()
-        await navigateTo('/app/dashboard')
+        await navigateTo('/app')
     } catch (e: any) {
         toast.error(getErrorMessage(e))
     } finally {

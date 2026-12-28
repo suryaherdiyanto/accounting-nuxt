@@ -23,6 +23,7 @@ async function mount(props: Record<string, unknown> = {}) {
 
 // The environment's File isn't a Blob to the real implementation
 beforeEach(() => {
+	useState('organization').value = { id: 'orgAbc1234', name: 'Toko' }
 	vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:thumbnail')
 	vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
 })
@@ -144,7 +145,7 @@ describe('AppFileUpload', () => {
 			await drop(file('nota #1.pdf'))
 			await drop(file('b.pdf'))
 
-			expect(FakeXhr.requests.map(request => [request.url, request.file.name])).toEqual([['/api/files', 'nota #1.pdf'], ['/api/files', 'b.pdf']])
+			expect(FakeXhr.requests.map(request => [request.url, request.file.name])).toEqual([['/api/organizations/orgAbc1234/files', 'nota #1.pdf'], ['/api/organizations/orgAbc1234/files', 'b.pdf']])
 			const [first] = FakeXhr.requests
 
 			first!.upload.onprogress!({ lengthComputable: true, loaded: 4, total: 10 })

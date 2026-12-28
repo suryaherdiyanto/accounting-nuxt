@@ -1,6 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
+import { beforeEach, describe, it, expect, vi } from 'vitest'
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
-import CoaPage from '~/pages/app/coa/index.vue'
+import CoaPage from '~/pages/app/[id]/coa/index.vue'
 
 const listed = {
 	id: 'aBcDeFgHiJ', code: '1000', name: 'Nama di daftar', account_type: 'Assets', balance: 0,
@@ -9,8 +9,8 @@ const listed = {
 
 let detailRequests = 0
 let deleteToken: string | null | undefined
-registerEndpoint('/api/coa', () => ({ items: [listed], total: 1, totalPages: 1 }))
-registerEndpoint(`/api/coa/${listed.id}`, (event) => {
+registerEndpoint('/api/organizations/orgAbc1234/coa', () => ({ items: [listed], total: 1, totalPages: 1 }))
+registerEndpoint(`/api/organizations/orgAbc1234/coa/${listed.id}`, (event) => {
 	// h3 v1 and v2 keep the method and headers in different places
 	const request = (event as any).req?.headers?.get ? (event as any).req : event
 	if (request.method === 'DELETE') {
@@ -21,6 +21,8 @@ registerEndpoint(`/api/coa/${listed.id}`, (event) => {
 	detailRequests++
 	return { ...listed, name: 'Nama terbaru' }
 })
+
+beforeEach(() => { useState('organization').value = { id: 'orgAbc1234', name: 'Toko' } })
 
 describe('COA row actions', () => {
 	it.each(['Lihat', 'Ubah', 'Hapus'])('%s fetches the record before showing the modal', async (label) => {
