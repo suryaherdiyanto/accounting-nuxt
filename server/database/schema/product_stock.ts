@@ -1,4 +1,4 @@
-import { bigserial, boolean, integer, pgEnum, pgTable, timestamp } from "drizzle-orm/pg-core";
+import { bigserial, boolean, index, integer, pgEnum, pgTable, timestamp } from "drizzle-orm/pg-core";
 
 export const productStockUnit = pgEnum("product_stock_unit", ["kilogram", "gram", "ton", "miligram", "box", "pair", "piece", "set", "dozen", "pack", "carton", "bottle", "liter", "mililiter", "meter", "gallon", "centimeter"]);
 
@@ -12,7 +12,9 @@ export const productStocks = pgTable("product_stocks", {
     created_at: timestamp("created_at").defaultNow(),
     updated_at: timestamp("updated_at").defaultNow(),
     deleted_at: timestamp("deleted_at"),
-});
+}, (table) => [
+    index("idx_product_stocks_product_id_stock").on(table.productId, table.stock)
+]);
 
 export type ProductStock = typeof productStocks.$inferSelect
 export type NewProductStock = typeof productStocks.$inferInsert
