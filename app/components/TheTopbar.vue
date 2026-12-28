@@ -21,6 +21,18 @@ const { user } = useUserSession()
 const { organization } = useOrganization()
 const logout = useLogout()
 
+// Not awaited, the topbar doesn't have to wait for the list
+const { data: organizations, status: organizationsStatus } = useFetch('/api/organizations', { lazy: true, server: false })
+
+const organizationGroups = computed(() => [
+    { label: 'Organisasi Saya', items: organizations.value?.owned ?? [] },
+    { label: 'Sebagai Anggota', items: organizations.value?.joined ?? [] },
+].filter(group => group.items.length))
+
+// Stays on the same section, e.g. '/app/{id}/coa'. Search and page belong to the previous organization
+const route = useRoute()
+const switchPath = (id: string) => `/app/${id}/${route.path.split('/')[3] || 'dashboard'}`
+
 const languages = ['Indonesia', 'English']
 </script>
 
@@ -32,10 +44,44 @@ const languages = ['Indonesia', 'English']
                     <i class="iconify lucide--align-left text-xl"></i>
                 </button>
 
-                <NuxtLink to="/organizations" title="Ganti Organisasi" class="flex min-w-0 items-center gap-2 font-semibold text-default-800 hover:text-primary">
-                    <i class="iconify lucide--building-2 size-4.5 shrink-0"></i>
-                    <span class="max-w-48 truncate">{{ organization?.name }}</span>
-                </NuxtLink>
+                <!-- Organisasi -->
+                <div class="topbar-item hs-dropdown [--placement:bottom-left] relative inline-flex">
+                    <button type="button" class="hs-dropdown-toggle flex min-w-0 cursor-pointer items-center gap-2 font-semibold text-default-800 hover:text-primary" aria-haspopup="menu" aria-expanded="false" aria-label="Ganti organisasi">
+                        <i class="iconify lucide--building-2 size-4.5 shrink-0"></i>
+                        <span class="max-w-28 truncate sm:max-w-48">{{ organization?.name }}</span>
+                        <i class="iconify lucide--chevron-down size-4 shrink-0"></i>
+                    </button>
+
+                    <div class="hs-dropdown-menu w-64" role="menu">
+                        <div class="max-h-72 overflow-y-auto">
+                            <template v-for="group in organizationGroups" :key="group.label">
+                                <p class="px-3 py-1.5 text-xs font-semibold text-default-500">{{ group.label }}</p>
+                                <NuxtLink
+                                    v-for="item in group.items"
+                                    :key="item.id"
+                                    :to="switchPath(item.id)"
+                                    role="menuitem"
+                                    :aria-current="item.id === organization?.id ? 'true' : undefined"
+                                    class="flex items-center justify-between gap-3 rounded px-3 py-1.5 font-medium hover:bg-default-150"
+                                    :class="item.id === organization?.id ? 'text-primary' : 'text-default-600'"
+                                >
+                                    <span class="truncate">{{ item.name }}</span>
+                                    <i v-if="item.id === organization?.id" class="iconify lucide--check size-4 shrink-0"></i>
+                                </NuxtLink>
+                            </template>
+                            <p v-if="!organizationGroups.length" class="px-3 py-1.5 text-default-500">
+                                {{ organizationsStatus === 'error' ? 'Gagal memuat organisasi' : 'Memuat...' }}
+                            </p>
+                        </div>
+
+                        <div class="border-t border-default-200 -mx-2 my-2"></div>
+
+                        <NuxtLink to="/organizations" role="menuitem" class="flex items-center gap-x-3.5 rounded px-3 py-1.5 font-medium text-default-600 hover:bg-default-150">
+                            <i class="iconify lucide--settings-2 size-4"></i>
+                            Kelola Organisasi
+                        </NuxtLink>
+                    </div>
+                </div>
             </div>
 
             <div class="flex items-center gap-3">
