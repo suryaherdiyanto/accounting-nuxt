@@ -41,20 +41,13 @@ const assertReferencesExist = async (data: OrganizationInput) => {
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
 
-// The last month of the 12 month period, e.g. 1/2026 ends in 12/2026 and 4/2026 in 3/2027
-const fiscalEnd = (month: number, year: number) => month === 1 ? { month: 12, year } : { month: month - 1, year: year + 1 }
-
-const toColumns = (data: OrganizationInput) => {
-    const end = fiscalEnd(data.fiscal_month_start, data.fiscal_year_start)
-
-    return {
-        ...data,
-        fiscal_month_start: String(data.fiscal_month_start),
-        fiscal_year_start: String(data.fiscal_year_start),
-        fiscal_month_end: String(end.month),
-        fiscal_year_end: String(end.year)
-    }
-}
+const toColumns = (data: OrganizationInput) => ({
+    ...data,
+    fiscal_month_start: String(data.fiscal_month_start),
+    fiscal_year_start: String(data.fiscal_year_start),
+    fiscal_month_end: String(data.fiscal_month_end),
+    fiscal_year_end: String(data.fiscal_year_end)
+})
 
 const create = async (userId: number, input: unknown): Promise<Organization> => {
     const data = parseInput(input)

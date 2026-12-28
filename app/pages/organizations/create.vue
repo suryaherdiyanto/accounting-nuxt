@@ -22,6 +22,8 @@ const form = ref<OrganizationFormData>({
     timezone_id: '',
     fiscal_month_start: '1',
     fiscal_year_start: new Date().getFullYear(),
+    fiscal_month_end: '12',
+    fiscal_year_end: new Date().getFullYear(),
 })
 const formErrors = ref<Record<string, string>>({})
 const saving = ref(false)

@@ -19,5 +19,7 @@ export const toOrganizationDetailResponse = (organization: Organization, userId:
 	timezone_id: encodeId(organization.timezone_id),
 	fiscal_month_start: organization.fiscal_month_start,
 	fiscal_year_start: organization.fiscal_year_start,
+	fiscal_month_end: organization.fiscal_month_end,
+	fiscal_year_end: organization.fiscal_year_end,
 	is_owner: organization.user_id === userId,
 })

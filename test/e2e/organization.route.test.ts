@@ -57,6 +57,8 @@ const createOrganization = async (headers: Headers, name: string): Promise<strin
     timezone_id: options.timezones[0].value,
     fiscal_month_start: '1',
     fiscal_year_start: 2026,
+    fiscal_month_end: '12',
+    fiscal_year_end: 2026,
   })
   expect(res.status).toBe(201)
   return (await res.json()).id
@@ -187,6 +189,7 @@ describe('organization routes', () => {
     const url = `/api/organizations/${first}`
     const { id, is_owner, ...detail } = await (await send(owner, 'GET', url)).json()
     expect(is_owner).toBe(true)
+    expect(detail).toMatchObject({ fiscal_month_end: '12', fiscal_year_end: '2026' })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }
 

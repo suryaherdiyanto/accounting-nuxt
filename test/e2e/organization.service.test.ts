@@ -19,7 +19,7 @@ const pool = new Pool({
 })
 
 const [owner, member, outsider] = [1, 2, 3]
-const valid = { name: "Toko Maju", sector_id: 1, country_id: 1, currency_id: 1, timezone_id: 1, fiscal_month_start: "1", fiscal_year_start: 2026 }
+const valid = { name: "Toko Maju", sector_id: 1, country_id: 1, currency_id: 1, timezone_id: 1, fiscal_month_start: "1", fiscal_year_start: 2026, fiscal_month_end: "12", fiscal_year_end: 2026 }
 const names = (items: { name: string }[]) => items.map(item => item.name)
 
 describe("Organization Service", () => {
@@ -45,8 +45,8 @@ describe("Organization Service", () => {
                 fiscal_month_start: "1", fiscal_year_start: "2026", fiscal_month_end: "12", fiscal_year_end: "2026",
             })
         })
-        it("should end the fiscal period in the next year when it doesn't start in January", async () => {
-            const organization = await organizationService.create(outsider, { ...valid, fiscal_month_start: 4 })
+        it("should store a fiscal period that ends in the next year", async () => {
+            const organization = await organizationService.create(outsider, { ...valid, fiscal_month_start: 4, fiscal_month_end: 3, fiscal_year_end: 2027 })
 
             expect(organization).toMatchObject({ fiscal_month_end: "3", fiscal_year_end: "2027" })
         })
@@ -59,16 +59,22 @@ describe("Organization Service", () => {
             const error = await organizationService.create(owner, {}).catch(e => e)
 
             expect(error).toBeInstanceOf(ValidationError)
-            expect(Object.keys(error.errors).sort()).toEqual(["country_id", "currency_id", "fiscal_month_start", "fiscal_year_start", "name", "sector_id", "timezone_id"])
+            expect(Object.keys(error.errors).sort()).toEqual(["country_id", "currency_id", "fiscal_month_end", "fiscal_month_start", "fiscal_year_end", "fiscal_year_start", "name", "sector_id", "timezone_id"])
             await expect(organizationService.create(owner, null)).rejects.toBeInstanceOf(ValidationError)
         })
         it.each([
             ["fiscal_month_start", 13], ["fiscal_month_start", ""], ["fiscal_year_start", "abc"], ["fiscal_year_start", ""],
+            ["fiscal_month_end", 13], ["fiscal_month_end", ""], ["fiscal_year_end", "abc"], ["fiscal_year_end", ""], ["fiscal_year_end", 2025],
             ["email", "bukan-email"], ["phone", "telepon"], ["sector_id", null], ["name", "a".repeat(101)],
         ])("should reject an invalid %s: %j", async (field, value) => {
             const error = await organizationService.create(owner, { ...valid, [field]: value }).catch(e => e)
 
             expect(Object.keys(error.errors)).toEqual([field])
+        })
+        it("should reject a fiscal period that ends before it starts in the same year", async () => {
+            const error = await organizationService.create(owner, { ...valid, fiscal_month_start: 4, fiscal_month_end: 3 }).catch(e => e)
+
+            expect(Object.keys(error.errors)).toEqual(["fiscal_month_end"])
         })
         it("should reject references that do not exist", async () => {
             const error = await organizationService.create(owner, { ...valid, sector_id: 99, country_id: 99, currency_id: 99, timezone_id: 99 }).catch(e => e)
@@ -121,7 +127,7 @@ describe("Organization Service", () => {
         })
 
         it("should update the organization and its fiscal end", async () => {
-            const updated = await organizationService.update(owner, id, { ...valid, name: "Baru", fiscal_month_start: 7, user_id: outsider })
+            const updated = await organizationService.update(owner, id, { ...valid, name: "Baru", fiscal_month_start: 7, fiscal_month_end: 6, fiscal_year_end: 2027, user_id: outsider })
 
             expect(updated).toMatchObject({ id, name: "Baru", user_id: owner, fiscal_month_end: "6", fiscal_year_end: "2027" })
         })

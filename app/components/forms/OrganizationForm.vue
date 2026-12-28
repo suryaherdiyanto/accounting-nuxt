@@ -10,6 +10,8 @@ export type OrganizationFormData = {
     timezone_id: string
     fiscal_month_start: string
     fiscal_year_start: string | number
+    fiscal_month_end: string
+    fiscal_year_end: string | number
 }
 
 type Option = { label: string, value: string }
@@ -29,6 +31,22 @@ const model = defineModel<OrganizationFormData>({ required: true })
 
 const monthOptions = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
     .map((label, index) => ({ label, value: String(index + 1) }))
+
+// The last month of a 12 month period, e.g. 1/2026 ends in 12/2026 and 4/2026 in 3/2027
+const defaultEnd = (month: string, year: string | number) => ({
+    month: month === '1' ? '12' : String(Number(month) - 1),
+    year: month === '1' || year === '' ? year : Number(year) + 1,
+})
+
+// The end follows the start, until it is changed to something other than 12 months
+watch(() => [model.value.fiscal_month_start, model.value.fiscal_year_start] as const, (start, oldStart) => {
+    const oldEnd = defaultEnd(...oldStart)
+    if (model.value.fiscal_month_end !== oldEnd.month || String(model.value.fiscal_year_end) !== String(oldEnd.year)) return
+
+    const end = defaultEnd(...start)
+    model.value.fiscal_month_end = end.month
+    model.value.fiscal_year_end = end.year
+})
 </script>
 
 <template>
@@ -37,11 +55,13 @@ const monthOptions = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'J
 
         <div class="grid gap-x-4 md:grid-cols-2">
             <AppSelect v-model="model.sector_id" label="Sektor Bisnis" placeholder="Pilih sektor bisnis" :options="options.sectors" is-required :error-message="errors?.sector_id" />
-            <AppSelect v-model="model.country_id" label="Negara" placeholder="Pilih negara" :options="options.countries" is-required :error-message="errors?.country_id" />
-            <AppSelect v-model="model.currency_id" label="Mata Uang" placeholder="Pilih mata uang" :options="options.currencies" is-required :error-message="errors?.currency_id" />
-            <AppSelect v-model="model.timezone_id" label="Zona Waktu" placeholder="Pilih zona waktu" :options="options.timezones" is-required :error-message="errors?.timezone_id" />
+            <AppSelect v-model="model.country_id" label="Negara" placeholder="Pilih negara" :options="options.countries" filterable is-required :error-message="errors?.country_id" />
+            <AppSelect v-model="model.currency_id" label="Mata Uang" placeholder="Pilih mata uang" :options="options.currencies" filterable is-required :error-message="errors?.currency_id" />
+            <AppSelect v-model="model.timezone_id" label="Zona Waktu" placeholder="Pilih zona waktu" :options="options.timezones" filterable is-required :error-message="errors?.timezone_id" />
             <AppSelect v-model="model.fiscal_month_start" label="Bulan Awal Fiskal" placeholder="Pilih bulan" :options="monthOptions" is-required :error-message="errors?.fiscal_month_start" />
             <AppTextInput v-model="model.fiscal_year_start" type="number" label="Tahun Awal Fiskal" placeholder="Contoh: 2026" is-required :error-message="errors?.fiscal_year_start" />
+            <AppSelect v-model="model.fiscal_month_end" label="Bulan Akhir Fiskal" placeholder="Pilih bulan" :options="monthOptions" is-required :error-message="errors?.fiscal_month_end" />
+            <AppTextInput v-model="model.fiscal_year_end" type="number" label="Tahun Akhir Fiskal" placeholder="Contoh: 2026" is-required :error-message="errors?.fiscal_year_end" />
             <AppTextInput v-model="model.email" type="email" label="Email" placeholder="Contoh: info@perusahaan.com" maxlength="255" :error-message="errors?.email" />
             <AppTextInput v-model="model.phone" type="tel" label="Nomor Telepon" placeholder="Contoh: +62 21 1234567" maxlength="20" :error-message="errors?.phone" />
         </div>
