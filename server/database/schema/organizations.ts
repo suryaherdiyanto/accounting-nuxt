@@ -8,7 +8,7 @@ export const organizations = pgTable("organizations", {
   sector_id: bigserial("sector_id", { mode: "number" }).notNull(),
   email: varchar("email"),
   phone: varchar("phone"),
-  timezone: varchar("timezone").notNull(),
+  timezone_id: bigserial("timezone_id", { mode: "number" }).notNull(),
   user_id: bigserial("user_id", { mode: "number" }).notNull(),
   country_id: bigserial("country_id", { mode: "number" }).notNull(),
   currency_id: bigserial("currency_id", { mode: "number" }).notNull(),
