@@ -36,16 +36,6 @@ const languages = ['Indonesia', 'English']
                     <i class="iconify lucide--building-2 size-4.5 shrink-0"></i>
                     <span class="max-w-48 truncate">{{ organization?.name }}</span>
                 </NuxtLink>
-
-                <div class="lg:flex hidden items-center relative">
-                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                        <i class="iconify tabler--search text-base"></i>
-                    </div>
-                    <input type="search" id="topbar-search" class="form-input px-12 text-sm rounded border-transparent focus:border-transparent w-60" placeholder="Cari sesuatu...">
-                    <button type="button" class="absolute inset-y-0 end-0 flex items-center pe-4">
-                        <span class="ms-auto font-medium">⌘ K</span>
-                    </button>
-                </div>
             </div>
 
             <div class="flex items-center gap-3">
