@@ -8,3 +8,4 @@ export * from './business_sector'
 export * from './organizations'
 
 export * from './timezone'
+export * from './user_organization'
