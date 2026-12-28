@@ -82,8 +82,8 @@ describe("File Service", () => {
 		it("should stop an oversized or empty stream and leave no file", async () => {
 			const before = (await storedFiles()).length
 
-			await expect(upload("a.txt", source(new Uint8Array(MAX_UPLOAD_SIZE + 1)))).rejects.toThrow("maksimal 10 MB")
-			await expect(upload("a.txt", source(""))).rejects.toThrow("Berkas kosong")
+			await expect(upload("a.txt", source(new Uint8Array(MAX_UPLOAD_SIZE + 1)))).rejects.toThrow("errors.file.tooLarge")
+			await expect(upload("a.txt", source(""))).rejects.toThrow("errors.file.empty")
 			expect((await storedFiles()).length).toBe(before)
 		})
 		it("should leave no file when the upload is interrupted", async () => {
@@ -117,15 +117,15 @@ describe("File Service", () => {
 		it("should keep nothing when one file is refused", async () => {
 			const before = { files: (await storedFiles()).length, records: await recorded() }
 
-			await expect(fileService.uploadMany(1, parts("a.txt", "virus.exe"))).rejects.toThrow("tidak didukung")
+			await expect(fileService.uploadMany(1, parts("a.txt", "virus.exe"))).rejects.toThrow("errors.file.unsupported")
 			expect({ files: (await storedFiles()).length, records: await recorded() }).toEqual(before)
 		})
 		it("should refuse an empty or too long list", async () => {
 			const before = await recorded()
 			const names = Array.from({ length: MAX_UPLOAD_FILES + 1 }, (_, index) => `${index}.txt`)
 
-			await expect(fileService.uploadMany(1, parts())).rejects.toThrow("Tidak ada berkas")
-			await expect(fileService.uploadMany(1, parts(...names))).rejects.toThrow("Maksimal 10 berkas")
+			await expect(fileService.uploadMany(1, parts())).rejects.toThrow("errors.file.none")
+			await expect(fileService.uploadMany(1, parts(...names))).rejects.toThrow("errors.file.tooMany")
 			expect(await recorded()).toBe(before)
 		})
 	})

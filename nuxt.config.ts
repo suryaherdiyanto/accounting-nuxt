@@ -2,7 +2,18 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/google-fonts', 'nuxt-auth-utils', 'nuxt-csurf', '@nuxt/test-utils/module'],
+  modules: ['@nuxtjs/google-fonts', 'nuxt-auth-utils', 'nuxt-csurf', '@nuxtjs/i18n', '@nuxt/test-utils/module'],
+  i18n: {
+    // The language is not part of the URL
+    strategy: 'no_prefix',
+    defaultLocale: 'id',
+    locales: [
+      { code: 'id', name: 'Indonesia', file: 'id.json' },
+      { code: 'en', name: 'English', file: 'en.json' },
+    ],
+    // Would use a cookie, the choice is kept in localStorage (see `useLanguage`)
+    detectBrowserLanguage: false,
+  },
   csurf: {
     // DELETE isn't protected by default
     methodsToProtect: ['POST', 'PUT', 'PATCH', 'DELETE'],

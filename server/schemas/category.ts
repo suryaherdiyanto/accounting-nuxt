@@ -9,10 +9,10 @@ export const querySchema = z.object({
 
 // Body of create and edit, an empty slug is derived from the name
 export const categorySchema = z.object({
-	name: z.string({ error: 'Nama kategori wajib diisi' }).trim().min(1, 'Nama kategori wajib diisi').max(50, 'Nama kategori maksimal 50 karakter'),
-	slug: z.string({ error: 'Slug tidak valid' }).trim().max(50, 'Slug maksimal 50 karakter').optional(),
+	name: z.string({ error: 'errors.category.name.required' }).trim().min(1, 'errors.category.name.required').max(50, 'errors.category.name.max'),
+	slug: z.string({ error: 'errors.category.slug.invalid' }).trim().max(50, 'errors.category.slug.max').optional(),
 	// Optional, stored as null when empty
-	description: z.string({ error: 'Deskripsi tidak valid' }).trim().max(255, 'Deskripsi maksimal 255 karakter').nullish().transform(value => value || null),
+	description: z.string({ error: 'errors.category.description.invalid' }).trim().max(255, 'errors.category.description.max').nullish().transform(value => value || null),
 })
 
 export type CategoryInput = z.infer<typeof categorySchema>

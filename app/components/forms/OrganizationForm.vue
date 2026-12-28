@@ -29,8 +29,9 @@ defineEmits<{
 
 const model = defineModel<OrganizationFormData>({ required: true })
 
-const monthOptions = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
-    .map((label, index) => ({ label, value: String(index + 1) }))
+const { t } = useI18n()
+const monthOptions = computed(() => Array.from({ length: 12 }, (_, index) => String(index + 1))
+    .map(value => ({ label: t(`months.${value}`), value })))
 
 // The last month of a 12 month period, e.g. 1/2026 ends in 12/2026 and 4/2026 in 3/2027
 const defaultEnd = (month: string, year: string | number) => ({
@@ -51,21 +52,21 @@ watch(() => [model.value.fiscal_month_start, model.value.fiscal_year_start] as c
 
 <template>
     <form :id="id" novalidate @submit.prevent="$emit('submit')">
-        <AppTextInput v-model="model.name" label="Nama Organisasi" placeholder="Contoh: PT Maju Bersama" maxlength="100" is-required :error-message="errors?.name" />
+        <AppTextInput v-model="model.name" :label="$t('organization.name')" :placeholder="$t('organization.namePlaceholder')" maxlength="100" is-required :error-message="errors?.name" />
 
         <div class="grid gap-x-4 md:grid-cols-2">
-            <AppSelect v-model="model.sector_id" label="Sektor Bisnis" placeholder="Pilih sektor bisnis" :options="options.sectors" is-required :error-message="errors?.sector_id" />
-            <AppSelect v-model="model.country_id" label="Negara" placeholder="Pilih negara" :options="options.countries" filterable is-required :error-message="errors?.country_id" />
-            <AppSelect v-model="model.currency_id" label="Mata Uang" placeholder="Pilih mata uang" :options="options.currencies" filterable is-required :error-message="errors?.currency_id" />
-            <AppSelect v-model="model.timezone_id" label="Zona Waktu" placeholder="Pilih zona waktu" :options="options.timezones" filterable is-required :error-message="errors?.timezone_id" />
-            <AppSelect v-model="model.fiscal_month_start" label="Bulan Awal Fiskal" placeholder="Pilih bulan" :options="monthOptions" is-required :error-message="errors?.fiscal_month_start" />
-            <AppTextInput v-model="model.fiscal_year_start" type="number" label="Tahun Awal Fiskal" placeholder="Contoh: 2026" is-required :error-message="errors?.fiscal_year_start" />
-            <AppSelect v-model="model.fiscal_month_end" label="Bulan Akhir Fiskal" placeholder="Pilih bulan" :options="monthOptions" is-required :error-message="errors?.fiscal_month_end" />
-            <AppTextInput v-model="model.fiscal_year_end" type="number" label="Tahun Akhir Fiskal" placeholder="Contoh: 2026" is-required :error-message="errors?.fiscal_year_end" />
-            <AppTextInput v-model="model.email" type="email" label="Email" placeholder="Contoh: info@perusahaan.com" maxlength="255" :error-message="errors?.email" />
-            <AppTextInput v-model="model.phone" type="tel" label="Nomor Telepon" placeholder="Contoh: +62 21 1234567" maxlength="20" :error-message="errors?.phone" />
+            <AppSelect v-model="model.sector_id" :label="$t('organization.sector')" :placeholder="$t('organization.sectorPlaceholder')" :options="options.sectors" is-required :error-message="errors?.sector_id" />
+            <AppSelect v-model="model.country_id" :label="$t('organization.country')" :placeholder="$t('organization.countryPlaceholder')" :options="options.countries" filterable is-required :error-message="errors?.country_id" />
+            <AppSelect v-model="model.currency_id" :label="$t('organization.currency')" :placeholder="$t('organization.currencyPlaceholder')" :options="options.currencies" filterable is-required :error-message="errors?.currency_id" />
+            <AppSelect v-model="model.timezone_id" :label="$t('organization.timezone')" :placeholder="$t('organization.timezonePlaceholder')" :options="options.timezones" filterable is-required :error-message="errors?.timezone_id" />
+            <AppSelect v-model="model.fiscal_month_start" :label="$t('organization.fiscalMonthStart')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscal_month_start" />
+            <AppTextInput v-model="model.fiscal_year_start" type="number" :label="$t('organization.fiscalYearStart')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscal_year_start" />
+            <AppSelect v-model="model.fiscal_month_end" :label="$t('organization.fiscalMonthEnd')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscal_month_end" />
+            <AppTextInput v-model="model.fiscal_year_end" type="number" :label="$t('organization.fiscalYearEnd')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscal_year_end" />
+            <AppTextInput v-model="model.email" type="email" :label="$t('organization.email')" :placeholder="$t('organization.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
+            <AppTextInput v-model="model.phone" type="tel" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" maxlength="20" :error-message="errors?.phone" />
         </div>
 
-        <AppTextarea v-model="model.description" label="Deskripsi" placeholder="Jelaskan organisasi Anda" maxlength="255" :error-message="errors?.description" />
+        <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('organization.descriptionPlaceholder')" maxlength="255" :error-message="errors?.description" />
     </form>
 </template>

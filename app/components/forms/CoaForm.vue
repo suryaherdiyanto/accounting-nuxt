@@ -15,17 +15,20 @@ defineEmits<{
     submit: []
 }>()
 
+const { t } = useI18n()
+const accountTypeOptions = computed(() => accountTypes.map(value => ({ value, label: t(`coa.types.${value}`) })))
+
 const model = defineModel<CoaFormData>({ required: true })
 </script>
 
 <template>
     <form :id="id" novalidate @submit.prevent="$emit('submit')">
-        <AppTextInput v-model="model.code" label="Kode Akun" placeholder="Contoh: 1000" is-required :error-message="errors?.code" />
-        <AppTextInput v-model="model.name" label="Nama Akun" placeholder="Contoh: Kas" is-required :error-message="errors?.name" />
+        <AppTextInput v-model="model.code" :label="$t('coa.codeLabel')" :placeholder="$t('coa.codePlaceholder')" is-required :error-message="errors?.code" />
+        <AppTextInput v-model="model.name" :label="$t('coa.name')" :placeholder="$t('coa.namePlaceholder')" is-required :error-message="errors?.name" />
         <AppSelect
             v-model="model.account_type"
-            label="Tipe Akun"
-            placeholder="Pilih tipe akun"
+            :label="$t('coa.type')"
+            :placeholder="$t('coa.typePlaceholder')"
             :options="accountTypeOptions"
             is-required
             :error-message="errors?.account_type"

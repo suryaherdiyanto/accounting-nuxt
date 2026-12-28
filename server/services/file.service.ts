@@ -10,7 +10,7 @@ import StorageService from "./storage.service";
 
 const storage = new StorageService(new LocalStorage(process.env.UPLOAD_PATH || undefined))
 
-const tooLarge = () => new ValidationError({ file: `Ukuran berkas maksimal ${MAX_UPLOAD_SIZE / 1024 / 1024} MB` })
+const tooLarge = () => new ValidationError({ file: { key: "errors.file.tooLarge", params: { max: MAX_UPLOAD_SIZE / 1024 / 1024 } } })
 
 type UploadPart = {
 	filename: string,
@@ -20,12 +20,12 @@ type UploadPart = {
 
 const upload = async (organizationId: number, { open, ...input }: UploadPart): Promise<FileManager> => {
 	const result = uploadSchema.safeParse(input)
-	if (!result.success) throw new ValidationError({ filename: result.error.issues[0]!.message })
+	if (!result.success) throw ValidationError.fromZod(result.error)
 
 	const { filename } = result.data
 	const extension = extname(filename).slice(1).toLowerCase()
 
-	if (!UPLOAD_EXTENSIONS.includes(extension)) throw new ValidationError({ file: "Tipe berkas tidak didukung" })
+	if (!UPLOAD_EXTENSIONS.includes(extension)) throw new ValidationError({ file: "errors.file.unsupported" })
 
 	// Never the client's name on disk, it may contain path segments or collide
 	const storedName = `${randomUUID()}.${extension}`
@@ -43,7 +43,7 @@ const upload = async (organizationId: number, { open, ...input }: UploadPart): P
 	await storage.putStream(storedName, open().pipeThrough(counter), dir)
 
 	try {
-		if (size === 0) throw new ValidationError({ file: "Berkas kosong" })
+		if (size === 0) throw new ValidationError({ file: "errors.file.empty" })
 
 		const file = await fileManagerRepo.create(organizationId, {
 			filename,
@@ -69,11 +69,11 @@ const uploadMany = async (organizationId: number, parts: AsyncIterable<UploadPar
 	try {
 		for await (const part of parts) {
 			if (saved.length === MAX_UPLOAD_FILES) {
-				throw new ValidationError({ file: `Maksimal ${MAX_UPLOAD_FILES} berkas per unggahan` })
+				throw new ValidationError({ file: { key: "errors.file.tooMany", params: { max: MAX_UPLOAD_FILES } } })
 			}
 			saved.push(await upload(organizationId, part))
 		}
-		if (!saved.length) throw new ValidationError({ file: "Tidak ada berkas yang diunggah" })
+		if (!saved.length) throw new ValidationError({ file: "errors.file.none" })
 
 		return saved
 	} catch (error) {

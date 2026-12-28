@@ -17,9 +17,9 @@ export const querySchema = z.object({
 
 // Body of create and edit
 export const coaSchema = z.object({
-	code: z.string({ error: 'Kode akun wajib diisi' }).trim().min(1, 'Kode akun wajib diisi').max(20, 'Kode akun maksimal 20 karakter'),
-	name: z.string({ error: 'Nama akun wajib diisi' }).trim().min(1, 'Nama akun wajib diisi').max(100, 'Nama akun maksimal 100 karakter'),
-	account_type: z.enum(accountTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'Tipe akun wajib dipilih' : 'Tipe akun tidak valid' }),
+	code: z.string({ error: 'errors.coa.code.required' }).trim().min(1, 'errors.coa.code.required').max(20, 'errors.coa.code.max'),
+	name: z.string({ error: 'errors.coa.name.required' }).trim().min(1, 'errors.coa.name.required').max(100, 'errors.coa.name.max'),
+	account_type: z.enum(accountTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.coa.account_type.required' : 'errors.coa.account_type.invalid' }),
 })
 
 export type ChartOfAccountInput = z.infer<typeof coaSchema>

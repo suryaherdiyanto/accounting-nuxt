@@ -66,14 +66,14 @@ function isActive(item: SidenavMenuItem): boolean {
                 <ul class="side-nav p-3">
                     <template v-for="(item, i) in sidenavMenu" :key="i">
                         <li v-if="item.title" class="menu-title">
-                            <span>{{ item.title }}</span>
+                            <span>{{ $t(item.title) }}</span>
                         </li>
 
                         <li v-else class="menu-item" :class="{ active: isActive(item) }">
                             <template v-if="item.children">
                                 <a href="#" class="menu-link" :class="{ open: openMenus.has(`${i}`), active: isActive(item) }" @click.prevent="toggleMenu(`${i}`)">
                                     <span v-if="item.icon" class="menu-icon"><i :class="item.icon"></i></span>
-                                    <span class="menu-text">{{ item.label }}</span>
+                                    <span class="menu-text">{{ $t(item.label ?? '') }}</span>
                                     <span class="menu-arrow"><i class="iconify tabler--chevron-right transition-transform" :class="{ 'rotate-90': openMenus.has(`${i}`) }"></i></span>
                                 </a>
 
@@ -83,7 +83,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                         <li class="menu-item" :class="{ active: isActive(child) }">
                                             <template v-if="child.children">
                                                 <a href="#" class="menu-link" :class="{ open: openMenus.has(`${i}-${j}`) }" @click.prevent="toggleMenu(`${i}-${j}`)">
-                                                    <span class="menu-text">{{ child.label }}</span>
+                                                    <span class="menu-text">{{ $t(child.label ?? '') }}</span>
                                                     <span class="menu-arrow"><i class="iconify tabler--chevron-right transition-transform" :class="{ 'rotate-90': openMenus.has(`${i}-${j}`) }"></i></span>
                                                 </a>
 
@@ -91,7 +91,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                                     <ul v-show="openMenus.has(`${i}-${j}`)" class="sub-menu">
                                                         <li v-for="(sub, k) in child.children" :key="k" class="menu-item">
                                                             <NuxtLink :to="linkOf(sub)" class="menu-link" active-class="active">
-                                                                <span class="menu-text">{{ sub.label }}</span>
+                                                                <span class="menu-text">{{ $t(sub.label ?? '') }}</span>
                                                             </NuxtLink>
                                                         </li>
                                                     </ul>
@@ -99,7 +99,7 @@ function isActive(item: SidenavMenuItem): boolean {
                                             </template>
 
                                             <NuxtLink v-else :to="linkOf(child)" class="menu-link" :class="{ active: isActive(child) }">
-                                                <span class="menu-text">{{ child.label }}</span>
+                                                <span class="menu-text">{{ $t(child.label ?? '') }}</span>
                                             </NuxtLink>
                                         </li>
                                     </template>
@@ -109,7 +109,7 @@ function isActive(item: SidenavMenuItem): boolean {
 
                             <NuxtLink v-else :to="linkOf(item)" class="menu-link" :class="{ active: isActive(item) }">
                                 <span v-if="item.icon" class="menu-icon"><i :class="item.icon"></i></span>
-                                <span class="menu-text">{{ item.label }}</span>
+                                <span class="menu-text">{{ $t(item.label ?? '') }}</span>
                             </NuxtLink>
                         </li>
                     </template>

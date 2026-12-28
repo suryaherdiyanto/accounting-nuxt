@@ -1,3 +1,8 @@
+<script setup lang="ts">
+const { locale } = useI18n()
+useHead({ htmlAttrs: { lang: locale } })
+</script>
+
 <template>
   <div>
     <!-- throttle 0, so the bar also shows on fast page changes -->

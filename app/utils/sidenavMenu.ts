@@ -1,4 +1,5 @@
 export interface SidenavMenuItem {
+  // `title` and `label` are keys of the locale files
   title?: string
   label?: string
   icon?: string
@@ -8,32 +9,32 @@ export interface SidenavMenuItem {
 }
 
 export const sidenavMenu: SidenavMenuItem[] = [
-  { title: "Akunting" },
-  { label: "Lis Akun", icon: 'iconify lucide--chart-bar', to: '/coa' },
-  { label: "Jurnal", icon: 'iconify lucide--file-text', to: '#' },
+  { title: 'nav.accounting' },
+  { label: 'nav.coa', icon: 'iconify lucide--chart-bar', to: '/coa' },
+  { label: 'nav.journal', icon: 'iconify lucide--file-text', to: '#' },
 
-  { title: "Manajemen" },
-  { label: "Produk", icon: 'iconify lucide--package', to: '#' },
-  { label: "Kategori", icon: 'iconify lucide--tags', to: '/categories' },
-  { label: "Customer", icon: 'iconify lucide--user', to: '#' },
-  { label: "Vendor", icon: 'iconify lucide--users', to: '#' },
+  { title: 'nav.management' },
+  { label: 'nav.products', icon: 'iconify lucide--package', to: '#' },
+  { label: 'nav.categories', icon: 'iconify lucide--tags', to: '/categories' },
+  { label: 'nav.customers', icon: 'iconify lucide--user', to: '#' },
+  { label: 'nav.vendors', icon: 'iconify lucide--users', to: '#' },
 
-  { title: "Transaksi" },
-  { label: "Invoice", icon: 'iconify lucide--scroll-text',
+  { title: 'nav.transactions' },
+  { label: 'nav.invoices', icon: 'iconify lucide--scroll-text',
     children: [
-      { label: "List Invoice", to: '#' },
-      { label: "Tambah Invoice", to: '#' }
+      { label: 'nav.invoiceList', to: '#' },
+      { label: 'nav.invoiceCreate', to: '#' }
     ]
    },
-  { label: "Expense", icon: 'iconify lucide--banknote-arrow-down',
+  { label: 'nav.expenses', icon: 'iconify lucide--banknote-arrow-down',
     children: [
-      { label: "List Expense", to: '#' },
-      { label: "Tambah Expense", to: '#' }
+      { label: 'nav.expenseList', to: '#' },
+      { label: 'nav.expenseCreate', to: '#' }
     ]
    },
 
-  { title: "Laporan"},
-  { label: "Neraca", icon: 'iconify lucide--scale', to: '#' },
-  { label: "Laba Rugi", icon: 'iconify lucide--file-chart-pie', to: '#' },
-  { label: "Arus Kas", icon: 'iconify lucide--file-chart-column', to: '#' },
+  { title: 'nav.reports'},
+  { label: 'nav.balanceSheet', icon: 'iconify lucide--scale', to: '#' },
+  { label: 'nav.profitLoss', icon: 'iconify lucide--file-chart-pie', to: '#' },
+  { label: 'nav.cashFlow', icon: 'iconify lucide--file-chart-column', to: '#' },
 ]

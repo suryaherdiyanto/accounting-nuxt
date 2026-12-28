@@ -1,12 +1,14 @@
 <script setup lang="ts">
+const { t } = useI18n()
+const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
-useHead({ title: config.public.appName + ' - Pilih Organisasi' })
+useHead({ title: () => `${config.public.appName} - ${t('organization.choose')}` })
 
-const columns: TableColumn[] = [
-    { key: 'name', label: 'Nama Organisasi' },
-    { key: 'description', label: 'Deskripsi' },
-    { key: 'actions', label: 'Aksi', class: 'w-32 text-center' },
-]
+const columns = computed<TableColumn[]>(() => [
+    { key: 'name', label: t('organization.name') },
+    { key: 'description', label: t('common.description') },
+    { key: 'actions', label: t('common.actions'), class: 'w-32 text-center' },
+])
 
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
@@ -17,8 +19,8 @@ const { data, status, refresh } = await useFetch('/api/organizations')
 type Organization = NonNullable<typeof data.value>['owned'][number]
 
 const tables = computed(() => [
-    { title: 'Organisasi Saya', owned: true, rows: data.value?.owned ?? [], emptyText: 'Anda belum memiliki organisasi' },
-    { title: 'Organisasi sebagai Anggota', owned: false, rows: data.value?.joined ?? [], emptyText: 'Anda belum menjadi anggota organisasi lain' },
+    { title: t('organization.owned'), owned: true, rows: data.value?.owned ?? [], emptyText: t('organization.ownedEmpty') },
+    { title: t('organization.joined'), owned: false, rows: data.value?.joined ?? [], emptyText: t('organization.joinedEmpty') },
 ])
 
 /* Delete */
@@ -54,7 +56,7 @@ async function remove() {
         await $csrfFetch(`/api/organizations/${id}`, { method: 'DELETE' })
         // So going back to its pages checks the access again
         if (current.value?.id === id) current.value = null
-        toast.success('Organisasi berhasil dihapus')
+        toast.success(t('organization.deleted'))
         deleting.value = null
         await refresh()
     } catch (error: any) {
@@ -67,14 +69,14 @@ async function remove() {
 
 <template>
     <div>
-        <AppPageTitle text="Pilih Organisasi" />
-        <AppBreadcrumb :items="[{ label: 'Organisasi' }, { label: 'Pilih Organisasi' }]" />
+        <AppPageTitle :text="$t('organization.choose')" />
+        <AppBreadcrumb :items="[{ label: $t('organization.title') }, { label: $t('organization.choose') }]" />
 
-        <AppCard v-for="(table, index) in tables" :key="table.title" :title="table.title" class="mb-6">
+        <AppCard v-for="(table, index) in tables" :key="String(table.owned)" :title="table.title" class="mb-6">
             <template v-if="index === 0" #action>
                 <NuxtLink to="/organizations/create" class="btn btn-sm bg-primary text-white">
                     <i class="iconify lucide--plus size-4"></i>
-                    Buat Organisasi
+                    {{ $t('organization.create') }}
                 </NuxtLink>
             </template>
 
@@ -83,25 +85,24 @@ async function remove() {
                 <template #cell-description="{ row }">{{ row.description || '-' }}</template>
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
-                        <AppActionButton icon="iconify lucide--log-in" label="Buka" @click="navigateTo(`/app/${row.id}/dashboard`)" />
+                        <AppActionButton icon="iconify lucide--log-in" :label="$t('common.open')" @click="navigateTo(`/app/${row.id}/dashboard`)" />
                         <template v-if="table.owned">
-                            <AppActionButton icon="iconify lucide--pencil" label="Ubah" @click="navigateTo(`/organizations/${row.id}/edit`)" />
-                            <AppActionButton icon="iconify lucide--trash-2" label="Hapus" variant="danger" :disabled="fetching" @click="openDelete(row)" />
+                            <AppActionButton icon="iconify lucide--pencil" :label="$t('common.edit')" @click="navigateTo(`/organizations/${row.id}/edit`)" />
+                            <AppActionButton icon="iconify lucide--trash-2" :label="$t('common.delete')" variant="danger" :disabled="fetching" @click="openDelete(row)" />
                         </template>
                     </div>
                 </template>
             </AppTable>
         </AppCard>
 
-        <AppModal v-model="deleteOpen" title="Hapus Organisasi" size="sm" :persistent="removing">
-            <p class="text-default-700">
-                Yakin ingin menghapus organisasi <span class="font-semibold">{{ deleting?.name }}</span>?
-                Anda dan semua anggotanya tidak dapat lagi membuka datanya.
-            </p>
+        <AppModal v-model="deleteOpen" :title="$t('organization.delete')" size="sm" :persistent="removing">
+            <i18n-t keypath="organization.deleteConfirm" tag="p" scope="global" class="text-default-700">
+                <template #name><span class="font-semibold">{{ deleting?.name }}</span></template>
+            </i18n-t>
 
             <template #footer>
-                <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">Batal</AppButton>
-                <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? 'Menghapus...' : 'Hapus' }}</AppButton>
+                <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">{{ $t('common.cancel') }}</AppButton>
+                <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? $t('common.deleting') : $t('common.delete') }}</AppButton>
             </template>
         </AppModal>
     </div>

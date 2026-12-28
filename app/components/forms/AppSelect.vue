@@ -154,7 +154,7 @@ function onEscape(event: KeyboardEvent) {
                     {{ option.label }}
                     <i v-if="option.value === model" class="iconify lucide--check size-4 shrink-0 text-primary"></i>
                 </li>
-                <li v-if="!filteredOptions.length" role="presentation" class="px-3 py-1.5 text-default-500">Data tidak ditemukan</li>
+                <li v-if="!filteredOptions.length" role="presentation" class="px-3 py-1.5 text-default-500">{{ $t('select.empty') }}</li>
             </ul>
         </div>
         <select

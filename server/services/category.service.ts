@@ -9,21 +9,15 @@ const parseInput = (input: unknown): CategoryInput & { slug: string } => {
     const result = categorySchema.safeParse(input)
 
     if (!result.success) {
-        const errors: Record<string, string> = {}
-        for (const issue of result.error.issues) {
-            const field = String(issue.path[0] ?? "form")
-            // keep the first message per field
-            errors[field] ??= issue.message
-        }
-        throw new ValidationError(errors)
+        throw ValidationError.fromZod(result.error)
     }
 
     // A custom slug is normalized the same way as one derived from the name
     const slug = slugify(result.data.slug || result.data.name)
     if (!slug) {
         throw new ValidationError(result.data.slug
-            ? { slug: "Slug harus mengandung huruf atau angka" }
-            : { name: "Nama kategori harus mengandung huruf atau angka" })
+            ? { slug: "errors.category.slug.alphanumeric" }
+            : { name: "errors.category.name.alphanumeric" })
     }
 
     return { ...result.data, slug }
@@ -36,8 +30,8 @@ const assertAvailable = async (organizationId: number, { name, slug }: { name: s
     ])
     const errors: Record<string, string> = {}
 
-    if (sameName && sameName.id !== ignoreId) errors.name = "Nama kategori sudah digunakan"
-    if (sameSlug && sameSlug.id !== ignoreId) errors.slug = "Slug sudah digunakan"
+    if (sameName && sameName.id !== ignoreId) errors.name = "errors.category.name.used"
+    if (sameSlug && sameSlug.id !== ignoreId) errors.slug = "errors.category.slug.used"
 
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
@@ -93,17 +87,17 @@ const create = async (organizationId: number, input: unknown): Promise<Category>
 const update = async (organizationId: number, id: number, input: unknown): Promise<Category> => {
     const data = parseInput(input)
 
-    if (!await categoryRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("Kategori tidak ditemukan")
+    if (!await categoryRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("errors.category.notFound")
     await assertAvailable(organizationId, data, id)
 
     const category = await categoryRepo.update(organizationId, id, data)
-    if (!category) throw new NotFoundError("Kategori tidak ditemukan")
+    if (!category) throw new NotFoundError("errors.category.notFound")
 
     return category
 }
 
 const remove = async (organizationId: number, id: number): Promise<void> => {
-    if (!await categoryRepo.remove(organizationId, id)) throw new NotFoundError("Kategori tidak ditemukan")
+    if (!await categoryRepo.remove(organizationId, id)) throw new NotFoundError("errors.category.notFound")
 }
 
 export default {

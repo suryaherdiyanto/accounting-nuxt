@@ -26,12 +26,12 @@ const pool = new Pool({
 
 await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)) })
 
-const login = async (body: unknown) => {
+const login = async (body: unknown, headers: Record<string, string> = {}) => {
   const csrf = await csrfHeaders()
 
   return fetch('/api/auth/login', {
     method: 'POST',
-    headers: { ...csrf, 'content-type': 'application/json' },
+    headers: { ...csrf, 'content-type': 'application/json', ...headers },
     body: JSON.stringify(body),
   })
 }
@@ -78,5 +78,14 @@ describe('login', () => {
   it('rejects a missing email', async () => {
     const res = await login({})
     expect(res.status).toBe(422)
+  })
+
+  it('answers in the language of the request, or else in Indonesian', async () => {
+    const message = async (locale: string) => (await (await login({ email: 'unknown@example.com' }, { 'x-locale': locale })).json()).message
+
+    expect(await message('en')).toBe('This email is not registered')
+    expect(await message('id')).toBe('Email tidak terdaftar')
+    expect(await message('xx')).toBe('Email tidak terdaftar')
+    expect(await message('constructor')).toBe('Email tidak terdaftar')
   })
 })

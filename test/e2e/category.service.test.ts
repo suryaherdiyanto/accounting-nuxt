@@ -77,7 +77,7 @@ describe("Category Service", () => {
             const error = await categoryService.create(1, { name: "", description: "" }).catch(e => e)
 
             expect(error).toBeInstanceOf(ValidationError)
-            expect(error.errors).toEqual({ name: "Nama kategori wajib diisi" })
+            expect(error.errors).toEqual({ name: "errors.category.name.required" })
         })
         it("should allow an empty or missing description, stored as null", async () => {
             const missing = await categoryService.create(1, { name: "Tanpa Deskripsi" })
@@ -95,7 +95,7 @@ describe("Category Service", () => {
         it("should reject a name without letters or numbers", async () => {
             const error = await categoryService.create(1, { name: "&&&", description: "x" }).catch(e => e)
 
-            expect(error.errors.name).toBe("Nama kategori harus mengandung huruf atau angka")
+            expect(error.errors.name).toBe("errors.category.name.alphanumeric")
         })
         it("should use a custom slug, normalized", async () => {
             const category = await categoryService.create(1, { name: "Obat", slug: " Obat & Vitamin! ", description: "x" })
@@ -109,21 +109,21 @@ describe("Category Service", () => {
         })
         it("should reject an invalid custom slug", async () => {
             const symbols = await categoryService.create(1, { name: "Sepatu", slug: "&&&", description: "x" }).catch(e => e)
-            expect(symbols.errors).toEqual({ slug: "Slug harus mengandung huruf atau angka" })
+            expect(symbols.errors).toEqual({ slug: "errors.category.slug.alphanumeric" })
 
             const long = await categoryService.create(1, { name: "Sepatu", slug: "a".repeat(51), description: "x" }).catch(e => e)
-            expect(long.errors).toEqual({ slug: "Slug maksimal 50 karakter" })
+            expect(long.errors).toEqual({ slug: { key: "errors.category.slug.max", params: { max: 50 } } })
         })
         it("should reject a duplicate name, ignoring case, even with another slug", async () => {
             const error = await categoryService.create(1, { name: "barang dagang", slug: "lain", description: "x" }).catch(e => e)
 
             expect(error).toBeInstanceOf(ValidationError)
-            expect(error.errors).toEqual({ name: "Nama kategori sudah digunakan" })
+            expect(error.errors).toEqual({ name: "errors.category.name.used" })
         })
         it("should reject a duplicate slug", async () => {
             const error = await categoryService.create(1, { name: "Dagangan", slug: "barang-dagang", description: "x" }).catch(e => e)
 
-            expect(error.errors).toEqual({ slug: "Slug sudah digunakan" })
+            expect(error.errors).toEqual({ slug: "errors.category.slug.used" })
         })
         it("should not treat LIKE wildcards in the name as a duplicate", async () => {
             await expect(categoryService.create(1, { name: "J_sa", description: "x" })).resolves.toMatchObject({ slug: "j-sa" })
@@ -163,7 +163,7 @@ describe("Category Service", () => {
             const created = await categoryService.create(1, { name: "Elektronik", description: "x" })
             const error = await categoryService.update(1, created.id, { name: "Jasa", description: "x" }).catch(e => e)
 
-            expect(error.errors.name).toBe("Nama kategori sudah digunakan")
+            expect(error.errors.name).toBe("errors.category.name.used")
         })
         it("should reject invalid data", async () => {
             await expect(categoryService.update(1, 1, { name: "", description: "x" })).rejects.toBeInstanceOf(ValidationError)

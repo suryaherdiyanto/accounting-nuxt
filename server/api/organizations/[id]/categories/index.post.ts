@@ -11,6 +11,6 @@ export default defineEventHandler(async (event) => {
 		setResponseStatus(event, 201)
 		return toCategoryResponse(category)
 	} catch (error) {
-		throw toHttpError(error)
+		throw toHttpError(event, error)
 	}
 })

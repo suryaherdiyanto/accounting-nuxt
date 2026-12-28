@@ -115,13 +115,13 @@ describe("Chart of Account Service", () => {
 
 			expect(error).toBeInstanceOf(ValidationError)
 			expect(Object.keys(error.errors).sort()).toEqual(["account_type", "code", "name"])
-			expect(error.errors.code).toBe("Kode akun wajib diisi")
-			expect(error.errors.account_type).toBe("Tipe akun tidak valid")
+			expect(error.errors.code).toBe("errors.coa.code.required")
+			expect(error.errors.account_type).toBe("errors.coa.account_type.invalid")
 		})
 		it("should ask to choose the account type when it is empty", async () => {
 			const error = await coaService.create(1, { code: "6100", name: "Test", account_type: "" }).catch(e => e)
 
-			expect(error.errors.account_type).toBe("Tipe akun wajib dipilih")
+			expect(error.errors.account_type).toBe("errors.coa.account_type.required")
 		})
 		it("should reject missing fields", async () => {
 			await expect(coaService.create(1, {})).rejects.toBeInstanceOf(ValidationError)
@@ -131,7 +131,7 @@ describe("Chart of Account Service", () => {
 			const error = await coaService.create(1, { code: "1000", name: "Kas Kecil", account_type: "Assets" }).catch(e => e)
 
 			expect(error).toBeInstanceOf(ValidationError)
-			expect(error.errors.code).toBe("Kode akun sudah digunakan")
+			expect(error.errors.code).toBe("errors.coa.code.used")
 		})
 		it("should allow the same code for another organization", async () => {
 			await db.insert(users).values({ email: "other@example.com" })
@@ -161,7 +161,7 @@ describe("Chart of Account Service", () => {
 			const error = await coaService.update(1, coa.id, { code: "1000", name: "Beban Test", account_type: "Expenses" }).catch(e => e)
 
 			expect(error).toBeInstanceOf(ValidationError)
-			expect(error.errors.code).toBe("Kode akun sudah digunakan")
+			expect(error.errors.code).toBe("errors.coa.code.used")
 		})
 		it("should reject invalid data", async () => {
 			await expect(coaService.update(1, 1, { code: "1000", name: "", account_type: "Assets" })).rejects.toBeInstanceOf(ValidationError)

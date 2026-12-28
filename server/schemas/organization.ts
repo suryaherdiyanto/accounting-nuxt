@@ -1,37 +1,40 @@
 import { z } from 'zod'
 
-const requiredId = (message: string) => z.number({ error: message }).int(message).positive(message)
+// The messages are keys of the locale files
+const key = (field: string, rule: string) => `errors.organization.${field}.${rule}`
+
+const requiredId = (field: string) => z.number({ error: key(field, 'required') }).int(key(field, 'required')).positive(key(field, 'required'))
 
 // Optional, stored as null when empty
-const optionalText = (label: string, max: number) => z.string({ error: `${label} tidak valid` }).trim()
-	.max(max, `${label} maksimal ${max} karakter`).nullish().transform(value => value || null)
+const optionalText = (field: string, max: number) => z.string({ error: key(field, 'invalid') }).trim()
+	.max(max, key(field, 'max')).nullish().transform(value => value || null)
 
-const fiscalMonth = (label: string) => z.coerce.number({ error: `${label} wajib dipilih` }).int(`${label} tidak valid`)
-	.min(1, `${label} wajib dipilih`).max(12, `${label} tidak valid`)
-const fiscalYear = (label: string) => z.coerce.number({ error: `${label} wajib diisi` }).int(`${label} tidak valid`)
-	.min(1900, `${label} tidak valid`).max(2100, `${label} tidak valid`)
+const fiscalMonth = (field: string) => z.coerce.number({ error: key(field, 'required') }).int(key(field, 'invalid'))
+	.min(1, key(field, 'required')).max(12, key(field, 'invalid'))
+const fiscalYear = (field: string) => z.coerce.number({ error: key(field, 'required') }).int(key(field, 'invalid'))
+	.min(1900, key(field, 'invalid')).max(2100, key(field, 'invalid'))
 
 // Body of create, with the ids already decoded
 export const organizationSchema = z.object({
-	name: z.string({ error: 'Nama organisasi wajib diisi' }).trim().min(1, 'Nama organisasi wajib diisi').max(100, 'Nama organisasi maksimal 100 karakter'),
-	description: optionalText('Deskripsi', 255),
-	email: optionalText('Email', 255).refine(value => value === null || z.email().safeParse(value).success, 'Format email tidak valid'),
-	phone: optionalText('Nomor telepon', 20).refine(value => value === null || /^\+?[\d\s()-]+$/.test(value), 'Nomor telepon tidak valid'),
-	sector_id: requiredId('Sektor bisnis wajib dipilih'),
-	country_id: requiredId('Negara wajib dipilih'),
-	currency_id: requiredId('Mata uang wajib dipilih'),
-	timezone_id: requiredId('Zona waktu wajib dipilih'),
-	fiscal_month_start: fiscalMonth('Bulan awal fiskal'),
-	fiscal_year_start: fiscalYear('Tahun awal fiskal'),
-	fiscal_month_end: fiscalMonth('Bulan akhir fiskal'),
-	fiscal_year_end: fiscalYear('Tahun akhir fiskal'),
+	name: z.string({ error: key('name', 'required') }).trim().min(1, key('name', 'required')).max(100, key('name', 'max')),
+	description: optionalText('description', 255),
+	email: optionalText('email', 255).refine(value => value === null || z.email().safeParse(value).success, key('email', 'format')),
+	phone: optionalText('phone', 20).refine(value => value === null || /^\+?[\d\s()-]+$/.test(value), key('phone', 'invalid')),
+	sector_id: requiredId('sector_id'),
+	country_id: requiredId('country_id'),
+	currency_id: requiredId('currency_id'),
+	timezone_id: requiredId('timezone_id'),
+	fiscal_month_start: fiscalMonth('fiscal_month_start'),
+	fiscal_year_start: fiscalYear('fiscal_year_start'),
+	fiscal_month_end: fiscalMonth('fiscal_month_end'),
+	fiscal_year_end: fiscalYear('fiscal_year_end'),
 }).superRefine((data, ctx) => {
 	// Only compare when the fields themselves are valid
 	if (ctx.issues.length) return
 	if (data.fiscal_year_end < data.fiscal_year_start) {
-		ctx.addIssue({ code: 'custom', path: ['fiscal_year_end'], message: 'Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal' })
+		ctx.addIssue({ code: 'custom', path: ['fiscal_year_end'], message: key('fiscal_year_end', 'beforeStart') })
 	} else if (data.fiscal_year_end === data.fiscal_year_start && data.fiscal_month_end < data.fiscal_month_start) {
-		ctx.addIssue({ code: 'custom', path: ['fiscal_month_end'], message: 'Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal' })
+		ctx.addIssue({ code: 'custom', path: ['fiscal_month_end'], message: key('fiscal_month_end', 'beforeStart') })
 	}
 })
 

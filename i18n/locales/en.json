@@ -1,0 +1,325 @@
+{
+  "common": {
+    "actions": "Actions",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "open": "Open",
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "save": "Save",
+    "saving": "Saving...",
+    "deleting": "Deleting...",
+    "loading": "Loading...",
+    "logout": "Log out",
+    "breadcrumb": "Breadcrumb",
+    "description": "Description"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "accounting": "Accounting",
+    "coa": "Chart of Accounts",
+    "journal": "Journal",
+    "management": "Management",
+    "products": "Products",
+    "categories": "Categories",
+    "customers": "Customers",
+    "vendors": "Vendors",
+    "transactions": "Transactions",
+    "invoices": "Invoices",
+    "invoiceList": "Invoice List",
+    "invoiceCreate": "Add Invoice",
+    "expenses": "Expenses",
+    "expenseList": "Expense List",
+    "expenseCreate": "Add Expense",
+    "reports": "Reports",
+    "balanceSheet": "Balance Sheet",
+    "profitLoss": "Profit & Loss",
+    "cashFlow": "Cash Flow"
+  },
+  "topbar": {
+    "openMenu": "Open menu",
+    "switchOrganization": "Switch organization",
+    "owned": "My Organizations",
+    "joined": "As a Member",
+    "organizationsFailed": "Could not load organizations",
+    "manageOrganizations": "Manage Organizations",
+    "toggleTheme": "Switch theme",
+    "settings": "Settings",
+    "language": "Language",
+    "profile": "Profile",
+    "welcome": "Welcome",
+    "logo": "Logo",
+    "inbox": "Inbox",
+    "chat": "Chat",
+    "upgrade": "Upgrade to Pro",
+    "changeOrganization": "Switch Organization"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "tabs": {
+      "all": "All",
+      "mentions": "Mentions",
+      "followers": "Followers",
+      "invites": "Invites"
+    },
+    "sample": "Sample notification {n}",
+    "today": "Today {time}",
+    "minutes": "{n} min",
+    "manage": "Manage Notifications",
+    "viewAll": "View All"
+  },
+  "table": {
+    "search": "Search",
+    "searchPlaceholder": "Search...",
+    "empty": "No data",
+    "loading": "Loading data...",
+    "selectAll": "Select all",
+    "selectRow": "Select row"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "summary": "Showing {from}–{to} of {total} records"
+  },
+  "select": {
+    "empty": "No results found"
+  },
+  "upload": {
+    "dropzone": "Drop files here or click to upload",
+    "maxSize": "Up to {size} per file",
+    "uploading": "Uploading {name}",
+    "remove": "Remove {name}",
+    "unsupported": "The file type of {name} is not supported",
+    "tooLarge": "{name} is larger than {size}",
+    "tooMany": "Maximum number of files: {max}",
+    "failed": "Could not upload {name}: {message}",
+    "serverError": "Something went wrong on the server",
+    "connectionFailed": "Could not connect to the server",
+    "cancelled": "Upload cancelled"
+  },
+  "login": {
+    "title": "Log In",
+    "heading": "Welcome Back!",
+    "subtitle": "Log in to continue to your account.",
+    "email": "Email Address",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "Log In with Email",
+    "or": "or",
+    "google": "Continue with Google"
+  },
+  "coa": {
+    "title": "Chart of Accounts",
+    "create": "Add Account",
+    "edit": "Edit Account",
+    "detail": "Account Details",
+    "delete": "Delete Account",
+    "deleteConfirm": "Are you sure you want to delete the account {name}?",
+    "searchPlaceholder": "Search account name...",
+    "code": "Code",
+    "codeLabel": "Account Code",
+    "codePlaceholder": "Example: 1000",
+    "name": "Account Name",
+    "namePlaceholder": "Example: Cash",
+    "type": "Account Type",
+    "typePlaceholder": "Select an account type",
+    "balance": "Balance",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "types": {
+      "Assets": "Assets",
+      "Liabilities": "Liabilities",
+      "Equity": "Equity",
+      "Income": "Income",
+      "Expenses": "Expenses"
+    },
+    "created": "Account added",
+    "updated": "Account updated",
+    "deleted": "Account deleted"
+  },
+  "category": {
+    "title": "Categories",
+    "create": "Add Category",
+    "edit": "Edit Category",
+    "detail": "Category Details",
+    "delete": "Delete Category",
+    "deleteConfirm": "Are you sure you want to delete the category {name}?",
+    "searchPlaceholder": "Search category name...",
+    "name": "Category Name",
+    "namePlaceholder": "Example: Merchandise",
+    "slug": "Slug",
+    "slugPlaceholder": "Generated from the category name",
+    "customSlug": "Set a custom slug",
+    "descriptionPlaceholder": "Describe what this category contains",
+    "created": "Category added",
+    "updated": "Category updated",
+    "deleted": "Category deleted"
+  },
+  "organization": {
+    "title": "Organizations",
+    "choose": "Choose Organization",
+    "create": "Create Organization",
+    "edit": "Edit Organization",
+    "delete": "Delete Organization",
+    "data": "Organization Details",
+    "owned": "My Organizations",
+    "ownedEmpty": "You don't have an organization yet",
+    "joined": "Organizations I'm a Member Of",
+    "joinedEmpty": "You are not a member of another organization yet",
+    "deleteConfirm": "Are you sure you want to delete the organization {name}? You and all its members will no longer be able to open its data.",
+    "name": "Organization Name",
+    "namePlaceholder": "Example: Acme Inc.",
+    "sector": "Business Sector",
+    "sectorPlaceholder": "Select a business sector",
+    "country": "Country",
+    "countryPlaceholder": "Select a country",
+    "currency": "Currency",
+    "currencyPlaceholder": "Select a currency",
+    "timezone": "Time Zone",
+    "timezonePlaceholder": "Select a time zone",
+    "fiscalMonthStart": "Fiscal Start Month",
+    "fiscalYearStart": "Fiscal Start Year",
+    "fiscalMonthEnd": "Fiscal End Month",
+    "fiscalYearEnd": "Fiscal End Year",
+    "monthPlaceholder": "Select a month",
+    "yearPlaceholder": "Example: 2026",
+    "email": "Email",
+    "emailPlaceholder": "Example: info{'@'}company.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Example: +62 21 1234567",
+    "descriptionPlaceholder": "Describe your organization",
+    "created": "Organization created",
+    "updated": "Organization updated",
+    "deleted": "Organization deleted"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "errors": {
+    "general": "Something went wrong, please try again",
+    "pageExpired": "This page has expired, please reload it",
+    "sessionExpired": "Your session has ended, please log in again",
+    "notFound": "Record not found",
+    "invalid": "The data is not valid",
+    "invalidQuery": "Invalid parameters",
+    "auth": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "unregistered": "This email is not registered"
+    },
+    "coa": {
+      "notFound": "Account not found",
+      "code": {
+        "required": "Account code is required",
+        "max": "Account code can be at most {max} characters",
+        "used": "This account code is already in use"
+      },
+      "name": {
+        "required": "Account name is required",
+        "max": "Account name can be at most {max} characters"
+      },
+      "account_type": {
+        "required": "Select an account type",
+        "invalid": "Account type is not valid"
+      }
+    },
+    "category": {
+      "notFound": "Category not found",
+      "name": {
+        "required": "Category name is required",
+        "max": "Category name can be at most {max} characters",
+        "alphanumeric": "Category name must contain a letter or a number",
+        "used": "This category name is already in use"
+      },
+      "slug": {
+        "invalid": "Slug is not valid",
+        "max": "Slug can be at most {max} characters",
+        "alphanumeric": "Slug must contain a letter or a number",
+        "used": "This slug is already in use"
+      },
+      "description": {
+        "invalid": "Description is not valid",
+        "max": "Description can be at most {max} characters"
+      }
+    },
+    "file": {
+      "nameRequired": "File name is required",
+      "nameMax": "File name can be at most {max} characters",
+      "tooLarge": "Files can be at most {max} MB",
+      "unsupported": "This file type is not supported",
+      "empty": "The file is empty",
+      "tooMany": "At most {max} files per upload",
+      "none": "No file was uploaded",
+      "invalidForm": "Invalid multipart form",
+      "notMultipart": "Uploads must be multipart/form-data",
+      "cancelled": "Upload cancelled"
+    },
+    "organization": {
+      "notFound": "Organization not found",
+      "name": {
+        "required": "Organization name is required",
+        "max": "Organization name can be at most {max} characters"
+      },
+      "description": {
+        "invalid": "Description is not valid",
+        "max": "Description can be at most {max} characters"
+      },
+      "email": {
+        "invalid": "Email is not valid",
+        "max": "Email can be at most {max} characters",
+        "format": "Enter a valid email address"
+      },
+      "phone": {
+        "invalid": "Phone number is not valid",
+        "max": "Phone number can be at most {max} characters"
+      },
+      "sector_id": {
+        "required": "Select a business sector",
+        "notFound": "Business sector not found"
+      },
+      "country_id": {
+        "required": "Select a country",
+        "notFound": "Country not found"
+      },
+      "currency_id": {
+        "required": "Select a currency",
+        "notFound": "Currency not found"
+      },
+      "timezone_id": {
+        "required": "Select a time zone",
+        "notFound": "Time zone not found"
+      },
+      "fiscal_month_start": {
+        "required": "Select a fiscal start month",
+        "invalid": "Fiscal start month is not valid"
+      },
+      "fiscal_year_start": {
+        "required": "Fiscal start year is required",
+        "invalid": "Fiscal start year is not valid"
+      },
+      "fiscal_month_end": {
+        "required": "Select a fiscal end month",
+        "invalid": "Fiscal end month is not valid",
+        "beforeStart": "The fiscal end month can't be before the start month"
+      },
+      "fiscal_year_end": {
+        "required": "Fiscal end year is required",
+        "invalid": "Fiscal end year is not valid",
+        "beforeStart": "The fiscal end year can't be before the start year"
+      }
+    }
+  }
+}

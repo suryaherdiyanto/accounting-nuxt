@@ -1,17 +1,7 @@
 export type AccountType = 'Assets' | 'Liabilities' | 'Equity' | 'Income' | 'Expenses'
 
-export const accountTypeLabels: Record<AccountType, string> = {
-    Assets: 'Aset',
-    Liabilities: 'Kewajiban',
-    Equity: 'Ekuitas',
-    Income: 'Pendapatan',
-    Expenses: 'Beban',
-}
-
-export const accountTypeOptions = (Object.keys(accountTypeLabels) as AccountType[]).map(value => ({
-    value,
-    label: accountTypeLabels[value],
-}))
+// Their labels are `coa.types.{type}` in the locale files
+export const accountTypes: AccountType[] = ['Assets', 'Liabilities', 'Equity', 'Income', 'Expenses']
 
 // Full class strings so Tailwind can detect them
 export const accountTypeBadges: Record<AccountType, string> = {
@@ -22,8 +12,9 @@ export const accountTypeBadges: Record<AccountType, string> = {
     Expenses: 'bg-danger/10 text-danger',
 }
 
+// Always the Indonesian notation, it is the notation of the currency
 export const formatRupiah = (value: number | string) =>
     new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(value))
 
-export const formatDateTime = (value: string | Date) =>
-    new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
+export const formatDateTime = (value: string | Date, locale: string) =>
+    new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))

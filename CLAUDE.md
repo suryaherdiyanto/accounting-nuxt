@@ -2,7 +2,9 @@
 The raw ui component design of the components can be found on `../../ui-templates/tailwick` folders.
 
 # Mismiscellaneous
-- When building page, all terms should be in `Bahasa Indonesia`
+- The app is in `Bahasa Indonesia` (default) and English. Never hardcode text: add it to both `i18n/locales/id.json` and `i18n/locales/en.json`, and use its key with `$t`/`t`
+- API messages (zod schemas, `NotFoundError`, `ValidationError`, `httpError`) are keys too, they are translated when the API responds
+- Commit, if the changes is way to big and affect multiple page on the side it should be chunked by stage.
 
 # Component naming convention
 The official Vue.js Style Guide outlines a clear hierarchy of component naming conventions designed to prevent errors, avoid HTML conflicts, and improve project readability

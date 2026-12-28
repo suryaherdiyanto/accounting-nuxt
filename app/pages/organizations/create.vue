@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { OrganizationFormData } from '~/components/forms/OrganizationForm.vue'
 
+const { t } = useI18n()
+const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
-useHead({ title: config.public.appName + ' - Buat Organisasi' })
+useHead({ title: () => `${config.public.appName} - ${t('organization.create')}` })
 
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
@@ -34,7 +36,7 @@ async function save() {
 
     try {
         const { id } = await $csrfFetch<{ id: string }>('/api/organizations', { method: 'POST', body: form.value })
-        toast.success('Organisasi berhasil dibuat')
+        toast.success(t('organization.created'))
         await navigateTo(`/app/${id}/dashboard`)
     } catch (error: any) {
         const errors = error?.data?.data?.errors
@@ -48,14 +50,14 @@ async function save() {
 
 <template>
     <div>
-        <AppPageTitle text="Buat Organisasi" />
-        <AppBreadcrumb :items="[{ label: 'Organisasi', to: '/organizations' }, { label: 'Buat Organisasi' }]" />
+        <AppPageTitle :text="$t('organization.create')" />
+        <AppBreadcrumb :items="[{ label: $t('organization.title'), to: '/organizations' }, { label: $t('organization.create') }]" />
 
-        <AppCard title="Data Organisasi">
+        <AppCard :title="$t('organization.data')">
             <OrganizationForm id="organization-form" v-model="form" :options="options" :errors="formErrors" @submit="save" />
 
             <div class="mt-3 flex justify-end">
-                <AppButton type="submit" form="organization-form" :disabled="saving">{{ saving ? 'Menyimpan...' : 'Simpan' }}</AppButton>
+                <AppButton type="submit" form="organization-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
             </div>
         </AppCard>
     </div>

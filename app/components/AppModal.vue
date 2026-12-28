@@ -54,7 +54,7 @@ watch(open, (value) => {
                     >
                         <div class="flex items-center justify-between border-b border-default-200 p-4 dark:border-white/14">
                             <h3 :id="titleId" class="text-base font-bold text-default-800">{{ title }}</h3>
-                            <button type="button" aria-label="Tutup" :disabled="persistent" @click="close">
+                            <button type="button" :aria-label="$t('common.close')" :disabled="persistent" @click="close">
                                 <i class="iconify lucide--x size-4"></i>
                             </button>
                         </div>

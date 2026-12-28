@@ -11,13 +11,7 @@ const parseInput = (input: unknown): OrganizationInput => {
     const result = organizationSchema.safeParse(input)
 
     if (!result.success) {
-        const errors: Record<string, string> = {}
-        for (const issue of result.error.issues) {
-            const field = String(issue.path[0] ?? "form")
-            // keep the first message per field
-            errors[field] ??= issue.message
-        }
-        throw new ValidationError(errors)
+        throw ValidationError.fromZod(result.error)
     }
 
     return result.data
@@ -33,10 +27,10 @@ const assertReferencesExist = async (data: OrganizationInput) => {
     ])
     const errors: Record<string, string> = {}
 
-    if (!sector) errors.sector_id = "Sektor bisnis tidak ditemukan"
-    if (!country) errors.country_id = "Negara tidak ditemukan"
-    if (!currency) errors.currency_id = "Mata uang tidak ditemukan"
-    if (!timezone) errors.timezone_id = "Zona waktu tidak ditemukan"
+    if (!sector) errors.sector_id = "errors.organization.sector_id.notFound"
+    if (!country) errors.country_id = "errors.organization.country_id.notFound"
+    if (!currency) errors.currency_id = "errors.organization.currency_id.notFound"
+    if (!timezone) errors.timezone_id = "errors.organization.timezone_id.notFound"
 
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
@@ -70,7 +64,7 @@ const findAccessible = async (userId: number, id: number): Promise<Organization>
     const organization = await organizationRepo.findById(id)
 
     if (!organization || (organization.user_id !== userId && !await organizationRepo.isMember(userId, id))) {
-        throw new NotFoundError("Organisasi tidak ditemukan")
+        throw new NotFoundError("errors.organization.notFound")
     }
 
     return organization
@@ -80,18 +74,18 @@ const findAccessible = async (userId: number, id: number): Promise<Organization>
 const update = async (userId: number, id: number, input: unknown): Promise<Organization> => {
     const data = parseInput(input)
 
-    if ((await organizationRepo.findById(id))?.user_id !== userId) throw new NotFoundError("Organisasi tidak ditemukan")
+    if ((await organizationRepo.findById(id))?.user_id !== userId) throw new NotFoundError("errors.organization.notFound")
     await assertReferencesExist(data)
 
     const organization = await organizationRepo.update(userId, id, toColumns(data))
-    if (!organization) throw new NotFoundError("Organisasi tidak ditemukan")
+    if (!organization) throw new NotFoundError("errors.organization.notFound")
 
     return organization
 }
 
 // Owner only, see `update`
 const remove = async (userId: number, id: number): Promise<void> => {
-    if (!await organizationRepo.softDelete(userId, id)) throw new NotFoundError("Organisasi tidak ditemukan")
+    if (!await organizationRepo.softDelete(userId, id)) throw new NotFoundError("errors.organization.notFound")
 }
 
 const getOptions = async () => {

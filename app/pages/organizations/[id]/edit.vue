@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { OrganizationFormData } from '~/components/forms/OrganizationForm.vue'
 
+const { t } = useI18n()
+const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
-useHead({ title: config.public.appName + ' - Ubah Organisasi' })
+useHead({ title: () => `${config.public.appName} - ${t('organization.edit')}` })
 
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
@@ -23,7 +25,7 @@ const [{ data: organization, error }, { data: options }] = await Promise.all([
 // Members can open the organization, but only its owner can edit it
 if (!organization.value?.is_owner) {
     const statusCode = error.value?.statusCode ?? 404
-    throw createError({ statusCode, message: statusCode === 404 ? 'Organisasi tidak ditemukan' : getErrorMessage(error.value), fatal: true })
+    throw createError({ statusCode, message: statusCode === 404 ? t('errors.organization.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
 const { id: _id, is_owner: _isOwner, ...detail } = organization.value
@@ -44,7 +46,7 @@ async function save() {
         await $csrfFetch(`/api/organizations/${id}`, { method: 'PUT', body: form.value })
         // So the topbar gets the new name the next time it is opened
         if (current.value?.id === id) current.value = null
-        toast.success('Organisasi berhasil diperbarui')
+        toast.success(t('organization.updated'))
         await navigateTo('/organizations')
     } catch (error: any) {
         const errors = error?.data?.data?.errors
@@ -58,15 +60,15 @@ async function save() {
 
 <template>
     <div>
-        <AppPageTitle text="Ubah Organisasi" />
-        <AppBreadcrumb :items="[{ label: 'Organisasi', to: '/organizations' }, { label: 'Ubah Organisasi' }]" />
+        <AppPageTitle :text="$t('organization.edit')" />
+        <AppBreadcrumb :items="[{ label: $t('organization.title'), to: '/organizations' }, { label: $t('organization.edit') }]" />
 
-        <AppCard title="Data Organisasi">
+        <AppCard :title="$t('organization.data')">
             <OrganizationForm id="organization-form" v-model="form" :options="options" :errors="formErrors" @submit="save" />
 
             <div class="mt-3 flex justify-end gap-2">
-                <AppButton soft variant="secondary" :disabled="saving" @click="navigateTo('/organizations')">Kembali</AppButton>
-                <AppButton type="submit" form="organization-form" :disabled="saving">{{ saving ? 'Menyimpan...' : 'Simpan' }}</AppButton>
+                <AppButton soft variant="secondary" :disabled="saving" @click="navigateTo('/organizations')">{{ $t('common.back') }}</AppButton>
+                <AppButton type="submit" form="organization-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
             </div>
         </AppCard>
     </div>

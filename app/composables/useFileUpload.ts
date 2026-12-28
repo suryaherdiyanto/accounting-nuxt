@@ -1,8 +1,14 @@
 import type { UploadedFile } from '#shared/upload'
 
+type Texts = {
+    locale: string
+    t: (key: string) => string
+    getErrorMessage: ReturnType<typeof useErrorMessage>
+}
+
 // One request per file, so each has its own progress and can be cancelled.
 // XHR because `fetch` can't report upload progress
-function send(url: string, file: File, onProgress: (percent: number) => void) {
+function send(url: string, file: File, onProgress: (percent: number) => void, { locale, t, getErrorMessage }: Texts) {
     const xhr = new XMLHttpRequest()
     const response = new Promise<UploadedFile>((resolve, reject) => {
         xhr.upload.onprogress = (event) => {
@@ -11,15 +17,16 @@ function send(url: string, file: File, onProgress: (percent: number) => void) {
         }
         xhr.onload = () => {
             if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.response[0])
-            else reject(new Error(getErrorMessage({ statusCode: xhr.status, data: xhr.response }, 'Terjadi kesalahan pada server')))
+            else reject(new Error(getErrorMessage({ statusCode: xhr.status, data: xhr.response }, t('upload.serverError'))))
         }
-        xhr.onerror = () => reject(new Error('Koneksi ke server gagal'))
-        xhr.onabort = () => reject(new Error('Unggahan dibatalkan'))
+        xhr.onerror = () => reject(new Error(t('upload.connectionFailed')))
+        xhr.onabort = () => reject(new Error(t('upload.cancelled')))
 
         xhr.open('POST', url)
         xhr.responseType = 'json'
         xhr.setRequestHeader('Accept', 'application/json')
-        // XHR isn't covered by `$csrfFetch`
+        // XHR isn't covered by `$fetch` and `$csrfFetch`
+        xhr.setRequestHeader('x-locale', locale)
         const { csrf, headerName } = useCsrf()
         if (csrf) xhr.setRequestHeader(headerName, csrf)
         // No Content-Type, the browser adds it with the boundary
@@ -38,6 +45,8 @@ export function useFileUpload(files: Ref<File[]>, options: {
     onFailed: (file: File, message: string) => void
 }) {
     const { organization } = useOrganization()
+    const { t, locale } = useI18n()
+    const getErrorMessage = useErrorMessage()
     const progress = shallowReactive(new Map<File, number>())
     // Also holds finished uploads, so a file is never sent twice
     const uploads = new Map<File, () => void>()
@@ -52,7 +61,7 @@ export function useFileUpload(files: Ref<File[]>, options: {
     function start(file: File) {
         const request = send(`/api/organizations/${organization.value?.id}/files`, file, (percent) => {
             if (uploads.get(file) === request.abort) progress.set(file, percent)
-        })
+        }, { locale: locale.value, t, getErrorMessage })
         uploads.set(file, request.abort)
         progress.set(file, 0)
 

@@ -10,13 +10,7 @@ const parseInput = (input: unknown): ChartOfAccountInput => {
     const result = coaSchema.safeParse(input)
 
     if (!result.success) {
-        const errors: Record<string, string> = {}
-        for (const issue of result.error.issues) {
-            const field = String(issue.path[0] ?? "form")
-            // keep the first message per field
-            errors[field] ??= issue.message
-        }
-        throw new ValidationError(errors)
+        throw ValidationError.fromZod(result.error)
     }
 
     return result.data
@@ -27,7 +21,7 @@ const assertCodeAvailable = async (organizationId: number, code: string, ignoreI
     const existing = await coaRepo.findByCode(organizationId, code)
 
     if (existing && existing.id !== ignoreId) {
-        throw new ValidationError({ code: "Kode akun sudah digunakan" })
+        throw new ValidationError({ code: "errors.coa.code.used" })
     }
 }
 
@@ -132,17 +126,17 @@ const create = async (organizationId: number, input: unknown): Promise<ChartOfAc
 const update = async (organizationId: number, id: number, input: unknown): Promise<ChartOfAccount> => {
     const data = parseInput(input)
 
-    if (!await coaRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("Akun tidak ditemukan")
+    if (!await coaRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("errors.coa.notFound")
     await assertCodeAvailable(organizationId, data.code, id)
 
     const coa = await coaRepo.update(organizationId, id, data)
-    if (!coa) throw new NotFoundError("Akun tidak ditemukan")
+    if (!coa) throw new NotFoundError("errors.coa.notFound")
 
     return coa
 }
 
 const remove = async (organizationId: number, id: number): Promise<void> => {
-    if (!await coaRepo.softDelete(organizationId, id)) throw new NotFoundError("Akun tidak ditemukan")
+    if (!await coaRepo.softDelete(organizationId, id)) throw new NotFoundError("errors.coa.notFound")
 }
 
 export default {

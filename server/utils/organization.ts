@@ -2,7 +2,7 @@ import type { H3Event } from 'h3'
 import type { Organization } from '../database/schema'
 import organizationService from '../services/organization.service'
 import { requireUserId } from './auth'
-import { toHttpError } from './errors'
+import { httpError, toHttpError } from './errors'
 import { decodeId } from './hashid'
 
 // The organization of the `[id]` in the URL, 404 unless the user owns it or is a member
@@ -11,13 +11,13 @@ export const requireOrganization = async (event: H3Event): Promise<Organization>
 	const id = decodeId(getRouterParam(event, 'id'))
 
 	if (id === null) {
-		throw createError({ statusCode: 404, message: 'Organisasi tidak ditemukan' })
+		throw httpError(event, 404, 'errors.organization.notFound')
 	}
 
 	try {
 		return await organizationService.findAccessible(userId, id)
 	} catch (error) {
-		throw toHttpError(error)
+		throw toHttpError(event, error)
 	}
 }
 

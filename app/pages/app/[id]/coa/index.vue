@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { CoaFormData } from '~/components/forms/CoaForm.vue'
 
+const { t } = useI18n()
+const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
-useHead({ title: config.public.appName + ' - Lis Akun' })
+useHead({ title: () => `${config.public.appName} - ${t('coa.title')}` })
 
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
@@ -10,14 +12,14 @@ const { organization } = useOrganization()
 // Fixed for as long as the page is open, switching organization opens a new page
 const endpoint = `/api/organizations/${organization.value!.id}/coa` as const
 
-const columns: TableColumn[] = [
-    { key: 'code', label: 'Kode' },
-    { key: 'name', label: 'Nama Akun' },
-    { key: 'account_type', label: 'Tipe Akun' },
+const columns = computed<TableColumn[]>(() => [
+    { key: 'code', label: t('coa.code') },
+    { key: 'name', label: t('coa.name') },
+    { key: 'account_type', label: t('coa.type') },
     // Must stay in sync with the sortable columns of coa.repository.ts
-    { key: 'balance', label: 'Saldo', sortable: true, class: 'text-end' },
-    { key: 'actions', label: 'Aksi', class: 'w-32 text-center' },
-]
+    { key: 'balance', label: t('coa.balance'), sortable: true, class: 'text-end' },
+    { key: 'actions', label: t('common.actions'), class: 'w-32 text-center' },
+])
 
 /* List, the state lives in the URL query */
 const { listQuery, setSearch, setOrder } = useListQuery()
@@ -101,7 +103,7 @@ async function save() {
             await $csrfFetch(`${endpoint}/${editingId.value}`, { method: 'PUT', body: form.value })
         }
 
-        toast.success(editingId.value === null ? 'Akun berhasil ditambahkan' : 'Akun berhasil diperbarui')
+        toast.success(editingId.value === null ? t('coa.created') : t('coa.updated'))
         formOpen.value = false
         await refresh()
     } catch (error: any) {
@@ -131,7 +133,7 @@ async function remove() {
 
     try {
         await $csrfFetch(`${endpoint}/${deleting.value.id}`, { method: 'DELETE' })
-        toast.success('Akun berhasil dihapus')
+        toast.success(t('coa.deleted'))
         deleting.value = null
 
         // If this was the last row of the last page, clampPage steps back
@@ -145,14 +147,14 @@ async function remove() {
 </script>
 
 <template>
-    <AppPageTitle text="Lis Akun" />
-    <AppBreadcrumb :items="[{ label: 'Akunting' }, { label: 'Lis Akun' }]" />
+    <AppPageTitle :text="$t('coa.title')" />
+    <AppBreadcrumb :items="[{ label: $t('nav.accounting') }, { label: $t('coa.title') }]" />
 
-    <AppCard title="Lis Akun">
+    <AppCard :title="$t('coa.title')">
         <template #action>
             <AppButton size="sm" @click="openCreate">
                 <i class="iconify lucide--plus size-4"></i>
-                Tambah Akun
+                {{ $t('coa.create') }}
             </AppButton>
         </template>
 
@@ -163,13 +165,13 @@ async function remove() {
                 :search="listQuery?.search || undefined"
                 :order="listQuery?.sort || null"
                 :loading="status === 'pending' && !data"
-                search-placeholder="Cari nama akun..."
+                :search-placeholder="$t('coa.searchPlaceholder')"
                 @search="setSearch"
                 @order="setOrder"
             >
                 <template #cell-account_type="{ row }">
                     <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[row.account_type]]">
-                        {{ accountTypeLabels[row.account_type] }}
+                        {{ $t(`coa.types.${row.account_type}`) }}
                     </span>
                 </template>
 
@@ -177,9 +179,9 @@ async function remove() {
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
-                        <AppActionButton icon="iconify lucide--eye" label="Lihat" :disabled="fetching" @click="openView(row)" />
-                        <AppActionButton icon="iconify lucide--pencil" label="Ubah" :disabled="fetching" @click="openEdit(row)" />
-                        <AppActionButton icon="iconify lucide--trash-2" label="Hapus" variant="danger" :disabled="fetching" @click="openDelete(row)" />
+                        <AppActionButton icon="iconify lucide--eye" :label="$t('common.view')" :disabled="fetching" @click="openView(row)" />
+                        <AppActionButton icon="iconify lucide--pencil" :label="$t('common.edit')" :disabled="fetching" @click="openEdit(row)" />
+                        <AppActionButton icon="iconify lucide--trash-2" :label="$t('common.delete')" variant="danger" :disabled="fetching" @click="openDelete(row)" />
                     </div>
                 </template>
             </AppTable>
@@ -189,55 +191,55 @@ async function remove() {
     </AppCard>
 
     <!-- View -->
-    <AppModal v-model="viewOpen" title="Detail Akun">
+    <AppModal v-model="viewOpen" :title="$t('coa.detail')">
         <dl v-if="viewing" class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
-            <dt class="text-default-500">Kode</dt>
+            <dt class="text-default-500">{{ $t('coa.code') }}</dt>
             <dd class="col-span-2 font-medium text-default-800">{{ viewing.code }}</dd>
 
-            <dt class="text-default-500">Nama Akun</dt>
+            <dt class="text-default-500">{{ $t('coa.name') }}</dt>
             <dd class="col-span-2 font-medium text-default-800">{{ viewing.name }}</dd>
 
-            <dt class="text-default-500">Tipe Akun</dt>
+            <dt class="text-default-500">{{ $t('coa.type') }}</dt>
             <dd class="col-span-2">
                 <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[viewing.account_type]]">
-                    {{ accountTypeLabels[viewing.account_type] }}
+                    {{ $t(`coa.types.${viewing.account_type}`) }}
                 </span>
             </dd>
 
-            <dt class="text-default-500">Saldo</dt>
+            <dt class="text-default-500">{{ $t('coa.balance') }}</dt>
             <dd class="col-span-2 font-medium text-default-800">{{ formatRupiah(viewing.balance) }}</dd>
 
-            <dt class="text-default-500">Dibuat</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.created_at) }}</dd>
+            <dt class="text-default-500">{{ $t('coa.createdAt') }}</dt>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.created_at, $i18n.locale) }}</dd>
 
-            <dt class="text-default-500">Diperbarui</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updated_at) }}</dd>
+            <dt class="text-default-500">{{ $t('coa.updatedAt') }}</dt>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updated_at, $i18n.locale) }}</dd>
         </dl>
 
         <template #footer>
-            <AppButton soft variant="secondary" @click="viewOpen = false">Tutup</AppButton>
+            <AppButton soft variant="secondary" @click="viewOpen = false">{{ $t('common.close') }}</AppButton>
         </template>
     </AppModal>
 
     <!-- Create / edit -->
-    <AppModal v-model="formOpen" :title="editingId === null ? 'Tambah Akun' : 'Ubah Akun'" :persistent="saving">
+    <AppModal v-model="formOpen" :title="editingId === null ? $t('coa.create') : $t('coa.edit')" :persistent="saving">
         <CoaForm id="coa-form" v-model="form" :errors="formErrors" @submit="save" />
 
         <template #footer>
-            <AppButton soft variant="secondary" :disabled="saving" @click="formOpen = false">Batal</AppButton>
-            <AppButton type="submit" form="coa-form" :disabled="saving">{{ saving ? 'Menyimpan...' : 'Simpan' }}</AppButton>
+            <AppButton soft variant="secondary" :disabled="saving" @click="formOpen = false">{{ $t('common.cancel') }}</AppButton>
+            <AppButton type="submit" form="coa-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
         </template>
     </AppModal>
 
     <!-- Delete -->
-    <AppModal v-model="deleteOpen" title="Hapus Akun" size="sm" :persistent="removing">
-        <p class="text-default-700">
-            Yakin ingin menghapus akun <span class="font-semibold">{{ deleting?.code }} - {{ deleting?.name }}</span>?
-        </p>
+    <AppModal v-model="deleteOpen" :title="$t('coa.delete')" size="sm" :persistent="removing">
+        <i18n-t keypath="coa.deleteConfirm" tag="p" scope="global" class="text-default-700">
+            <template #name><span class="font-semibold">{{ deleting?.code }} - {{ deleting?.name }}</span></template>
+        </i18n-t>
 
         <template #footer>
-            <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">Batal</AppButton>
-            <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? 'Menghapus...' : 'Hapus' }}</AppButton>
+            <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">{{ $t('common.cancel') }}</AppButton>
+            <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? $t('common.deleting') : $t('common.delete') }}</AppButton>
         </template>
     </AppModal>
 </template>

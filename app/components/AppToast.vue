@@ -28,7 +28,7 @@ const styles: Record<ToastVariant, string> = {
             <p v-if="title" class="font-semibold">{{ title }}</p>
             <p :class="title ? 'mt-1' : ''">{{ message }}</p>
         </div>
-        <button type="button" aria-label="Tutup" class="shrink-0 opacity-70 hover:opacity-100" @click="$emit('close')">
+        <button type="button" :aria-label="$t('common.close')" class="shrink-0 opacity-70 hover:opacity-100" @click="$emit('close')">
             &times;
         </button>
     </div>

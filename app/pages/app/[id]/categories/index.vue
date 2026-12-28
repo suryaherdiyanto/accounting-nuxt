@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { CategoryFormData } from '~/components/forms/CategoryForm.vue'
 
+const { t } = useI18n()
+const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
-useHead({ title: config.public.appName + ' - Kategori' })
+useHead({ title: () => `${config.public.appName} - ${t('category.title')}` })
 
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
@@ -10,12 +12,12 @@ const { organization } = useOrganization()
 // Fixed for as long as the page is open, switching organization opens a new page
 const endpoint = `/api/organizations/${organization.value!.id}/categories` as const
 
-const columns: TableColumn[] = [
-    { key: 'name', label: 'Nama Kategori' },
-    { key: 'slug', label: 'Slug' },
-    { key: 'description', label: 'Deskripsi' },
-    { key: 'actions', label: 'Aksi', class: 'w-32 text-center' },
-]
+const columns = computed<TableColumn[]>(() => [
+    { key: 'name', label: t('category.name') },
+    { key: 'slug', label: t('category.slug') },
+    { key: 'description', label: t('common.description') },
+    { key: 'actions', label: t('common.actions'), class: 'w-32 text-center' },
+])
 
 /* List, the state lives in the URL query */
 const { listQuery, setSearch } = useListQuery()
@@ -97,7 +99,7 @@ async function save() {
             await $csrfFetch(`${endpoint}/${editingId.value}`, { method: 'PUT', body: form.value })
         }
 
-        toast.success(editingId.value === null ? 'Kategori berhasil ditambahkan' : 'Kategori berhasil diperbarui')
+        toast.success(editingId.value === null ? t('category.created') : t('category.updated'))
         formOpen.value = false
         await refresh()
     } catch (error: any) {
@@ -127,7 +129,7 @@ async function remove() {
 
     try {
         await $csrfFetch(`${endpoint}/${deleting.value.id}`, { method: 'DELETE' })
-        toast.success('Kategori berhasil dihapus')
+        toast.success(t('category.deleted'))
         deleting.value = null
 
         // If this was the last row of the last page, clampPage steps back
@@ -141,14 +143,14 @@ async function remove() {
 </script>
 
 <template>
-    <AppPageTitle text="Kategori" />
-    <AppBreadcrumb :items="[{ label: 'Manajemen' }, { label: 'Kategori' }]" />
+    <AppPageTitle :text="$t('category.title')" />
+    <AppBreadcrumb :items="[{ label: $t('nav.management') }, { label: $t('category.title') }]" />
 
-    <AppCard title="Kategori">
+    <AppCard :title="$t('category.title')">
         <template #action>
             <AppButton size="sm" @click="openCreate">
                 <i class="iconify lucide--plus size-4"></i>
-                Tambah Kategori
+                {{ $t('category.create') }}
             </AppButton>
         </template>
 
@@ -158,16 +160,16 @@ async function remove() {
                 :rows="data?.items ?? []"
                 :search="listQuery?.search || undefined"
                 :loading="status === 'pending' && !data"
-                search-placeholder="Cari nama kategori..."
+                :search-placeholder="$t('category.searchPlaceholder')"
                 @search="setSearch"
             >
                 <template #cell-description="{ row }">{{ row.description || '-' }}</template>
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
-                        <AppActionButton icon="iconify lucide--eye" label="Lihat" :disabled="fetching" @click="openView(row)" />
-                        <AppActionButton icon="iconify lucide--pencil" label="Ubah" :disabled="fetching" @click="openEdit(row)" />
-                        <AppActionButton icon="iconify lucide--trash-2" label="Hapus" variant="danger" :disabled="fetching" @click="openDelete(row)" />
+                        <AppActionButton icon="iconify lucide--eye" :label="$t('common.view')" :disabled="fetching" @click="openView(row)" />
+                        <AppActionButton icon="iconify lucide--pencil" :label="$t('common.edit')" :disabled="fetching" @click="openEdit(row)" />
+                        <AppActionButton icon="iconify lucide--trash-2" :label="$t('common.delete')" variant="danger" :disabled="fetching" @click="openDelete(row)" />
                     </div>
                 </template>
             </AppTable>
@@ -177,42 +179,42 @@ async function remove() {
     </AppCard>
 
     <!-- View -->
-    <AppModal v-model="viewOpen" title="Detail Kategori">
+    <AppModal v-model="viewOpen" :title="$t('category.detail')">
         <dl v-if="viewing" class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
-            <dt class="text-default-500">Nama Kategori</dt>
+            <dt class="text-default-500">{{ $t('category.name') }}</dt>
             <dd class="col-span-2 font-medium text-default-800">{{ viewing.name }}</dd>
 
-            <dt class="text-default-500">Slug</dt>
+            <dt class="text-default-500">{{ $t('category.slug') }}</dt>
             <dd class="col-span-2 text-default-800">{{ viewing.slug }}</dd>
 
-            <dt class="text-default-500">Deskripsi</dt>
+            <dt class="text-default-500">{{ $t('common.description') }}</dt>
             <dd class="col-span-2 whitespace-pre-line break-words text-default-800">{{ viewing.description || '-' }}</dd>
         </dl>
 
         <template #footer>
-            <AppButton soft variant="secondary" @click="viewOpen = false">Tutup</AppButton>
+            <AppButton soft variant="secondary" @click="viewOpen = false">{{ $t('common.close') }}</AppButton>
         </template>
     </AppModal>
 
     <!-- Create / edit -->
-    <AppModal v-model="formOpen" :title="editingId === null ? 'Tambah Kategori' : 'Ubah Kategori'" :persistent="saving">
+    <AppModal v-model="formOpen" :title="editingId === null ? $t('category.create') : $t('category.edit')" :persistent="saving">
         <CategoryForm id="category-form" v-model="form" :errors="formErrors" @submit="save" />
 
         <template #footer>
-            <AppButton soft variant="secondary" :disabled="saving" @click="formOpen = false">Batal</AppButton>
-            <AppButton type="submit" form="category-form" :disabled="saving">{{ saving ? 'Menyimpan...' : 'Simpan' }}</AppButton>
+            <AppButton soft variant="secondary" :disabled="saving" @click="formOpen = false">{{ $t('common.cancel') }}</AppButton>
+            <AppButton type="submit" form="category-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
         </template>
     </AppModal>
 
     <!-- Delete -->
-    <AppModal v-model="deleteOpen" title="Hapus Kategori" size="sm" :persistent="removing">
-        <p class="text-default-700">
-            Yakin ingin menghapus kategori <span class="font-semibold">{{ deleting?.name }}</span>?
-        </p>
+    <AppModal v-model="deleteOpen" :title="$t('category.delete')" size="sm" :persistent="removing">
+        <i18n-t keypath="category.deleteConfirm" tag="p" scope="global" class="text-default-700">
+            <template #name><span class="font-semibold">{{ deleting?.name }}</span></template>
+        </i18n-t>
 
         <template #footer>
-            <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">Batal</AppButton>
-            <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? 'Menghapus...' : 'Hapus' }}</AppButton>
+            <AppButton soft variant="secondary" :disabled="removing" @click="deleteOpen = false">{{ $t('common.cancel') }}</AppButton>
+            <AppButton variant="danger" :disabled="removing" @click="remove">{{ removing ? $t('common.deleting') : $t('common.delete') }}</AppButton>
         </template>
     </AppModal>
 </template>

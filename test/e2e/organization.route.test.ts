@@ -108,6 +108,14 @@ describe('organization routes', () => {
     expect(Object.keys((await res.json()).data.errors)).toEqual(expect.arrayContaining(['name', 'sector_id']))
   })
 
+  it('translates the errors of the fields', async () => {
+    const body = { name: 'x'.repeat(101), sector_id: 1 }
+    const errors = async (headers: Headers) => (await (await send(headers, 'POST', '/api/organizations', body)).json()).data.errors
+
+    expect(await errors(owner)).toMatchObject({ name: 'Nama organisasi maksimal 100 karakter', sector_id: 'Sektor bisnis wajib dipilih' })
+    expect(await errors({ ...owner, 'x-locale': 'en' })).toMatchObject({ name: 'Organization name can be at most 100 characters', sector_id: 'Select a business sector' })
+  })
+
   it('opens the dashboard of the only organization', async () => {
     first = await createOrganization(owner, 'Toko Satu')
 

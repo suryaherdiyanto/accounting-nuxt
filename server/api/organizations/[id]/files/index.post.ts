@@ -1,10 +1,11 @@
+import type { H3Event } from 'h3'
 import fileService from '~~/server/services/file.service'
 import { requireOrganizationId } from '~~/server/utils/organization'
 import { toFileResponse } from '~~/server/utils/responses/file'
-import { toHttpError } from '~~/server/utils/errors'
+import { httpError, toHttpError } from '~~/server/utils/errors'
 import { readMultipart } from '~~/server/utils/multipart'
 
-const invalidForm = () => createError({ statusCode: 400, message: 'Form multipart tidak valid' })
+const invalidForm = (event: H3Event) => httpError(event, 400, 'errors.file.invalidForm')
 
 // `multipart/form-data` with one or more files, under any field name.
 // Answers with the list of files, and keeps none of them when one is refused
@@ -13,7 +14,7 @@ export default defineEventHandler(async (event) => {
 	const { req } = event.node
 
 	if (!getRequestHeader(event, 'content-type')?.toLowerCase().startsWith('multipart/form-data')) {
-		throw createError({ statusCode: 415, message: 'Unggahan harus berupa multipart/form-data' })
+		throw httpError(event, 415, 'errors.file.notMultipart')
 	}
 
 	let form: ReturnType<typeof readMultipart>
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
 		form = readMultipart(req)
 	} catch {
 		// e.g. no boundary
-		throw invalidForm()
+		throw invalidForm(event)
 	}
 
 	try {
@@ -35,10 +36,10 @@ export default defineEventHandler(async (event) => {
 
 		// The client cancelled or lost the connection, not a server fault
 		if (req.aborted || (error as NodeJS.ErrnoException).code === 'ECONNRESET') {
-			throw createError({ statusCode: 400, message: 'Unggahan dibatalkan' })
+			throw httpError(event, 400, 'errors.file.cancelled')
 		}
-		if (form.error) throw invalidForm()
-		throw toHttpError(error)
+		if (form.error) throw invalidForm(event)
+		throw toHttpError(event, error)
 	} finally {
 		form.close()
 	}

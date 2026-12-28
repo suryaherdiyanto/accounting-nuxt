@@ -34,10 +34,10 @@ function go(target: number) {
 
 <template>
     <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm text-default-500">Menampilkan {{ from }}–{{ to }} dari {{ total }} data</p>
+        <p class="text-sm text-default-500">{{ $t('pagination.summary', { from, to, total }) }}</p>
 
-        <nav v-if="totalPages > 1" class="flex flex-wrap items-center gap-2" aria-label="Pagination">
-            <button type="button" class="btn btn-icon disabled:opacity-50" aria-label="Sebelumnya" :disabled="page <= 1" @click="go(page - 1)">
+        <nav v-if="totalPages > 1" class="flex flex-wrap items-center gap-2" :aria-label="$t('pagination.label')">
+            <button type="button" class="btn btn-icon disabled:opacity-50" :aria-label="$t('pagination.previous')" :disabled="page <= 1" @click="go(page - 1)">
                 <i class="iconify lucide--chevron-left size-4"></i>
             </button>
 
@@ -54,7 +54,7 @@ function go(target: number) {
                 </button>
             </template>
 
-            <button type="button" class="btn btn-icon disabled:opacity-50" aria-label="Berikutnya" :disabled="page >= totalPages" @click="go(page + 1)">
+            <button type="button" class="btn btn-icon disabled:opacity-50" :aria-label="$t('pagination.next')" :disabled="page >= totalPages" @click="go(page + 1)">
                 <i class="iconify lucide--chevron-right size-4"></i>
             </button>
         </nav>

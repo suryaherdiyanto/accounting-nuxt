@@ -1,0 +1,325 @@
+{
+  "common": {
+    "actions": "Aksi",
+    "view": "Lihat",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "open": "Buka",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "back": "Kembali",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "deleting": "Menghapus...",
+    "loading": "Memuat...",
+    "logout": "Keluar",
+    "breadcrumb": "Breadcrumb",
+    "description": "Deskripsi"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "accounting": "Akunting",
+    "coa": "Lis Akun",
+    "journal": "Jurnal",
+    "management": "Manajemen",
+    "products": "Produk",
+    "categories": "Kategori",
+    "customers": "Customer",
+    "vendors": "Vendor",
+    "transactions": "Transaksi",
+    "invoices": "Invoice",
+    "invoiceList": "List Invoice",
+    "invoiceCreate": "Tambah Invoice",
+    "expenses": "Expense",
+    "expenseList": "List Expense",
+    "expenseCreate": "Tambah Expense",
+    "reports": "Laporan",
+    "balanceSheet": "Neraca",
+    "profitLoss": "Laba Rugi",
+    "cashFlow": "Arus Kas"
+  },
+  "topbar": {
+    "openMenu": "Buka menu",
+    "switchOrganization": "Ganti organisasi",
+    "owned": "Organisasi Saya",
+    "joined": "Sebagai Anggota",
+    "organizationsFailed": "Gagal memuat organisasi",
+    "manageOrganizations": "Kelola Organisasi",
+    "toggleTheme": "Ganti tema",
+    "settings": "Pengaturan",
+    "language": "Bahasa",
+    "profile": "Profil",
+    "welcome": "Selamat datang",
+    "logo": "Logo",
+    "inbox": "Kotak Masuk",
+    "chat": "Obrolan",
+    "upgrade": "Upgrade Pro",
+    "changeOrganization": "Ganti Organisasi"
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "tabs": {
+      "all": "Semua",
+      "mentions": "Sebutan",
+      "followers": "Pengikut",
+      "invites": "Undangan"
+    },
+    "sample": "Notifikasi contoh {n}",
+    "today": "Hari ini {time}",
+    "minutes": "{n} mnt",
+    "manage": "Kelola Notifikasi",
+    "viewAll": "Lihat Semua"
+  },
+  "table": {
+    "search": "Cari",
+    "searchPlaceholder": "Cari...",
+    "empty": "Tidak ada data",
+    "loading": "Memuat data...",
+    "selectAll": "Pilih semua",
+    "selectRow": "Pilih baris"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "summary": "Menampilkan {from}–{to} dari {total} data"
+  },
+  "select": {
+    "empty": "Data tidak ditemukan"
+  },
+  "upload": {
+    "dropzone": "Letakkan berkas di sini atau klik untuk mengunggah",
+    "maxSize": "Maksimal {size} per berkas",
+    "uploading": "Mengunggah {name}",
+    "remove": "Hapus {name}",
+    "unsupported": "Tipe berkas {name} tidak didukung",
+    "tooLarge": "Ukuran {name} melebihi {size}",
+    "tooMany": "Maksimal {max} berkas",
+    "failed": "Gagal mengunggah {name}: {message}",
+    "serverError": "Terjadi kesalahan pada server",
+    "connectionFailed": "Koneksi ke server gagal",
+    "cancelled": "Unggahan dibatalkan"
+  },
+  "login": {
+    "title": "Login",
+    "heading": "Selamat Datang Kembali!",
+    "subtitle": "Masuk untuk melanjutkan ke akun Anda.",
+    "email": "Alamat Email",
+    "emailPlaceholder": "anda{'@'}contoh.com",
+    "submit": "Login dengan Email",
+    "or": "atau",
+    "google": "Lanjutkan dengan Google"
+  },
+  "coa": {
+    "title": "Lis Akun",
+    "create": "Tambah Akun",
+    "edit": "Ubah Akun",
+    "detail": "Detail Akun",
+    "delete": "Hapus Akun",
+    "deleteConfirm": "Yakin ingin menghapus akun {name}?",
+    "searchPlaceholder": "Cari nama akun...",
+    "code": "Kode",
+    "codeLabel": "Kode Akun",
+    "codePlaceholder": "Contoh: 1000",
+    "name": "Nama Akun",
+    "namePlaceholder": "Contoh: Kas",
+    "type": "Tipe Akun",
+    "typePlaceholder": "Pilih tipe akun",
+    "balance": "Saldo",
+    "createdAt": "Dibuat",
+    "updatedAt": "Diperbarui",
+    "types": {
+      "Assets": "Aset",
+      "Liabilities": "Kewajiban",
+      "Equity": "Ekuitas",
+      "Income": "Pendapatan",
+      "Expenses": "Beban"
+    },
+    "created": "Akun berhasil ditambahkan",
+    "updated": "Akun berhasil diperbarui",
+    "deleted": "Akun berhasil dihapus"
+  },
+  "category": {
+    "title": "Kategori",
+    "create": "Tambah Kategori",
+    "edit": "Ubah Kategori",
+    "detail": "Detail Kategori",
+    "delete": "Hapus Kategori",
+    "deleteConfirm": "Yakin ingin menghapus kategori {name}?",
+    "searchPlaceholder": "Cari nama kategori...",
+    "name": "Nama Kategori",
+    "namePlaceholder": "Contoh: Barang Dagang",
+    "slug": "Slug",
+    "slugPlaceholder": "Otomatis dari nama kategori",
+    "customSlug": "Atur slug sendiri",
+    "descriptionPlaceholder": "Jelaskan isi kategori ini",
+    "created": "Kategori berhasil ditambahkan",
+    "updated": "Kategori berhasil diperbarui",
+    "deleted": "Kategori berhasil dihapus"
+  },
+  "organization": {
+    "title": "Organisasi",
+    "choose": "Pilih Organisasi",
+    "create": "Buat Organisasi",
+    "edit": "Ubah Organisasi",
+    "delete": "Hapus Organisasi",
+    "data": "Data Organisasi",
+    "owned": "Organisasi Saya",
+    "ownedEmpty": "Anda belum memiliki organisasi",
+    "joined": "Organisasi sebagai Anggota",
+    "joinedEmpty": "Anda belum menjadi anggota organisasi lain",
+    "deleteConfirm": "Yakin ingin menghapus organisasi {name}? Anda dan semua anggotanya tidak dapat lagi membuka datanya.",
+    "name": "Nama Organisasi",
+    "namePlaceholder": "Contoh: PT Maju Bersama",
+    "sector": "Sektor Bisnis",
+    "sectorPlaceholder": "Pilih sektor bisnis",
+    "country": "Negara",
+    "countryPlaceholder": "Pilih negara",
+    "currency": "Mata Uang",
+    "currencyPlaceholder": "Pilih mata uang",
+    "timezone": "Zona Waktu",
+    "timezonePlaceholder": "Pilih zona waktu",
+    "fiscalMonthStart": "Bulan Awal Fiskal",
+    "fiscalYearStart": "Tahun Awal Fiskal",
+    "fiscalMonthEnd": "Bulan Akhir Fiskal",
+    "fiscalYearEnd": "Tahun Akhir Fiskal",
+    "monthPlaceholder": "Pilih bulan",
+    "yearPlaceholder": "Contoh: 2026",
+    "email": "Email",
+    "emailPlaceholder": "Contoh: info{'@'}perusahaan.com",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Contoh: +62 21 1234567",
+    "descriptionPlaceholder": "Jelaskan organisasi Anda",
+    "created": "Organisasi berhasil dibuat",
+    "updated": "Organisasi berhasil diperbarui",
+    "deleted": "Organisasi berhasil dihapus"
+  },
+  "months": {
+    "1": "Januari",
+    "2": "Februari",
+    "3": "Maret",
+    "4": "April",
+    "5": "Mei",
+    "6": "Juni",
+    "7": "Juli",
+    "8": "Agustus",
+    "9": "September",
+    "10": "Oktober",
+    "11": "November",
+    "12": "Desember"
+  },
+  "errors": {
+    "general": "Terjadi kesalahan, silakan coba lagi",
+    "pageExpired": "Halaman sudah kedaluwarsa, silakan muat ulang halaman",
+    "sessionExpired": "Sesi berakhir, silakan login kembali",
+    "notFound": "Data tidak ditemukan",
+    "invalid": "Data tidak valid",
+    "invalidQuery": "Parameter tidak valid",
+    "auth": {
+      "emailRequired": "Email wajib diisi",
+      "emailInvalid": "Format email tidak valid",
+      "unregistered": "Email tidak terdaftar"
+    },
+    "coa": {
+      "notFound": "Akun tidak ditemukan",
+      "code": {
+        "required": "Kode akun wajib diisi",
+        "max": "Kode akun maksimal {max} karakter",
+        "used": "Kode akun sudah digunakan"
+      },
+      "name": {
+        "required": "Nama akun wajib diisi",
+        "max": "Nama akun maksimal {max} karakter"
+      },
+      "account_type": {
+        "required": "Tipe akun wajib dipilih",
+        "invalid": "Tipe akun tidak valid"
+      }
+    },
+    "category": {
+      "notFound": "Kategori tidak ditemukan",
+      "name": {
+        "required": "Nama kategori wajib diisi",
+        "max": "Nama kategori maksimal {max} karakter",
+        "alphanumeric": "Nama kategori harus mengandung huruf atau angka",
+        "used": "Nama kategori sudah digunakan"
+      },
+      "slug": {
+        "invalid": "Slug tidak valid",
+        "max": "Slug maksimal {max} karakter",
+        "alphanumeric": "Slug harus mengandung huruf atau angka",
+        "used": "Slug sudah digunakan"
+      },
+      "description": {
+        "invalid": "Deskripsi tidak valid",
+        "max": "Deskripsi maksimal {max} karakter"
+      }
+    },
+    "file": {
+      "nameRequired": "Nama berkas wajib diisi",
+      "nameMax": "Nama berkas maksimal {max} karakter",
+      "tooLarge": "Ukuran berkas maksimal {max} MB",
+      "unsupported": "Tipe berkas tidak didukung",
+      "empty": "Berkas kosong",
+      "tooMany": "Maksimal {max} berkas per unggahan",
+      "none": "Tidak ada berkas yang diunggah",
+      "invalidForm": "Form multipart tidak valid",
+      "notMultipart": "Unggahan harus berupa multipart/form-data",
+      "cancelled": "Unggahan dibatalkan"
+    },
+    "organization": {
+      "notFound": "Organisasi tidak ditemukan",
+      "name": {
+        "required": "Nama organisasi wajib diisi",
+        "max": "Nama organisasi maksimal {max} karakter"
+      },
+      "description": {
+        "invalid": "Deskripsi tidak valid",
+        "max": "Deskripsi maksimal {max} karakter"
+      },
+      "email": {
+        "invalid": "Email tidak valid",
+        "max": "Email maksimal {max} karakter",
+        "format": "Format email tidak valid"
+      },
+      "phone": {
+        "invalid": "Nomor telepon tidak valid",
+        "max": "Nomor telepon maksimal {max} karakter"
+      },
+      "sector_id": {
+        "required": "Sektor bisnis wajib dipilih",
+        "notFound": "Sektor bisnis tidak ditemukan"
+      },
+      "country_id": {
+        "required": "Negara wajib dipilih",
+        "notFound": "Negara tidak ditemukan"
+      },
+      "currency_id": {
+        "required": "Mata uang wajib dipilih",
+        "notFound": "Mata uang tidak ditemukan"
+      },
+      "timezone_id": {
+        "required": "Zona waktu wajib dipilih",
+        "notFound": "Zona waktu tidak ditemukan"
+      },
+      "fiscal_month_start": {
+        "required": "Bulan awal fiskal wajib dipilih",
+        "invalid": "Bulan awal fiskal tidak valid"
+      },
+      "fiscal_year_start": {
+        "required": "Tahun awal fiskal wajib diisi",
+        "invalid": "Tahun awal fiskal tidak valid"
+      },
+      "fiscal_month_end": {
+        "required": "Bulan akhir fiskal wajib dipilih",
+        "invalid": "Bulan akhir fiskal tidak valid",
+        "beforeStart": "Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal"
+      },
+      "fiscal_year_end": {
+        "required": "Tahun akhir fiskal wajib diisi",
+        "invalid": "Tahun akhir fiskal tidak valid",
+        "beforeStart": "Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal"
+      }
+    }
+  }
+}

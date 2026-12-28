@@ -16,11 +16,9 @@ const props = withDefaults(defineProps<{
     rowKey: 'id',
     selectable: false,
     searchable: true,
-    searchPlaceholder: 'Cari...',
     search: '',
     order: null,
     loading: false,
-    emptyText: 'Tidak ada data',
 })
 
 const emit = defineEmits<{
@@ -119,8 +117,8 @@ const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
                     v-model="keyword"
                     type="search"
                     class="form-input ps-9"
-                    :placeholder="searchPlaceholder"
-                    aria-label="Cari"
+                    :placeholder="searchPlaceholder ?? $t('table.searchPlaceholder')"
+                    :aria-label="$t('table.search')"
                 >
             </div>
         </div>
@@ -133,7 +131,7 @@ const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
                             <input
                                 type="checkbox"
                                 class="form-checkbox"
-                                aria-label="Pilih semua"
+                                :aria-label="$t('table.selectAll')"
                                 :checked="allSelected"
                                 :indeterminate="someSelected"
                                 :disabled="!rows.length"
@@ -172,12 +170,12 @@ const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
 
                 <tbody>
                     <AppTableRow v-if="loading">
-                        <AppTableCol :colspan class="text-center text-default-500">Memuat data...</AppTableCol>
+                        <AppTableCol :colspan class="text-center text-default-500">{{ $t('table.loading') }}</AppTableCol>
                     </AppTableRow>
 
                     <AppTableRow v-else-if="!rows.length">
                         <AppTableCol :colspan class="text-center text-default-500">
-                            <slot name="empty">{{ emptyText }}</slot>
+                            <slot name="empty">{{ emptyText ?? $t('table.empty') }}</slot>
                         </AppTableCol>
                     </AppTableRow>
 
@@ -187,7 +185,7 @@ const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
                                 <input
                                     type="checkbox"
                                     class="form-checkbox"
-                                    aria-label="Pilih baris"
+                                    :aria-label="$t('table.selectRow')"
                                     :checked="isSelected(row)"
                                     @change="toggleRow(row)"
                                 >

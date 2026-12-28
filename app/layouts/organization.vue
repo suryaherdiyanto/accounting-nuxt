@@ -12,7 +12,7 @@ const logout = useLogout()
                 <span class="truncate text-sm text-default-500">{{ user?.email }}</span>
                 <AppButton size="sm" soft variant="secondary" @click="logout">
                     <i class="iconify lucide--log-out size-4"></i>
-                    Keluar
+                    {{ $t('common.logout') }}
                 </AppButton>
             </div>
         </header>

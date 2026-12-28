@@ -35,18 +35,18 @@ function normalizeSlug() {
 
 <template>
     <form :id="id" novalidate @submit.prevent="$emit('submit')">
-        <AppTextInput v-model="model.name" label="Nama Kategori" placeholder="Contoh: Barang Dagang" maxlength="50" is-required :error-message="errors?.name" />
+        <AppTextInput v-model="model.name" :label="$t('category.name')" :placeholder="$t('category.namePlaceholder')" maxlength="50" is-required :error-message="errors?.name" />
         <AppTextInput
             v-model="model.slug"
-            label="Slug"
-            placeholder="Otomatis dari nama kategori"
+            :label="$t('category.slug')"
+            :placeholder="$t('category.slugPlaceholder')"
             :maxlength="SLUG_MAX_LENGTH"
             :readonly="!customSlug"
             :class="{ 'bg-default-100 text-default-500': !customSlug }"
             :error-message="errors?.slug"
             @change="normalizeSlug"
         />
-        <AppCheckbox v-model="customSlug" label="Atur slug sendiri" />
-        <AppTextarea v-model="model.description" label="Deskripsi" placeholder="Jelaskan isi kategori ini" maxlength="255" :error-message="errors?.description" />
+        <AppCheckbox v-model="customSlug" :label="$t('category.customSlug')" />
+        <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('category.descriptionPlaceholder')" maxlength="255" :error-message="errors?.description" />
     </form>
 </template>

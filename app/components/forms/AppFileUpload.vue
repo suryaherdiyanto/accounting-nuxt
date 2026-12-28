@@ -37,6 +37,7 @@ const emit = defineEmits<{
 const accept = computed(() => props.accept ?? (props.autoUpload ? UPLOAD_ACCEPT : undefined))
 const maxSize = computed(() => props.maxSize ?? (props.autoUpload ? MAX_UPLOAD_SIZE : undefined))
 
+const { t, locale } = useI18n()
 const id = useId()
 const input = ref<HTMLInputElement>()
 
@@ -44,7 +45,7 @@ function formatSize(bytes: number) {
     const units = ['B', 'KB', 'MB', 'GB']
     const unit = bytes > 0 ? Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1) : 0
 
-    return `${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(bytes / 1024 ** unit)} ${units[unit]}`
+    return `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(bytes / 1024 ** unit)} ${units[unit]}`
 }
 
 /* Adding and removing */
@@ -80,9 +81,9 @@ function add(selected: FileList | null | undefined) {
         if (next.some(item => isSame(item, file))) continue
 
         let error = ''
-        if (!isAccepted(file)) error = `Tipe berkas ${file.name} tidak didukung`
-        else if (maxSize.value && file.size > maxSize.value) error = `Ukuran ${file.name} melebihi ${formatSize(maxSize.value)}`
-        else if (next.length >= limit) error = `Maksimal ${limit} berkas`
+        if (!isAccepted(file)) error = t('upload.unsupported', { name: file.name })
+        else if (maxSize.value && file.size > maxSize.value) error = t('upload.tooLarge', { name: file.name, size: formatSize(maxSize.value) })
+        else if (next.length >= limit) error = t('upload.tooMany', { max: limit })
 
         if (error) {
             rejected.push(file)
@@ -116,7 +117,7 @@ const { progress: uploadProgress } = useFileUpload(files, {
     enabled: () => props.autoUpload,
     onUploaded: (file, uploaded) => emit('uploaded', file, uploaded),
     onFailed: (file, message) => {
-        rejection.value = `Gagal mengunggah ${file.name}: ${message}`
+        rejection.value = t('upload.failed', { name: file.name, message })
         // So it can be picked again to retry
         files.value = files.value.filter(item => item !== file)
         emit('uploadError', file, message)
@@ -188,9 +189,9 @@ const error = computed(() => props.errorMessage || rejection.value)
                 @click="input?.click()"
             >
                 <i class="iconify lucide--cloud-upload pointer-events-none mb-3 size-12 text-default-500"></i>
-                <span class="pointer-events-none text-base text-default-500">Letakkan berkas di sini atau klik untuk mengunggah</span>
+                <span class="pointer-events-none text-base text-default-500">{{ $t('upload.dropzone') }}</span>
                 <span v-if="maxSize" class="pointer-events-none mt-2 text-sm text-default-400">
-                    Maksimal {{ formatSize(maxSize) }} per berkas
+                    {{ $t('upload.maxSize', { size: formatSize(maxSize) }) }}
                 </span>
             </button>
 
@@ -227,7 +228,7 @@ const error = computed(() => props.errorMessage || rejection.value)
                     <div
                         v-if="progressOf(file) !== undefined"
                         role="progressbar"
-                        :aria-label="`Mengunggah ${file.name}`"
+                        :aria-label="$t('upload.uploading', { name: file.name })"
                         aria-valuemin="0"
                         aria-valuemax="100"
                         :aria-valuenow="progressOf(file)"
@@ -240,7 +241,7 @@ const error = computed(() => props.errorMessage || rejection.value)
                 <button
                     type="button"
                     class="shrink-0 text-danger disabled:opacity-50"
-                    :aria-label="`Hapus ${file.name}`"
+                    :aria-label="$t('upload.remove', { name: file.name })"
                     :disabled="props.disabled"
                     @click="remove(file)"
                 >
