@@ -4,8 +4,7 @@ useHead({ title: config.public.appName + ' - Pilih Organisasi' })
 
 const columns: TableColumn[] = [
     { key: 'name', label: 'Nama Organisasi' },
-    { key: 'email', label: 'Email' },
-    { key: 'phone', label: 'Nomor Telepon' },
+    { key: 'description', label: 'Deskripsi' },
     { key: 'actions', label: 'Aksi', class: 'w-32 text-center' },
 ]
 
@@ -80,8 +79,8 @@ async function remove() {
             </template>
 
             <AppTable :columns="columns" :rows="table.rows" :searchable="false" :loading="status === 'pending' && !data" :empty-text="table.emptyText">
-                <template #cell-email="{ row }">{{ row.email || '-' }}</template>
-                <template #cell-phone="{ row }">{{ row.phone || '-' }}</template>
+                <template #cell-name="{ row }">{{ row.name || '-' }}</template>
+                <template #cell-description="{ row }">{{ row.description || '-' }}</template>
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
                         <AppActionButton icon="iconify lucide--log-in" label="Buka" @click="navigateTo(`/app/${row.id}/dashboard`)" />
