@@ -1,6 +1,7 @@
 // Must stay first: server/database reads the PG_* variables when it is imported
 import "dotenv/config"
 import { db } from "../server/database"
+import businessSectorService from "../server/services/business_sector.service"
 import countryService from "../server/services/country.service"
 import currencyService from "../server/services/currency.service"
 
@@ -9,6 +10,7 @@ async function run() {
 
     console.log(`Seeded ${await countryService.seed()} countries`)
     console.log(`Seeded ${await currencyService.seed()} currencies`)
+    console.log(`Seeded ${await businessSectorService.seed()} business sectors`)
 
     console.log("Done.")
 }

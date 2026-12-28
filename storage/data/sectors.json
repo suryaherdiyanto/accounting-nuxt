@@ -1,0 +1,19 @@
+[
+  { "sector": "Agriculture", "examples": ["Crops", "Livestock", "Fisheries", "Forestry"] },
+  { "sector": "Mining and energy", "examples": ["Oil", "Gas", "Coal", "Minerals", "Renewables"] },
+  { "sector": "Manufacturing", "examples": ["Food processing", "Textiles", "Automotive", "Electronics"] },
+  { "sector": "Construction", "examples": ["Buildings", "Roads", "Infrastructure"] },
+  { "sector": "Utilities", "examples": ["Electricity", "Water", "Waste management"] },
+  { "sector": "Wholesale and retail", "examples": ["Distributors", "Shops", "E-commerce"] },
+  { "sector": "Transport and logistics", "examples": ["Shipping", "Delivery", "Airlines", "Warehousing"] },
+  { "sector": "Hospitality and tourism", "examples": ["Hotels", "Restaurants", "Travel agencies"] },
+  { "sector": "Information and technology", "examples": ["Software", "Telecom", "Data services"] },
+  { "sector": "Media and entertainment", "examples": ["Film", "Music", "Publishing", "Gaming"] },
+  { "sector": "Finance", "examples": ["Banking", "Insurance", "Investment", "Fintech"] },
+  { "sector": "Real estate", "examples": ["Property sales", "Rental", "Management"] },
+  { "sector": "Professional services", "examples": ["Legal", "Accounting", "Marketing", "Consulting"] },
+  { "sector": "Healthcare", "examples": ["Hospitals", "Clinics", "Pharmaceuticals"] },
+  { "sector": "Education", "examples": ["Schools", "Universities", "Training"] },
+  { "sector": "Personal services", "examples": ["Salons", "Laundry", "Repair shops"] },
+  { "sector": "Public and nonprofit", "examples": ["Government", "Charities", "Community groups"] }
+]
