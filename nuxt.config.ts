@@ -22,7 +22,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   routeRules: {
     '/login': { appLayout: 'login' },
-    '/app/*': { appLayout: 'dashboard' }
+    '/app/**': { appLayout: 'dashboard' },
+    '/organizations/**': { appLayout: 'organization' }
   },
   components: [
     { path: '~/components', pathPrefix: false },
