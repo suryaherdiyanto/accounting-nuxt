@@ -17,7 +17,7 @@ export const sidenavMenu: SidenavMenuItem[] = [
   { label: 'nav.products', icon: 'iconify lucide--package', to: '#' },
   { label: 'nav.categories', icon: 'iconify lucide--tags', to: '/categories' },
   { label: 'nav.customers', icon: 'iconify lucide--user', to: '#' },
-  { label: 'nav.vendors', icon: 'iconify lucide--users', to: '#' },
+  { label: 'nav.vendors', icon: 'iconify lucide--users', to: '/vendors' },
 
   { title: 'nav.transactions' },
   { label: 'nav.invoices', icon: 'iconify lucide--scroll-text',
