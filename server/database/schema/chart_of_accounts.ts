@@ -1,4 +1,5 @@
-import { bigint, bigserial, decimal, index, pgEnum, pgTable, timestamp, unique, varchar } from "drizzle-orm/pg-core";
+import { isNull } from "drizzle-orm";
+import { bigint, bigserial, decimal, index, pgEnum, pgTable, timestamp, unique, uniqueIndex, varchar } from "drizzle-orm/pg-core";
 
 export const accountTypeEnums = pgEnum("account_type", ["Assets", "Liabilities", "Equity", "Income", "Expenses"])
 
@@ -15,7 +16,7 @@ export const chartOfAccounts = pgTable("chart_of_accounts", {
     deleted_at: timestamp("deleted_at"),
 }, (table) => [
     index("idx_organization_id_account_type").on(table.organization_id, table.account_type),
-    unique("uniq_organization_id_code").on(table.organization_id, table.code)
+    uniqueIndex("uniq_organization_id_code").on(table.organization_id, table.code).where(isNull(table.deleted_at))
 ])
 
 export type ChartOfAccount = typeof chartOfAccounts.$inferSelect
