@@ -9,6 +9,7 @@
     "cancel": "Batal",
     "back": "Kembali",
     "save": "Simpan",
+    "saveAndNew": "Simpan & buat baru",
     "saving": "Menyimpan...",
     "deleting": "Menghapus...",
     "loading": "Memuat...",
@@ -157,6 +158,27 @@
     "updated": "Kategori berhasil diperbarui",
     "deleted": "Kategori berhasil dihapus"
   },
+  "customer": {
+    "title": "Customer",
+    "create": "Tambah Customer",
+    "edit": "Ubah Customer",
+    "detail": "Detail Customer",
+    "delete": "Hapus Customer",
+    "deleteConfirm": "Yakin ingin menghapus customer {name}?",
+    "data": "Data Customer",
+    "searchPlaceholder": "Cari nama, telepon, atau email...",
+    "name": "Nama Customer",
+    "namePlaceholder": "Contoh: Budi Santoso",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Contoh: +62 812 3456 7890",
+    "email": "Email",
+    "emailPlaceholder": "Contoh: budi{'@'}perusahaan.com",
+    "address": "Alamat",
+    "addressPlaceholder": "Contoh: Jl. Merdeka No. 1, Jakarta",
+    "created": "Customer berhasil ditambahkan",
+    "updated": "Customer berhasil diperbarui",
+    "deleted": "Customer berhasil dihapus"
+  },
   "organization": {
     "title": "Organisasi",
     "choose": "Pilih Organisasi",
@@ -253,6 +275,25 @@
       "description": {
         "invalid": "Deskripsi tidak valid",
         "max": "Deskripsi maksimal {max} karakter"
+      }
+    },
+    "customer": {
+      "notFound": "Customer tidak ditemukan",
+      "name": {
+        "required": "Nama customer wajib diisi",
+        "max": "Nama customer maksimal {max} karakter"
+      },
+      "phone": {
+        "required": "Nomor telepon wajib diisi",
+        "max": "Nomor telepon maksimal {max} karakter"
+      },
+      "email": {
+        "invalid": "Email tidak valid",
+        "max": "Email maksimal {max} karakter",
+        "format": "Format email tidak valid"
+      },
+      "address": {
+        "invalid": "Alamat tidak valid"
       }
     },
     "file": {
