@@ -35,7 +35,7 @@ describe("Timezone Service", () => {
 
             const result = await db.query.timezones.findFirst({ where: { name: "Asia/Kathmandu" } })
 
-            expect(result?.utc_offset).toBe(5.75)
+            expect(result?.utcOffset).toBe(5.75)
             expect(await db.$count(timezones)).toBe(initialTimezones.length)
         })
         it("should not insert duplicates when run again", async () => {
@@ -51,7 +51,7 @@ describe("Timezone Service", () => {
             expect(await db.$count(timezones)).toBe(initialTimezones.length)
         })
         it("should insert nothing when one of the rows is invalid", async () => {
-            const data = [{ name: "Asia/Jakarta", utc_offset: 7 }, { name: "a".repeat(101), utc_offset: 0 }]
+            const data = [{ name: "Asia/Jakarta", utcOffset: 7 }, { name: "a".repeat(101), utcOffset: 0 }]
 
             await expect(timezoneService.seed(data)).rejects.toThrow()
             expect(await db.$count(timezones)).toBe(0)

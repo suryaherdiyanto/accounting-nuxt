@@ -18,14 +18,14 @@ const form = ref<OrganizationFormData>({
     description: '',
     email: '',
     phone: '',
-    sector_id: '',
-    country_id: '',
-    currency_id: '',
-    timezone_id: '',
-    fiscal_month_start: '1',
-    fiscal_year_start: new Date().getFullYear(),
-    fiscal_month_end: '12',
-    fiscal_year_end: new Date().getFullYear(),
+    sectorId: '',
+    countryId: '',
+    currencyId: '',
+    timezoneId: '',
+    fiscalMonthStart: '1',
+    fiscalYearStart: new Date().getFullYear(),
+    fiscalMonthEnd: '12',
+    fiscalYearEnd: new Date().getFullYear(),
 })
 const formErrors = ref<Record<string, string>>({})
 const saving = ref(false)

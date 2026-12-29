@@ -7,16 +7,16 @@ export const chartOfAccounts = pgTable("chart_of_accounts", {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     name: varchar("name").notNull(),
     code: varchar("code").notNull(),
-    account_type: accountTypeEnums("account_type").notNull(),
-    balance_iso: bigint("balance_iso", { mode: "number" }).notNull().default(0),
+    accountType: accountTypeEnums("account_type").notNull(),
+    balanceIso: bigint("balance_iso", { mode: "number" }).notNull().default(0),
     balance: decimal("balance", { mode: "number" }).notNull().default(0),
-    organization_id: bigint("organization_id", { mode: "number" }).notNull(),
-    created_at: timestamp("created_at").notNull().defaultNow(),
-    updated_at: timestamp("updated_at").notNull().defaultNow(),
-    deleted_at: timestamp("deleted_at"),
+    organizationId: bigint("organization_id", { mode: "number" }).notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at"),
 }, (table) => [
-    index("idx_organization_id_account_type").on(table.organization_id, table.account_type),
-    uniqueIndex("uniq_organization_id_code").on(table.organization_id, table.code).where(isNull(table.deleted_at))
+    index("idx_organization_id_account_type").on(table.organizationId, table.accountType),
+    uniqueIndex("uniq_organization_id_code").on(table.organizationId, table.code).where(isNull(table.deletedAt))
 ])
 
 export type ChartOfAccount = typeof chartOfAccounts.$inferSelect

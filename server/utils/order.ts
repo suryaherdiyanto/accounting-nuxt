@@ -1,8 +1,8 @@
 import { SortOrder } from '../types/sort';
-import { asc, desc, sql, SQL } from 'drizzle-orm'
+import { asc, desc, type AnyColumn, type SQL } from 'drizzle-orm'
 
 type OrderClause = {
-	column: string;
+	column: AnyColumn;
 	order: SortOrder;
 }
 
@@ -14,9 +14,9 @@ export const buildOrder = (clauses: OrderClause[]): SQL[] => {
 		let orderClause: SQL;
 
 		if (order === SortOrder.ASC) {
-			orderClause = asc(sql.identifier(column))
+			orderClause = asc(column)
 		} else if (order === SortOrder.DESC) {
-			orderClause = desc(sql.identifier(column))
+			orderClause = desc(column)
 		} else {
 			throw new Error(`Invalid order value: ${order}`);
 		}

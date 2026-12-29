@@ -231,7 +231,7 @@
         "required": "Nama akun wajib diisi",
         "max": "Nama akun maksimal {max} karakter"
       },
-      "account_type": {
+      "accountType": {
         "required": "Tipe akun wajib dipilih",
         "invalid": "Tipe akun tidak valid"
       }
@@ -286,36 +286,36 @@
         "invalid": "Nomor telepon tidak valid",
         "max": "Nomor telepon maksimal {max} karakter"
       },
-      "sector_id": {
+      "sectorId": {
         "required": "Sektor bisnis wajib dipilih",
         "notFound": "Sektor bisnis tidak ditemukan"
       },
-      "country_id": {
+      "countryId": {
         "required": "Negara wajib dipilih",
         "notFound": "Negara tidak ditemukan"
       },
-      "currency_id": {
+      "currencyId": {
         "required": "Mata uang wajib dipilih",
         "notFound": "Mata uang tidak ditemukan"
       },
-      "timezone_id": {
+      "timezoneId": {
         "required": "Zona waktu wajib dipilih",
         "notFound": "Zona waktu tidak ditemukan"
       },
-      "fiscal_month_start": {
+      "fiscalMonthStart": {
         "required": "Bulan awal fiskal wajib dipilih",
         "invalid": "Bulan awal fiskal tidak valid"
       },
-      "fiscal_year_start": {
+      "fiscalYearStart": {
         "required": "Tahun awal fiskal wajib diisi",
         "invalid": "Tahun awal fiskal tidak valid"
       },
-      "fiscal_month_end": {
+      "fiscalMonthEnd": {
         "required": "Bulan akhir fiskal wajib dipilih",
         "invalid": "Bulan akhir fiskal tidak valid",
         "beforeStart": "Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal"
       },
-      "fiscal_year_end": {
+      "fiscalYearEnd": {
         "required": "Tahun akhir fiskal wajib diisi",
         "invalid": "Tahun akhir fiskal tidak valid",
         "beforeStart": "Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal"

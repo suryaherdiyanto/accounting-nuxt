@@ -51,14 +51,14 @@ const createOrganization = async (headers: Headers, name: string): Promise<strin
   const options = await (await send(headers, 'GET', '/api/organizations/options')).json()
   const res = await send(headers, 'POST', '/api/organizations', {
     name,
-    sector_id: options.sectors[0].value,
-    country_id: options.countries[0].value,
-    currency_id: options.currencies[0].value,
-    timezone_id: options.timezones[0].value,
-    fiscal_month_start: '1',
-    fiscal_year_start: 2026,
-    fiscal_month_end: '12',
-    fiscal_year_end: 2026,
+    sectorId: options.sectors[0].value,
+    countryId: options.countries[0].value,
+    currencyId: options.currencies[0].value,
+    timezoneId: options.timezones[0].value,
+    fiscalMonthStart: '1',
+    fiscalYearStart: 2026,
+    fiscalMonthEnd: '12',
+    fiscalYearEnd: 2026,
   })
   expect(res.status).toBe(201)
   return (await res.json()).id
@@ -102,18 +102,18 @@ describe('organization routes', () => {
   })
 
   it('rejects invalid data, including ids that are not obfuscated', async () => {
-    const res = await send(owner, 'POST', '/api/organizations', { name: '', sector_id: 1 })
+    const res = await send(owner, 'POST', '/api/organizations', { name: '', sectorId: 1 })
 
     expect(res.status).toBe(422)
-    expect(Object.keys((await res.json()).data.errors)).toEqual(expect.arrayContaining(['name', 'sector_id']))
+    expect(Object.keys((await res.json()).data.errors)).toEqual(expect.arrayContaining(['name', 'sectorId']))
   })
 
   it('translates the errors of the fields', async () => {
-    const body = { name: 'x'.repeat(101), sector_id: 1 }
+    const body = { name: 'x'.repeat(101), sectorId: 1 }
     const errors = async (headers: Headers) => (await (await send(headers, 'POST', '/api/organizations', body)).json()).data.errors
 
-    expect(await errors(owner)).toMatchObject({ name: 'Nama organisasi maksimal 100 karakter', sector_id: 'Sektor bisnis wajib dipilih' })
-    expect(await errors({ ...owner, 'x-locale': 'en' })).toMatchObject({ name: 'Organization name can be at most 100 characters', sector_id: 'Select a business sector' })
+    expect(await errors(owner)).toMatchObject({ name: 'Nama organisasi maksimal 100 karakter', sectorId: 'Sektor bisnis wajib dipilih' })
+    expect(await errors({ ...owner, 'x-locale': 'en' })).toMatchObject({ name: 'Organization name can be at most 100 characters', sectorId: 'Select a business sector' })
   })
 
   it('opens the dashboard of the only organization', async () => {
@@ -154,7 +154,7 @@ describe('organization routes', () => {
   })
 
   it.each([
-    ['coa', { code: '1000', name: 'Kas', account_type: 'Assets' }],
+    ['coa', { code: '1000', name: 'Kas', accountType: 'Assets' }],
     ['categories', { name: 'Jasa' }],
   ])('keeps %s within the organization', async (resource, body) => {
     const url = `/api/organizations/${first}/${resource}`
@@ -163,7 +163,7 @@ describe('organization routes', () => {
     const created = await send(owner, 'POST', url, body)
     expect(created.status).toBe(201)
     const record = await created.json()
-    expect(record).not.toHaveProperty('organization_id')
+    expect(record).not.toHaveProperty('organizationId')
     expect(record).not.toHaveProperty('organizationId')
 
     // The same user, another organization
@@ -197,7 +197,7 @@ describe('organization routes', () => {
     const url = `/api/organizations/${first}`
     const { id, is_owner, ...detail } = await (await send(owner, 'GET', url)).json()
     expect(is_owner).toBe(true)
-    expect(detail).toMatchObject({ fiscal_month_end: '12', fiscal_year_end: '2026' })
+    expect(detail).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }
 

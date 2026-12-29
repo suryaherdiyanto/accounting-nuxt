@@ -4,7 +4,7 @@ import { SortOrder } from '../types/sort'
 
 export const accountTypes = ['Assets', 'Liabilities', 'Equity', 'Income', 'Expenses'] as const
 // Columns the list may be ordered by, must match `ChartOfAccountSortable` in the repository
-export const sortableColumns = ['created_at', 'updated_at', 'balance'] as const satisfies readonly (keyof ChartOfAccountSortable)[]
+export const sortableColumns = ['createdAt', 'updatedAt', 'balance'] as const satisfies readonly (keyof ChartOfAccountSortable)[]
 
 // Query string of the list
 export const querySchema = z.object({
@@ -19,7 +19,7 @@ export const querySchema = z.object({
 export const coaSchema = z.object({
 	code: z.string({ error: 'errors.coa.code.required' }).trim().min(1, 'errors.coa.code.required').max(20, 'errors.coa.code.max'),
 	name: z.string({ error: 'errors.coa.name.required' }).trim().min(1, 'errors.coa.name.required').max(100, 'errors.coa.name.max'),
-	account_type: z.enum(accountTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.coa.account_type.required' : 'errors.coa.account_type.invalid' }),
+	accountType: z.enum(accountTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.coa.accountType.required' : 'errors.coa.accountType.invalid' }),
 })
 
 export type ChartOfAccountInput = z.infer<typeof coaSchema>

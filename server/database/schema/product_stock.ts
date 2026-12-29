@@ -9,9 +9,9 @@ export const productStocks = pgTable("product_stocks", {
     stock: integer("stock").default(0),
     isLowStockAlert: boolean("is_low_stock_alert").default(false),
     isStockTracking: boolean("is_stock_tracking").default(false),
-    created_at: timestamp("created_at").defaultNow(),
-    updated_at: timestamp("updated_at").defaultNow(),
-    deleted_at: timestamp("deleted_at"),
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
+    deletedAt: timestamp("deleted_at"),
 }, (table) => [
     index("idx_product_stocks_product_id_stock").on(table.productId, table.stock)
 ]);

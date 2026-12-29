@@ -12,7 +12,7 @@ export const products = pgTable("products", {
     costPrice: numeric("cost_price", { mode: "number", precision: 12, scale: 2 }).notNull(),
     costPriceIso: bigint("cost_price_iso", { mode: "number" }),
     sellingPrice: numeric("selling_price", { mode: "number", precision: 12, scale: 2 }).notNull(),
-    sellingPriceIso: bigint("selling_price", { mode: "number" }).notNull(),
+    sellingPriceIso: bigint("selling_price_iso", { mode: "number" }).notNull(),
     filemanagerId: bigint("filemanager_id", { mode: "number" }),
     organizationId: bigint("organization_id", { mode: "number" }).notNull(),
     includeTax: boolean("include_tax").default(false),

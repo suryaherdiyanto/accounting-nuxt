@@ -51,12 +51,12 @@ async function seedOrganization(userId) {
 
     const organization = await organizationService.create(userId, {
         name: "Organisasi Contoh",
-        sector_id: sector.id,
-        country_id: country.id,
-        currency_id: currency.id,
-        timezone_id: timezone.id,
-        fiscal_month_start: 1,
-        fiscal_year_start: new Date().getFullYear()
+        sectorId: sector.id,
+        countryId: country.id,
+        currencyId: currency.id,
+        timezoneId: timezone.id,
+        fiscalMonthStart: 1,
+        fiscalYearStart: new Date().getFullYear()
     })
 
     console.log("Seeded organization:", organization.name)
