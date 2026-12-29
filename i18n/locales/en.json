@@ -9,6 +9,7 @@
     "cancel": "Cancel",
     "back": "Back",
     "save": "Save",
+    "saveAndNew": "Save & create new",
     "saving": "Saving...",
     "deleting": "Deleting...",
     "loading": "Loading...",
@@ -139,6 +140,42 @@
     "updated": "Account updated",
     "deleted": "Account deleted"
   },
+  "product": {
+    "title": "Products",
+    "create": "Add Product",
+    "edit": "Edit Product",
+    "detail": "Product Details",
+    "delete": "Delete Product",
+    "deleteConfirm": "Are you sure you want to delete the product {name}?",
+    "data": "Product Details",
+    "searchPlaceholder": "Search name or SKU...",
+    "name": "Product Name",
+    "namePlaceholder": "Example: Arabica Coffee 250 g",
+    "sku": "SKU",
+    "skuPlaceholder": "Example: COFFEE-250",
+    "type": "Product Type",
+    "typePlaceholder": "Select a product type",
+    "types": {
+      "physical": "Physical",
+      "digital": "Digital",
+      "service": "Service"
+    },
+    "costPrice": "Cost Price",
+    "sellingPrice": "Selling Price",
+    "pricePlaceholder": "Example: 50.000",
+    "includeTax": "Prices include tax",
+    "tax": "Tax",
+    "taxIncluded": "Included",
+    "taxExcluded": "Not included",
+    "descriptionPlaceholder": "Describe this product",
+    "image": "Image",
+    "imageUploading": "Wait until the image has been uploaded",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "created": "Product added",
+    "updated": "Product updated",
+    "deleted": "Product deleted"
+  },
   "category": {
     "title": "Categories",
     "create": "Add Category",
@@ -234,6 +271,46 @@
       "account_type": {
         "required": "Select an account type",
         "invalid": "Account type is not valid"
+      }
+    },
+    "product": {
+      "notFound": "Product not found",
+      "name": {
+        "required": "Product name is required",
+        "max": "Product name can be at most {max} characters"
+      },
+      "sku": {
+        "invalid": "SKU is not valid",
+        "max": "SKU can be at most {max} characters",
+        "used": "This SKU is already in use"
+      },
+      "product_type": {
+        "required": "Select a product type",
+        "invalid": "Product type is not valid"
+      },
+      "cost_price": {
+        "required": "Cost price is required",
+        "invalid": "Cost price is not valid",
+        "min": "Cost price can't be negative",
+        "max": "Cost price is too large",
+        "decimals": "Cost price can have at most 2 decimals"
+      },
+      "selling_price": {
+        "required": "Selling price is required",
+        "invalid": "Selling price is not valid",
+        "min": "Selling price can't be negative",
+        "max": "Selling price is too large",
+        "decimals": "Selling price can have at most 2 decimals"
+      },
+      "include_tax": {
+        "invalid": "Tax option is not valid"
+      },
+      "description": {
+        "invalid": "Description is not valid"
+      },
+      "file_id": {
+        "notFound": "Image not found, please upload it again",
+        "notImage": "The file must be an image"
       }
     },
     "category": {

@@ -11,10 +11,11 @@ const props = withDefaults(defineProps<{
     locale: 'id-ID',
 })
 
-// Real value is an integer (or null when empty); the formatted text is display only
+// Real value is an integer (or null when empty); the formatted text is display only.
+// A fraction that is already there is shown and kept, until the value is edited
 const model = defineModel<number | null>()
 
-const formatter = computed(() => new Intl.NumberFormat(props.locale, { maximumFractionDigits: 0 }))
+const formatter = computed(() => new Intl.NumberFormat(props.locale, { maximumFractionDigits: 2 }))
 const format = (value?: number | null) => (value == null ? '' : formatter.value.format(value))
 
 const display = ref(format(model.value))
@@ -23,13 +24,26 @@ watch([model, formatter], () => {
     display.value = format(model.value)
 })
 
+const digitsOf = (text: string) => text.replace(/\D/g, '')
+
+// Without its fraction, whose digits would otherwise count as part of the integer: 19,99 -> 1999
+function integerPart(text: string) {
+    if (model.value == null || Number.isInteger(model.value)) return text
+
+    const separator = formatter.value.formatToParts(1.1).find(part => part.type === 'decimal')!.value
+    // Only the separator was deleted
+    if (digitsOf(text) === digitsOf(display.value)) text = display.value
+
+    return text.split(separator)[0]!
+}
+
 function onInput(event: Event) {
     const el = event.target as HTMLInputElement
     const caret = el.selectionStart ?? el.value.length
-    const digitsBeforeCaret = el.value.slice(0, caret).replace(/\D/g, '').length
+    const digitsBeforeCaret = digitsOf(el.value.slice(0, caret)).length
 
     // Number.MAX_SAFE_INTEGER has 16 digits, keep 15 to stay safe
-    const digits = el.value.replace(/\D/g, '').slice(0, 15)
+    const digits = digitsOf(integerPart(el.value)).slice(0, 15)
     const value = digits === '' ? null : parseInt(digits, 10)
 
     model.value = value
