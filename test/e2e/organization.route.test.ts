@@ -154,6 +154,7 @@ describe('organization routes', () => {
   })
 
   it.each([
+    ['vendors', { name: 'PT Sumber Makmur', phone: '0211234567' }],
     ['coa', { code: '1000', name: 'Kas', account_type: 'Assets' }],
     ['categories', { name: 'Jasa' }],
   ])('keeps %s within the organization', async (resource, body) => {

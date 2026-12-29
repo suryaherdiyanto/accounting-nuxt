@@ -9,6 +9,7 @@
     "cancel": "Batal",
     "back": "Kembali",
     "save": "Simpan",
+    "saveAndNew": "Simpan & buat baru",
     "saving": "Menyimpan...",
     "deleting": "Menghapus...",
     "loading": "Memuat...",
@@ -109,6 +110,26 @@
     "submit": "Login dengan Email",
     "or": "atau",
     "google": "Lanjutkan dengan Google"
+  },
+  "vendor": {
+    "title": "Vendor",
+    "create": "Tambah Vendor",
+    "edit": "Ubah Vendor",
+    "detail": "Detail Vendor",
+    "delete": "Hapus Vendor",
+    "deleteConfirm": "Yakin ingin menghapus vendor {name}?",
+    "searchPlaceholder": "Cari vendor...",
+    "name": "Nama Vendor",
+    "namePlaceholder": "Contoh: PT Sumber Makmur",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Contoh: +62 21 1234567",
+    "email": "Email",
+    "emailPlaceholder": "Contoh: info{'@'}vendor.com",
+    "address": "Alamat",
+    "addressPlaceholder": "Alamat lengkap vendor",
+    "created": "Vendor berhasil ditambahkan",
+    "updated": "Vendor berhasil diperbarui",
+    "deleted": "Vendor berhasil dihapus"
   },
   "coa": {
     "title": "Lis Akun",
@@ -219,6 +240,24 @@
       "emailRequired": "Email wajib diisi",
       "emailInvalid": "Format email tidak valid",
       "unregistered": "Email tidak terdaftar"
+    },
+    "vendor": {
+      "notFound": "Vendor tidak ditemukan",
+      "name": {
+        "required": "Nama vendor wajib diisi",
+        "max": "Nama vendor maksimal {max} karakter"
+      },
+      "phone": {
+        "required": "Nomor telepon wajib diisi",
+        "max": "Nomor telepon maksimal {max} karakter"
+      },
+      "email": {
+        "invalid": "Format email tidak valid",
+        "max": "Email maksimal {max} karakter"
+      },
+      "address": {
+        "invalid": "Alamat tidak valid"
+      }
     },
     "coa": {
       "notFound": "Akun tidak ditemukan",
