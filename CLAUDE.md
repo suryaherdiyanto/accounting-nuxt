@@ -7,6 +7,16 @@ The raw ui component design of the components can be found on `../../ui-template
 - Commit, if the changes is way to big and affect multiple page on the side it should be chunked by stage.
 - the `_iso` field automatically filled by `.. x 100` e.g `price * 100` from it's original value. it's mean to follow the banking iso format just in case currency redenomination for some countries
 
+# Model Schema
+- must be placed under `server/database/schema` folder
+- filename uses plural name just like table name e.g `users.ts`, `customers.ts`
+- Model attributes should use `camelCase`, while the field name should `snake_case`
+```ts
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+    deletedAt: timestamp("deleted_at")
+```
+
 # Component naming convention
 The official Vue.js Style Guide outlines a clear hierarchy of component naming conventions designed to prevent errors, avoid HTML conflicts, and improve project readability
 - For layout example Header, Sidebar or Footer usualy only have one per of this component the naming should be: `TheHeader.vue`, `TheFooter.vue` and `TheSidebar.vue`
