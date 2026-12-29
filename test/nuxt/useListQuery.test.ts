@@ -40,10 +40,12 @@ describe('useListQuery', () => {
 
 		list.setSearch('kas')
 		await expectQuery({ search: 'kas' })
+		expect(list.listQuery.page).toBe(1)
 
 		list.listQuery.page = 2
 		await expectQuery({ search: 'kas', page: '2' })
 		list.setOrder({ column: 'balance', direction: 'asc' })
 		await expectQuery({ search: 'kas', sort: 'balance', order: 'asc' })
+		expect(list.listQuery.page).toBe(1)
 	})
 })
