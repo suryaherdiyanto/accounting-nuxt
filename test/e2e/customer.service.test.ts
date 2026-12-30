@@ -88,7 +88,7 @@ describe("Customer Service", () => {
 
             expect(customer).toMatchObject({
                 name: "PT Maju", phone: "+62 21 1234567", email: "info@maju.test", address: "Jl. Merdeka 1\nJakarta",
-                organizationId: 1, deleted_at: null
+                organizationId: 1, deletedAt: null
             })
         })
         it("should store empty or missing optional fields as null", async () => {
@@ -141,8 +141,8 @@ describe("Customer Service", () => {
             const updated = await customerService.update(1, created.id, { name: "Baru", phone: "2", email: "baru@toko.test", address: "Bandung" })
 
             expect(updated).toMatchObject({ id: created.id, name: "Baru", phone: "2", email: "baru@toko.test", address: "Bandung" })
-            expect(updated.created_at).toEqual(created.created_at)
-            expect(updated.updated_at!.getTime()).not.toBe(created.updated_at!.getTime())
+            expect(updated.createdAt).toEqual(created.createdAt)
+            expect(updated.updatedAt!.getTime()).not.toBe(created.updatedAt!.getTime())
         })
         it("should clear the optional fields", async () => {
             const created = await customerService.create(1, { name: "Bersihkan", phone: "1", email: "a@b.test", address: "x" })
@@ -180,7 +180,7 @@ describe("Customer Service", () => {
             await customerService.remove(1, created.id)
 
             const [row] = await db.select().from(customers).where(eq(customers.id, created.id))
-            expect(row?.deleted_at).toBeInstanceOf(Date)
+            expect(row?.deletedAt).toBeInstanceOf(Date)
         })
         it("should hide a deleted customer and reject changes to it", async () => {
             const created = await customerService.create(1, { name: "Usang", phone: "1" })

@@ -12,7 +12,10 @@ export const dropTablesAndTypes = async (pool: Pool) => {
     await pool.query('DROP TABLE IF EXISTS business_sectors CASCADE')
     await pool.query('DROP TABLE IF EXISTS timezones CASCADE')
     await pool.query('DROP TABLE IF EXISTS users CASCADE')
+    await pool.query('DROP TABLE IF EXISTS products CASCADE')
+    await pool.query('DROP TABLE IF EXISTS vendors CASCADE')
     await pool.query('DROP TABLE IF EXISTS drizzle.__drizzle_migrations CASCADE')
     await pool.query('DROP TYPE IF EXISTS account_type')
     await pool.query('DROP TYPE IF EXISTS storage_type')
+    await pool.query('DROP TYPE IF EXISTS product_type')
 }
