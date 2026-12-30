@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { IMAGE_ACCEPT, type UploadedFile } from '#shared/upload'
+import type { ProductType } from '#shared/types/product'
+import { productTypes } from '#shared/types/product'
 
 export type ProductFormData = {
     name: string
