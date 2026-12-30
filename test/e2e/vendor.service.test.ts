@@ -147,7 +147,7 @@ describe("Vendor Service", () => {
             const updated = await vendorService.update(1, created.id, { name: "Baru", phone: "2", email: "baru@example.test", address: "Bandung" })
 
             expect(updated).toMatchObject({ id: created.id, name: "Baru", phone: "2", email: "baru@example.test", address: "Bandung" })
-            expect(updated.updated_at!.getTime()).not.toBe(created.updated_at!.getTime())
+            expect(updated.updatedAt!.getTime()).not.toBe(created.updatedAt!.getTime())
         })
         it("should clear the optional fields", async () => {
             const created = await vendorService.create(1, { name: "Bersihkan", phone: "1", email: "a@example.test", address: "x" })
@@ -178,7 +178,7 @@ describe("Vendor Service", () => {
             await vendorService.remove(1, created.id)
 
             const [row] = await db.select().from(vendors).where(eq(vendors.id, created.id))
-            expect(row?.deleted_at).toBeInstanceOf(Date)
+            expect(row?.deletedAt).toBeInstanceOf(Date)
         })
         it("should hide a deleted vendor and reject changes to it", async () => {
             const created = await vendorService.create(1, { name: "Usang", phone: "1" })

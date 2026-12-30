@@ -18,7 +18,7 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
         where: {
             id: id,
             organizationId: organizationId,
-            deleted_at: { isNull: true }
+            deletedAt: { isNull: true }
         }
     })
 
@@ -31,7 +31,7 @@ const query = async (organizationId: number, query: VendorQuery): Promise<Vendor
     return await db.query.vendors.findMany({
         where: {
             organizationId: organizationId,
-            deleted_at: { isNull: true },
+            deletedAt: { isNull: true },
             OR: [
                 { name: { ilike: pattern } },
                 { phone: { ilike: pattern } },
@@ -53,7 +53,7 @@ const countQuery = async (organizationId: number, query: VendorQuery): Promise<n
 
     return await db.$count(vendors, and(
         eq(vendors.organizationId, organizationId),
-        isNull(vendors.deleted_at),
+        isNull(vendors.deletedAt),
         or(ilike(vendors.name, pattern), ilike(vendors.phone, pattern), ilike(vendors.email, pattern))
     ))
 }
@@ -69,8 +69,8 @@ const create = async (organizationId: number, data: VendorData): Promise<Vendor 
 
 const update = async (organizationId: number, id: number, data: Partial<VendorData>): Promise<Vendor | null> => {
     const result = await db.update(vendors)
-        .set({ ...data, updated_at: new Date() })
-        .where(and(eq(vendors.id, id), eq(vendors.organizationId, organizationId), isNull(vendors.deleted_at)))
+        .set({ ...data, updatedAt: new Date() })
+        .where(and(eq(vendors.id, id), eq(vendors.organizationId, organizationId), isNull(vendors.deletedAt)))
         .returning()
 
     return result[0] || null
@@ -79,8 +79,8 @@ const update = async (organizationId: number, id: number, data: Partial<VendorDa
 // Soft delete, the row stays for the audit trail
 const remove = async (organizationId: number, id: number): Promise<boolean> => {
     const result = await db.update(vendors)
-        .set({ deleted_at: new Date() })
-        .where(and(eq(vendors.id, id), eq(vendors.organizationId, organizationId), isNull(vendors.deleted_at)))
+        .set({ deletedAt: new Date() })
+        .where(and(eq(vendors.id, id), eq(vendors.organizationId, organizationId), isNull(vendors.deletedAt)))
         .returning({ id: vendors.id })
 
     return result.length > 0
