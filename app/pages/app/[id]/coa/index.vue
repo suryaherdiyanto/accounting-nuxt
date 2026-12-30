@@ -15,7 +15,7 @@ const endpoint = `/api/organizations/${organization.value!.id}/coa` as const
 const columns = computed<TableColumn[]>(() => [
     { key: 'code', label: t('coa.code') },
     { key: 'name', label: t('coa.name') },
-    { key: 'account_type', label: t('coa.type') },
+    { key: 'accountType', label: t('coa.type') },
     // Must stay in sync with the sortable columns of coa.repository.ts
     { key: 'balance', label: t('coa.balance'), sortable: true, class: 'text-end' },
     { key: 'actions', label: t('common.actions'), class: 'w-32 text-center' },
@@ -67,7 +67,7 @@ async function openView(row: Coa) {
 }
 
 /* Create / edit */
-const emptyForm = (): CoaFormData => ({ code: '', name: '', account_type: '' })
+const emptyForm = (): CoaFormData => ({ code: '', name: '', accountType: '' })
 
 const formOpen = ref(false)
 const editingId = ref<string | null>(null)
@@ -87,7 +87,7 @@ async function openEdit(row: Coa) {
     if (!coa) return
 
     editingId.value = coa.id
-    form.value = { code: coa.code, name: coa.name, account_type: coa.account_type }
+    form.value = { code: coa.code, name: coa.name, accountType: coa.accountType }
     formErrors.value = {}
     formOpen.value = true
 }
@@ -169,9 +169,9 @@ async function remove() {
                 @search="setSearch"
                 @order="setOrder"
             >
-                <template #cell-account_type="{ row }">
-                    <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[row.account_type]]">
-                        {{ $t(`coa.types.${row.account_type}`) }}
+                <template #cell-accountType="{ row }">
+                    <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[row.accountType]]">
+                        {{ $t(`coa.types.${row.accountType}`) }}
                     </span>
                 </template>
 
@@ -201,8 +201,8 @@ async function remove() {
 
             <dt class="text-default-500">{{ $t('coa.type') }}</dt>
             <dd class="col-span-2">
-                <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[viewing.account_type]]">
-                    {{ $t(`coa.types.${viewing.account_type}`) }}
+                <span :class="['inline-flex rounded px-2 py-0.5 text-xs font-medium', accountTypeBadges[viewing.accountType]]">
+                    {{ $t(`coa.types.${viewing.accountType}`) }}
                 </span>
             </dd>
 
@@ -210,10 +210,10 @@ async function remove() {
             <dd class="col-span-2 font-medium text-default-800">{{ formatRupiah(viewing.balance) }}</dd>
 
             <dt class="text-default-500">{{ $t('coa.createdAt') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.created_at, $i18n.locale) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.createdAt, $i18n.locale) }}</dd>
 
             <dt class="text-default-500">{{ $t('coa.updatedAt') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updated_at, $i18n.locale) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updatedAt, $i18n.locale) }}</dd>
         </dl>
 
         <template #footer>

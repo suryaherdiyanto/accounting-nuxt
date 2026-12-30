@@ -3,9 +3,9 @@ import { bigserial, pgTable, real, timestamp, varchar } from "drizzle-orm/pg-cor
 export const timezones = pgTable("timezones", {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     name: varchar("name", { length: 100 }),
-    utc_offset: real("utc_offset"),
-    created_at: timestamp("created_at").defaultNow(),
-    updated_at: timestamp("updated_at").defaultNow()
+    utcOffset: real("utc_offset"),
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow()
 });
 
 export type Timezone = typeof timezones.$inferSelect

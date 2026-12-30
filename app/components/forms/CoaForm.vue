@@ -2,7 +2,7 @@
 export type CoaFormData = {
     code: string
     name: string
-    account_type: AccountType | ''
+    accountType: AccountType | ''
 }
 
 defineProps<{
@@ -26,12 +26,12 @@ const model = defineModel<CoaFormData>({ required: true })
         <AppTextInput v-model="model.code" :label="$t('coa.codeLabel')" :placeholder="$t('coa.codePlaceholder')" is-required :error-message="errors?.code" />
         <AppTextInput v-model="model.name" :label="$t('coa.name')" :placeholder="$t('coa.namePlaceholder')" is-required :error-message="errors?.name" />
         <AppSelect
-            v-model="model.account_type"
+            v-model="model.accountType"
             :label="$t('coa.type')"
             :placeholder="$t('coa.typePlaceholder')"
             :options="accountTypeOptions"
             is-required
-            :error-message="errors?.account_type"
+            :error-message="errors?.accountType"
         />
     </form>
 </template>

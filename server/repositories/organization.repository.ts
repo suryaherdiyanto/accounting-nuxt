@@ -6,7 +6,7 @@ const findById = async (id: number): Promise<Organization | null> => {
     const result = await db.query.organizations.findFirst({
         where: {
             id: id,
-            deleted_at: { isNull: true }
+            deletedAt: { isNull: true }
         }
     })
 
@@ -16,8 +16,8 @@ const findById = async (id: number): Promise<Organization | null> => {
 const isMember = async (userId: number, id: number): Promise<boolean> => {
     const result = await db.query.usersOrganizations.findFirst({
         where: {
-            user_id: userId,
-            organization_id: id
+            userId: userId,
+            organizationId: id
         }
     })
 
@@ -27,8 +27,8 @@ const isMember = async (userId: number, id: number): Promise<boolean> => {
 const getOwned = async (userId: number): Promise<Organization[]> => {
     return await db.query.organizations.findMany({
         where: {
-            user_id: userId,
-            deleted_at: { isNull: true }
+            userId: userId,
+            deletedAt: { isNull: true }
         },
         orderBy: {
             name: "asc",
@@ -41,29 +41,29 @@ const getOwned = async (userId: number): Promise<Organization[]> => {
 const getJoined = async (userId: number): Promise<Organization[]> => {
     return await db.select(getTableColumns(organizations))
         .from(organizations)
-        .innerJoin(usersOrganizations, eq(usersOrganizations.organization_id, organizations.id))
+        .innerJoin(usersOrganizations, eq(usersOrganizations.organizationId, organizations.id))
         .where(and(
-            eq(usersOrganizations.user_id, userId),
-            ne(organizations.user_id, userId),
-            isNull(organizations.deleted_at)
+            eq(usersOrganizations.userId, userId),
+            ne(organizations.userId, userId),
+            isNull(organizations.deletedAt)
         ))
         .orderBy(asc(organizations.name), asc(organizations.id))
 }
 
-// user_id comes from the `userId` argument, so callers don't pass it in the data
-const create = async (userId: number, data: Omit<NewOrganization, "user_id">): Promise<Organization | null> => {
-    const result = await db.insert(organizations).values({ ...data, user_id: userId }).returning()
+// userId comes from the `userId` argument, so callers don't pass it in the data
+const create = async (userId: number, data: Omit<NewOrganization, "userId">): Promise<Organization | null> => {
+    const result = await db.insert(organizations).values({ ...data, userId: userId }).returning()
 
     return result[0] || null
 }
 
-type UpdateOrganization = Partial<Omit<NewOrganization, "id" | "user_id" | "created_at" | "deleted_at">>
+type UpdateOrganization = Partial<Omit<NewOrganization, "id" | "userId" | "createdAt" | "deletedAt">>
 
 // Only for the owner, members can't change the organization itself
 const update = async (userId: number, id: number, data: UpdateOrganization): Promise<Organization | null> => {
     const result = await db.update(organizations)
-        .set({ ...data, updated_at: new Date() })
-        .where(and(eq(organizations.id, id), eq(organizations.user_id, userId), isNull(organizations.deleted_at)))
+        .set({ ...data, updatedAt: new Date() })
+        .where(and(eq(organizations.id, id), eq(organizations.userId, userId), isNull(organizations.deletedAt)))
         .returning()
 
     return result[0] || null
@@ -72,8 +72,8 @@ const update = async (userId: number, id: number, data: UpdateOrganization): Pro
 // Soft delete, the row and the data of the organization stay
 const softDelete = async (userId: number, id: number): Promise<boolean> => {
     const result = await db.update(organizations)
-        .set({ deleted_at: new Date() })
-        .where(and(eq(organizations.id, id), eq(organizations.user_id, userId), isNull(organizations.deleted_at)))
+        .set({ deletedAt: new Date() })
+        .where(and(eq(organizations.id, id), eq(organizations.userId, userId), isNull(organizations.deletedAt)))
         .returning({ id: organizations.id })
 
     return result.length > 0

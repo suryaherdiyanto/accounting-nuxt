@@ -178,6 +178,27 @@
     "updated": "Category updated",
     "deleted": "Category deleted"
   },
+  "customer": {
+    "title": "Customers",
+    "create": "Add Customer",
+    "edit": "Edit Customer",
+    "detail": "Customer Details",
+    "delete": "Delete Customer",
+    "deleteConfirm": "Are you sure you want to delete the customer {name}?",
+    "data": "Customer Details",
+    "searchPlaceholder": "Search name, phone or email...",
+    "name": "Customer Name",
+    "namePlaceholder": "Example: John Smith",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Example: +62 812 3456 7890",
+    "email": "Email",
+    "emailPlaceholder": "Example: john{'@'}company.com",
+    "address": "Address",
+    "addressPlaceholder": "Example: 1 Main Street, Jakarta",
+    "created": "Customer added",
+    "updated": "Customer updated",
+    "deleted": "Customer deleted"
+  },
   "organization": {
     "title": "Organizations",
     "choose": "Choose Organization",
@@ -270,7 +291,7 @@
         "required": "Account name is required",
         "max": "Account name can be at most {max} characters"
       },
-      "account_type": {
+      "accountType": {
         "required": "Select an account type",
         "invalid": "Account type is not valid"
       }
@@ -292,6 +313,25 @@
       "description": {
         "invalid": "Description is not valid",
         "max": "Description can be at most {max} characters"
+      }
+    },
+    "customer": {
+      "notFound": "Customer not found",
+      "name": {
+        "required": "Customer name is required",
+        "max": "Customer name can be at most {max} characters"
+      },
+      "phone": {
+        "required": "Phone number is required",
+        "max": "Phone number can be at most {max} characters"
+      },
+      "email": {
+        "invalid": "Email is not valid",
+        "max": "Email can be at most {max} characters",
+        "format": "Enter a valid email address"
+      },
+      "address": {
+        "invalid": "Address is not valid"
       }
     },
     "file": {
@@ -325,36 +365,36 @@
         "invalid": "Phone number is not valid",
         "max": "Phone number can be at most {max} characters"
       },
-      "sector_id": {
+      "sectorId": {
         "required": "Select a business sector",
         "notFound": "Business sector not found"
       },
-      "country_id": {
+      "countryId": {
         "required": "Select a country",
         "notFound": "Country not found"
       },
-      "currency_id": {
+      "currencyId": {
         "required": "Select a currency",
         "notFound": "Currency not found"
       },
-      "timezone_id": {
+      "timezoneId": {
         "required": "Select a time zone",
         "notFound": "Time zone not found"
       },
-      "fiscal_month_start": {
+      "fiscalMonthStart": {
         "required": "Select a fiscal start month",
         "invalid": "Fiscal start month is not valid"
       },
-      "fiscal_year_start": {
+      "fiscalYearStart": {
         "required": "Fiscal start year is required",
         "invalid": "Fiscal start year is not valid"
       },
-      "fiscal_month_end": {
+      "fiscalMonthEnd": {
         "required": "Select a fiscal end month",
         "invalid": "Fiscal end month is not valid",
         "beforeStart": "The fiscal end month can't be before the start month"
       },
-      "fiscal_year_end": {
+      "fiscalYearEnd": {
         "required": "Fiscal end year is required",
         "invalid": "Fiscal end year is not valid",
         "beforeStart": "The fiscal end year can't be before the start year"

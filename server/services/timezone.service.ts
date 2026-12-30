@@ -1,7 +1,7 @@
 import source from "../../storage/data/timezones.json";
 import timezoneRepo, { CreateTimezone } from "../repositories/timezone.repository";
 
-export const initialTimezones: CreateTimezone[] = source.map(({ timezone, utc_offset }) => ({ name: timezone, utc_offset }))
+export const initialTimezones: CreateTimezone[] = source.map(({ timezone, utc_offset }) => ({ name: timezone, utcOffset: utc_offset }))
 
 // Only inserts the names that are not stored yet, so it is safe to run again
 const seed = async (data: CreateTimezone[] = initialTimezones): Promise<number> => {

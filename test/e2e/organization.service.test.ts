@@ -19,7 +19,7 @@ const pool = new Pool({
 })
 
 const [owner, member, outsider] = [1, 2, 3]
-const valid = { name: "Toko Maju", sector_id: 1, country_id: 1, currency_id: 1, timezone_id: 1, fiscal_month_start: "1", fiscal_year_start: 2026, fiscal_month_end: "12", fiscal_year_end: 2026 }
+const valid = { name: "Toko Maju", sectorId: 1, countryId: 1, currencyId: 1, timezoneId: 1, fiscalMonthStart: "1", fiscalYearStart: 2026, fiscalMonthEnd: "12", fiscalYearEnd: 2026 }
 const names = (items: { name: string }[]) => items.map(item => item.name)
 
 describe("Organization Service", () => {
@@ -27,9 +27,9 @@ describe("Organization Service", () => {
         await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations'})
         await db.insert(users).values([{ email: "owner@example.com" }, { email: "member@example.com" }, { email: "outsider@example.com" }])
         await db.insert(businessSectors).values({ name: "Retail" })
-        await db.insert(countries).values({ name: "Indonesia", code_iso: "ID" })
+        await db.insert(countries).values({ name: "Indonesia", codeIso: "ID" })
         await db.insert(currencies).values({ name: "Rupiah", code: "IDR", symbol: "Rp" })
-        await db.insert(timezones).values({ name: "Asia/Jakarta", utc_offset: 7 })
+        await db.insert(timezones).values({ name: "Asia/Jakarta", utcOffset: 7 })
     })
     afterAll(async () => {
         await dropTablesAndTypes(pool)
@@ -41,45 +41,45 @@ describe("Organization Service", () => {
             const organization = await organizationService.create(owner, { ...valid, name: " Toko Maju ", email: "", phone: "+62 21 1234567" })
 
             expect(organization).toMatchObject({
-                name: "Toko Maju", user_id: owner, email: null, phone: "+62 21 1234567",
-                fiscal_month_start: "1", fiscal_year_start: "2026", fiscal_month_end: "12", fiscal_year_end: "2026",
+                name: "Toko Maju", userId: owner, email: null, phone: "+62 21 1234567",
+                fiscalMonthStart: "1", fiscalYearStart: "2026", fiscalMonthEnd: "12", fiscalYearEnd: "2026",
             })
         })
         it("should store a fiscal period that ends in the next year", async () => {
-            const organization = await organizationService.create(outsider, { ...valid, fiscal_month_start: 4, fiscal_month_end: 3, fiscal_year_end: 2027 })
+            const organization = await organizationService.create(outsider, { ...valid, fiscalMonthStart: 4, fiscalMonthEnd: 3, fiscalYearEnd: 2027 })
 
-            expect(organization).toMatchObject({ fiscal_month_end: "3", fiscal_year_end: "2027" })
+            expect(organization).toMatchObject({ fiscalMonthEnd: "3", fiscalYearEnd: "2027" })
         })
         it("should not let the input choose the owner", async () => {
-            const organization = await organizationService.create(outsider, { ...valid, user_id: owner })
+            const organization = await organizationService.create(outsider, { ...valid, userId: owner })
 
-            expect(organization.user_id).toBe(outsider)
+            expect(organization.userId).toBe(outsider)
         })
         it("should reject missing fields", async () => {
             const error = await organizationService.create(owner, {}).catch(e => e)
 
             expect(error).toBeInstanceOf(ValidationError)
-            expect(Object.keys(error.errors).sort()).toEqual(["country_id", "currency_id", "fiscal_month_end", "fiscal_month_start", "fiscal_year_end", "fiscal_year_start", "name", "sector_id", "timezone_id"])
+            expect(Object.keys(error.errors).sort()).toEqual(["countryId", "currencyId", "fiscalMonthEnd", "fiscalMonthStart", "fiscalYearEnd", "fiscalYearStart", "name", "sectorId", "timezoneId"])
             await expect(organizationService.create(owner, null)).rejects.toBeInstanceOf(ValidationError)
         })
         it.each([
-            ["fiscal_month_start", 13], ["fiscal_month_start", ""], ["fiscal_year_start", "abc"], ["fiscal_year_start", ""],
-            ["fiscal_month_end", 13], ["fiscal_month_end", ""], ["fiscal_year_end", "abc"], ["fiscal_year_end", ""], ["fiscal_year_end", 2025],
-            ["email", "bukan-email"], ["phone", "telepon"], ["sector_id", null], ["name", "a".repeat(101)],
+            ["fiscalMonthStart", 13], ["fiscalMonthStart", ""], ["fiscalYearStart", "abc"], ["fiscalYearStart", ""],
+            ["fiscalMonthEnd", 13], ["fiscalMonthEnd", ""], ["fiscalYearEnd", "abc"], ["fiscalYearEnd", ""], ["fiscalYearEnd", 2025],
+            ["email", "bukan-email"], ["phone", "telepon"], ["sectorId", null], ["name", "a".repeat(101)],
         ])("should reject an invalid %s: %j", async (field, value) => {
             const error = await organizationService.create(owner, { ...valid, [field]: value }).catch(e => e)
 
             expect(Object.keys(error.errors)).toEqual([field])
         })
         it("should reject a fiscal period that ends before it starts in the same year", async () => {
-            const error = await organizationService.create(owner, { ...valid, fiscal_month_start: 4, fiscal_month_end: 3 }).catch(e => e)
+            const error = await organizationService.create(owner, { ...valid, fiscalMonthStart: 4, fiscalMonthEnd: 3 }).catch(e => e)
 
-            expect(Object.keys(error.errors)).toEqual(["fiscal_month_end"])
+            expect(Object.keys(error.errors)).toEqual(["fiscalMonthEnd"])
         })
         it("should reject references that do not exist", async () => {
-            const error = await organizationService.create(owner, { ...valid, sector_id: 99, country_id: 99, currency_id: 99, timezone_id: 99 }).catch(e => e)
+            const error = await organizationService.create(owner, { ...valid, sectorId: 99, countryId: 99, currencyId: 99, timezoneId: 99 }).catch(e => e)
 
-            expect(Object.keys(error.errors).sort()).toEqual(["country_id", "currency_id", "sector_id", "timezone_id"])
+            expect(Object.keys(error.errors).sort()).toEqual(["countryId", "currencyId", "sectorId", "timezoneId"])
         })
     })
 
@@ -88,7 +88,7 @@ describe("Organization Service", () => {
         beforeAll(async () => {
             id = (await organizationService.create(owner, { ...valid, name: "Bersama" })).id
             // The owner is also stored as a member
-            await db.insert(usersOrganizations).values([{ user_id: member, organization_id: id }, { user_id: owner, organization_id: id }])
+            await db.insert(usersOrganizations).values([{ userId: member, organizationId: id }, { userId: owner, organizationId: id }])
         })
 
         it("should list owned and joined organizations apart, without duplicates", async () => {
@@ -107,10 +107,10 @@ describe("Organization Service", () => {
             await expect(organizationService.findAccessible(owner, 99999)).rejects.toBeInstanceOf(NotFoundError)
         })
         it("should refuse storing the same member twice", async () => {
-            await expect(db.insert(usersOrganizations).values({ user_id: member, organization_id: id })).rejects.toThrow()
+            await expect(db.insert(usersOrganizations).values({ userId: member, organizationId: id })).rejects.toThrow()
         })
         it("should hide a deleted organization from everyone", async () => {
-            await db.update(organizations).set({ deleted_at: new Date() }).where(eq(organizations.id, id))
+            await db.update(organizations).set({ deletedAt: new Date() }).where(eq(organizations.id, id))
 
             expect(names((await organizationService.getByUserId(owner)).owned)).toEqual(["Toko Maju"])
             expect((await organizationService.getByUserId(member)).joined).toEqual([])
@@ -123,20 +123,20 @@ describe("Organization Service", () => {
         let id: number
         beforeAll(async () => {
             id = (await organizationService.create(owner, { ...valid, name: "Lama" })).id
-            await db.insert(usersOrganizations).values({ user_id: member, organization_id: id })
+            await db.insert(usersOrganizations).values({ userId: member, organizationId: id })
         })
 
         it("should update the organization and its fiscal end", async () => {
-            const updated = await organizationService.update(owner, id, { ...valid, name: "Baru", fiscal_month_start: 7, fiscal_month_end: 6, fiscal_year_end: 2027, user_id: outsider })
+            const updated = await organizationService.update(owner, id, { ...valid, name: "Baru", fiscalMonthStart: 7, fiscalMonthEnd: 6, fiscalYearEnd: 2027, userId: outsider })
 
-            expect(updated).toMatchObject({ id, name: "Baru", user_id: owner, fiscal_month_end: "6", fiscal_year_end: "2027" })
+            expect(updated).toMatchObject({ id, name: "Baru", userId: owner, fiscalMonthEnd: "6", fiscalYearEnd: "2027" })
         })
         it("should reject invalid data and unknown references", async () => {
             const invalid = await organizationService.update(owner, id, { ...valid, name: "" }).catch(e => e)
-            const unknown = await organizationService.update(owner, id, { ...valid, sector_id: 99 }).catch(e => e)
+            const unknown = await organizationService.update(owner, id, { ...valid, sectorId: 99 }).catch(e => e)
 
             expect(Object.keys(invalid.errors)).toEqual(["name"])
-            expect(Object.keys(unknown.errors)).toEqual(["sector_id"])
+            expect(Object.keys(unknown.errors)).toEqual(["sectorId"])
         })
         it.each([["a member", member], ["an outsider", outsider]])("should refuse %s", async (_, userId) => {
             await expect(organizationService.update(userId, id, valid)).rejects.toBeInstanceOf(NotFoundError)
@@ -148,7 +148,7 @@ describe("Organization Service", () => {
             await organizationService.remove(owner, id)
 
             const [row] = await db.select().from(organizations).where(eq(organizations.id, id))
-            expect(row?.deleted_at).toBeInstanceOf(Date)
+            expect(row?.deletedAt).toBeInstanceOf(Date)
             expect(names((await organizationService.getByUserId(owner)).owned)).not.toContain("Baru")
             await expect(organizationService.findAccessible(member, id)).rejects.toBeInstanceOf(NotFoundError)
         })

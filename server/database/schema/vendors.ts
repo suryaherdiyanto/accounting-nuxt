@@ -7,9 +7,9 @@ export const vendors = pgTable("vendors", {
     email: varchar("email", { length: 255 }),
     address: text("address"),
     organizationId: bigint("organization_id", { mode: "number" }).notNull(),
-    created_at: timestamp("created_at").defaultNow(),
-    updated_at: timestamp("updated_at").defaultNow(),
-    deleted_at: timestamp("deleted_at"),
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
+    deletedAt: timestamp("deleted_at"),
 }, (table) => [
     index("idx_vendors_organization_id").on(table.organizationId)
 ]);

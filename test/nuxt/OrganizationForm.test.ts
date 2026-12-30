@@ -3,10 +3,10 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { reactive } from 'vue'
 import OrganizationForm from '~/components/forms/OrganizationForm.vue'
 
-const mount = async (end: { fiscal_month_end: string, fiscal_year_end: string | number }) => {
+const mount = async (end: { fiscalMonthEnd: string, fiscalYearEnd: string | number }) => {
 	const model = reactive({
-		name: '', description: '', email: '', phone: '', sector_id: '', country_id: '', currency_id: '', timezone_id: '',
-		fiscal_month_start: '1', fiscal_year_start: '2026' as string | number, ...end,
+		name: '', description: '', email: '', phone: '', sectorId: '', countryId: '', currencyId: '', timezoneId: '',
+		fiscalMonthStart: '1', fiscalYearStart: '2026' as string | number, ...end,
 	})
 	const options = { sectors: [], countries: [], currencies: [], timezones: [] }
 	const wrapper = await mountSuspended(OrganizationForm, { props: { id: 'form', modelValue: model, options } })
@@ -17,27 +17,27 @@ const mount = async (end: { fiscal_month_end: string, fiscal_year_end: string | 
 
 describe('OrganizationForm', () => {
 	it('has filterable countries, currencies and timezones', async () => {
-		const { wrapper } = await mount({ fiscal_month_end: '12', fiscal_year_end: '2026' })
+		const { wrapper } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
 
 		expect(wrapper.findAll('[role="combobox"]').map(input => input.attributes('placeholder'))).toEqual(['Pilih negara', 'Pilih mata uang', 'Pilih zona waktu'])
 	})
 
 	it('ends the fiscal period 12 months after the start', async () => {
-		const { model, month, year } = await mount({ fiscal_month_end: '12', fiscal_year_end: '2026' })
+		const { model, month, year } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
 
 		await month.setValue('4')
-		expect(model).toMatchObject({ fiscal_month_end: '3', fiscal_year_end: 2027 })
+		expect(model).toMatchObject({ fiscalMonthEnd: '3', fiscalYearEnd: 2027 })
 		await year.setValue('')
 		await year.setValue('2030')
-		expect(model).toMatchObject({ fiscal_month_end: '3', fiscal_year_end: 2031 })
+		expect(model).toMatchObject({ fiscalMonthEnd: '3', fiscalYearEnd: 2031 })
 		await month.setValue('1')
-		expect(model).toMatchObject({ fiscal_month_end: '12', fiscal_year_end: 2030 })
+		expect(model).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: 2030 })
 	})
 
 	it('keeps a customised end', async () => {
-		const { model, month } = await mount({ fiscal_month_end: '6', fiscal_year_end: '2027' })
+		const { model, month } = await mount({ fiscalMonthEnd: '6', fiscalYearEnd: '2027' })
 
 		await month.setValue('4')
-		expect(model).toMatchObject({ fiscal_month_end: '6', fiscal_year_end: '2027' })
+		expect(model).toMatchObject({ fiscalMonthEnd: '6', fiscalYearEnd: '2027' })
 	})
 })
