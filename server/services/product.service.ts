@@ -19,12 +19,12 @@ const parseInput = (input: unknown): ProductInput => {
 // Rounded, 19.99 * 100 is 1998.9999999999998
 const toIso = (price: number) => Math.round(price * 100)
 
-const toRow = ({ product_type, file_id, ...data }: ProductInput) => ({
+const toRow = ({ productType, file_id, ...data }: ProductInput) => ({
     ...data,
-    productType: product_type,
+    productType: productType,
     filemanagerId: file_id,
-    cost_price_iso: toIso(data.cost_price),
-    selling_price_iso: toIso(data.selling_price),
+    costPriceIso: toIso(data.costPrice),
+    sellingPriceIso: toIso(data.sellingPrice),
 })
 
 // Checks what depends on other records, and returns the image of the product

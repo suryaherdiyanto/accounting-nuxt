@@ -25,7 +25,7 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
         where: {
             id: id,
             organizationId: organizationId,
-            deleted_at: { isNull: true }
+            deletedAt: { isNull: true }
         },
         with: {
             file: true
@@ -41,7 +41,7 @@ const findBySku = async (organizationId: number, sku: string): Promise<Product |
         where: {
             organizationId: organizationId,
             sku: { ilike: escapeLike(sku) },
-            deleted_at: { isNull: true }
+            deletedAt: { isNull: true }
         }
     })
 
@@ -58,7 +58,7 @@ const query = async (organizationId: number, query: ProductQuery): Promise<Produ
                 { name: { ilike: pattern } },
                 { sku: { ilike: pattern } }
             ],
-            deleted_at: { isNull: true }
+            deletedAt: { isNull: true }
         },
         with: {
             file: true
@@ -78,7 +78,7 @@ const countQuery = async (organizationId: number, query: ProductQuery): Promise<
 
     return await db.$count(products, and(
         eq(products.organizationId, organizationId),
-        isNull(products.deleted_at),
+        isNull(products.deletedAt),
         or(ilike(products.name, pattern), ilike(products.sku, pattern))
     ))
 }
@@ -90,12 +90,12 @@ const create = async (organizationId: number, data: Omit<NewProduct, "organizati
     return result[0] || null
 }
 
-type UpdateProduct = Partial<Omit<NewProduct, "id" | "organizationId" | "created_at" | "updated_at" | "deleted_at">>
+type UpdateProduct = Partial<Omit<NewProduct, "id" | "organizationId" | "created_at" | "updated_at" | "deletedAt">>
 
 const update = async (organizationId: number, id: number, data: UpdateProduct): Promise<Product | null> => {
     const result = await db.update(products)
-        .set({ ...data, updated_at: new Date() })
-        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deleted_at)))
+        .set({ ...data, updatedAt: new Date() })
+        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
         .returning()
 
     return result[0] || null
@@ -104,8 +104,8 @@ const update = async (organizationId: number, id: number, data: UpdateProduct): 
 // Soft delete, the row stays for the audit trail
 const remove = async (organizationId: number, id: number): Promise<boolean> => {
     const result = await db.update(products)
-        .set({ deleted_at: new Date() })
-        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deleted_at)))
+        .set({ deletedAt: new Date() })
+        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
         .returning({ id: products.id })
 
     return result.length > 0

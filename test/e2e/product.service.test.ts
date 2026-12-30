@@ -23,7 +23,7 @@ const pool = new Pool({
 })
 
 // A valid body, the tests change what they are about
-const input = (data: Record<string, unknown> = {}) => ({ name: "Produk", product_type: "physical", cost_price: 10000, selling_price: 15000, ...data })
+const input = (data: Record<string, unknown> = {}) => ({ name: "Produk",productType: "physical", costPrice: 10000, sellingPrice: 15000, ...data })
 const errorsOf = async (promise: Promise<unknown>) => {
     const error = await promise.catch(e => e)
     expect(error).toBeInstanceOf(ValidationError)
@@ -79,11 +79,11 @@ describe("Product Service", () => {
 
     describe("create", () => {
         it("should create a product", async () => {
-            const product = await productService.create(1, input({ name: " Lampu ", sku: " LMP-1 ", product_type: "digital", include_tax: true, description: "Terang" }))
+            const product = await productService.create(1, input({ name: " Lampu ", sku: " LMP-1 ",productType: "digital", includeTax: true, description: "Terang" }))
 
             expect(product).toMatchObject({
-                name: "Lampu", sku: "LMP-1", productType: "digital", cost_price: 10000, selling_price: 15000,
-                include_tax: true, description: "Terang", filemanagerId: null, file: null, organizationId: 1,
+                name: "Lampu", sku: "LMP-1", productType: "digital", costPrice: 10000, sellingPrice: 15000,
+                includeTax: true, description: "Terang", filemanagerId: null, file: null, organizationId: 1,
             })
         })
         it("should store empty optional fields as null, and allow several without SKU", async () => {
@@ -91,40 +91,40 @@ describe("Product Service", () => {
             const blank = await productService.create(1, input({ sku: "  ", description: " ", file_id: null }))
 
             for (const product of [missing, blank]) {
-                expect(product).toMatchObject({ sku: null, description: null, filemanagerId: null, include_tax: false })
+                expect(product).toMatchObject({ sku: null, description: null, filemanagerId: null, includeTax: false })
             }
         })
         it("should compute the iso prices, without floating point errors", async () => {
-            const product = await productService.create(1, input({ cost_price: 19.99, selling_price: 1.15 }))
+            const product = await productService.create(1, input({ costPrice: 19.99, sellingPrice: 1.15 }))
 
-            expect(product).toMatchObject({ cost_price: 19.99, cost_price_iso: 1999, selling_price: 1.15, selling_price_iso: 115 })
+            expect(product).toMatchObject({ costPrice: 19.99, costPriceIso: 1999, sellingPrice: 1.15, sellingPriceIso: 115 })
         })
         it("should accept the smallest and the largest price", async () => {
-            const product = await productService.create(1, input({ cost_price: 0, selling_price: 9999999999.99 }))
+            const product = await productService.create(1, input({ costPrice: 0, sellingPrice: 9999999999.99 }))
 
-            expect(product).toMatchObject({ cost_price: 0, cost_price_iso: 0, selling_price: 9999999999.99, selling_price_iso: 999999999999 })
+            expect(product).toMatchObject({ costPrice: 0, costPriceIso: 0, sellingPrice: 9999999999.99, sellingPriceIso: 999999999999 })
         })
         it("should ignore iso prices and ids sent by the client", async () => {
-            const product = await productService.create(1, input({ cost_price_iso: 1, selling_price_iso: 1, organizationId: 2, id: 9999 }))
+            const product = await productService.create(1, input({ costPriceIso: 1, sellingPriceIso: 1, organizationId: 2, id: 9999 }))
 
-            expect(product).toMatchObject({ cost_price_iso: 1000000, selling_price_iso: 1500000, organizationId: 1 })
+            expect(product).toMatchObject({ costPriceIso: 1000000, sellingPriceIso: 1500000, organizationId: 1 })
             expect(product.id).not.toBe(9999)
         })
         it("should reject missing fields", async () => {
             await expect(productService.create(1, null)).rejects.toBeInstanceOf(ValidationError)
 
-            expect(await errorsOf(productService.create(1, { name: "", product_type: "", cost_price: null }))).toEqual({
+            expect(await errorsOf(productService.create(1, { name: "",productType: "", costPrice: null }))).toEqual({
                 name: "errors.product.name.required",
-                product_type: "errors.product.product_type.required",
-                cost_price: "errors.product.cost_price.required",
-                selling_price: "errors.product.selling_price.required",
+               productType: "errors.product.product_type.required",
+                costPrice: "errors.product.cost_price.required",
+                sellingPrice: "errors.product.selling_price.required",
             })
         })
         it("should reject too long fields and an unknown type", async () => {
-            expect(await errorsOf(productService.create(1, input({ name: "a".repeat(256), sku: "a".repeat(101), product_type: "lain" })))).toEqual({
+            expect(await errorsOf(productService.create(1, input({ name: "a".repeat(256), sku: "a".repeat(101),productType: "lain" })))).toEqual({
                 name: { key: "errors.product.name.max", params: { max: 255 } },
                 sku: { key: "errors.product.sku.max", params: { max: 100 } },
-                product_type: "errors.product.product_type.invalid",
+               productType: "errors.product.product_type.invalid",
             })
         })
         it.each([
@@ -133,11 +133,11 @@ describe("Product Service", () => {
             [10000000000, "max"],
             ["10000", "invalid"],
         ])("should reject the price %s", async (price, reason) => {
-            const errors = await errorsOf(productService.create(1, input({ cost_price: price, selling_price: price })))
+            const errors = await errorsOf(productService.create(1, input({ costPrice: price, sellingPrice: price })))
 
             // `max` comes with its limit
-            expect(errors.cost_price.key ?? errors.cost_price).toBe(`errors.product.cost_price.${reason}`)
-            expect(errors.selling_price.key ?? errors.selling_price).toBe(`errors.product.selling_price.${reason}`)
+            expect(errors.costPrice.key ?? errors.costPrice).toBe(`errors.product.cost_price.${reason}`)
+            expect(errors.sellingPrice.key ?? errors.sellingPrice).toBe(`errors.product.selling_price.${reason}`)
         })
         it("should reject a duplicate SKU, ignoring case", async () => {
             expect(await errorsOf(productService.create(1, input({ sku: "gula-1" })))).toEqual({ sku: "errors.product.sku.used" })
@@ -184,10 +184,10 @@ describe("Product Service", () => {
     describe("update", () => {
         it("should update a product and recompute its iso prices", async () => {
             const created = await productService.create(1, input({ name: "Meja" }))
-            const updated = await productService.update(1, created.id, input({ name: "Meja Kayu", product_type: "service", cost_price: 0.29, selling_price: 20000 }))
+            const updated = await productService.update(1, created.id, input({ name: "Meja Kayu",productType: "service", costPrice: 0.29, sellingPrice: 20000 }))
 
-            expect(updated).toMatchObject({ name: "Meja Kayu", productType: "service", cost_price: 0.29, cost_price_iso: 29, selling_price: 20000, selling_price_iso: 2000000 })
-            expect(updated.updated_at!.getTime()).not.toBe(created.updated_at!.getTime())
+            expect(updated).toMatchObject({ name: "Meja Kayu", productType: "service", costPrice: 0.29, costPriceIso: 29, sellingPrice: 20000, sellingPriceIso: 2000000 })
+            expect(updated.updatedAt!.getTime()).not.toBe(created.updatedAt!.getTime())
         })
         it("should allow keeping its own SKU, also in another case", async () => {
             const { id } = await productService.create(1, input({ sku: "KRS-1" }))
@@ -220,7 +220,7 @@ describe("Product Service", () => {
             await productService.remove(1, id)
 
             const [row] = await db.select().from(products).where(eq(products.id, id))
-            expect(row?.deleted_at).toBeInstanceOf(Date)
+            expect(row?.deletedAt).toBeInstanceOf(Date)
             await expect(productService.create(1, input({ sku: "HAPUS-1" }))).resolves.toBeDefined()
         })
         it("should hide a deleted product and reject changes to it", async () => {
@@ -249,7 +249,7 @@ describe("Product Service", () => {
             const product = await productService.create(1, input({ file_id: file.id }))
             const response = toProductResponse(product)
 
-            expect(Object.keys(response).sort()).toEqual(["cost_price", "created_at", "description", "file", "id", "include_tax", "name", "product_type", "selling_price", "sku", "updated_at"])
+            expect(Object.keys(response).sort()).toEqual(["costPrice", "createdAt", "description", "file", "id", "includeTax", "name", "productType", "sellingPrice", "sku", "updatedAt"])
             expect(decodeId(response.id)).toBe(product.id)
             expect(Object.keys(response.file!)).toEqual(["id", "filename"])
             expect(decodeId(response.file!.id)).toBe(file.id)

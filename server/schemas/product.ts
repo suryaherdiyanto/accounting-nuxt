@@ -23,10 +23,10 @@ export const productSchema = z.object({
 	name: z.string({ error: 'errors.product.name.required' }).trim().min(1, 'errors.product.name.required').max(255, 'errors.product.name.max'),
 	// Optional, stored as null when empty
 	sku: z.string({ error: 'errors.product.sku.invalid' }).trim().max(100, 'errors.product.sku.max').nullish().transform(value => value || null),
-	product_type: z.enum(productTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.product.product_type.required' : 'errors.product.product_type.invalid' }),
-	cost_price: priceSchema('cost_price'),
-	selling_price: priceSchema('selling_price'),
-	include_tax: z.boolean({ error: 'errors.product.include_tax.invalid' }).default(false),
+	productType: z.enum(productTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.product.product_type.required' : 'errors.product.product_type.invalid' }),
+	costPrice: priceSchema('cost_price'),
+	sellingPrice: priceSchema('selling_price'),
+	includeTax: z.boolean({ error: 'errors.product.include_tax.invalid' }).default(false),
 	description: z.string({ error: 'errors.product.description.invalid' }).trim().nullish().transform(value => value || null),
 	// The image, the service checks whether it may be used
 	file_id: z.number({ error: 'errors.product.file_id.notFound' }).nullish().transform(value => value ?? null),
