@@ -111,6 +111,26 @@
     "or": "or",
     "google": "Continue with Google"
   },
+  "vendor": {
+    "title": "Vendors",
+    "create": "Add Vendor",
+    "edit": "Edit Vendor",
+    "detail": "Vendor Details",
+    "delete": "Delete Vendor",
+    "deleteConfirm": "Are you sure you want to delete the vendor {name}?",
+    "searchPlaceholder": "Search vendors...",
+    "name": "Vendor Name",
+    "namePlaceholder": "Example: Acme Supplies",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Example: +62 21 1234567",
+    "email": "Email",
+    "emailPlaceholder": "Example: info{'@'}vendor.com",
+    "address": "Address",
+    "addressPlaceholder": "Full address of the vendor",
+    "created": "Vendor added",
+    "updated": "Vendor updated",
+    "deleted": "Vendor deleted"
+  },
   "coa": {
     "title": "Chart of Accounts",
     "create": "Add Account",
@@ -241,6 +261,24 @@
       "emailRequired": "Email is required",
       "emailInvalid": "Enter a valid email address",
       "unregistered": "This email is not registered"
+    },
+    "vendor": {
+      "notFound": "Vendor not found",
+      "name": {
+        "required": "Vendor name is required",
+        "max": "Vendor name can be at most {max} characters"
+      },
+      "phone": {
+        "required": "Phone number is required",
+        "max": "Phone number can be at most {max} characters"
+      },
+      "email": {
+        "invalid": "Enter a valid email address",
+        "max": "Email can be at most {max} characters"
+      },
+      "address": {
+        "invalid": "Address is not valid"
+      }
     },
     "coa": {
       "notFound": "Account not found",
