@@ -1,7 +1,7 @@
 import { db } from "../database";
 import { Timezone, timezones } from "../database/schema";
 
-export type CreateTimezone = Pick<Timezone, "name" | "utc_offset">
+export type CreateTimezone = Pick<Timezone, "name" | "utcOffset">
 
 const findAllNames = async (): Promise<(string | null)[]> => {
     const result = await db.query.timezones.findMany({

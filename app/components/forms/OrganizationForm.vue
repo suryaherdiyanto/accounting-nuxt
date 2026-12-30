@@ -4,14 +4,14 @@ export type OrganizationFormData = {
     description: string
     email: string
     phone: string
-    sector_id: string
-    country_id: string
-    currency_id: string
-    timezone_id: string
-    fiscal_month_start: string
-    fiscal_year_start: string | number
-    fiscal_month_end: string
-    fiscal_year_end: string | number
+    sectorId: string
+    countryId: string
+    currencyId: string
+    timezoneId: string
+    fiscalMonthStart: string
+    fiscalYearStart: string | number
+    fiscalMonthEnd: string
+    fiscalYearEnd: string | number
 }
 
 type Option = { label: string, value: string }
@@ -40,13 +40,13 @@ const defaultEnd = (month: string, year: string | number) => ({
 })
 
 // The end follows the start, until it is changed to something other than 12 months
-watch(() => [model.value.fiscal_month_start, model.value.fiscal_year_start] as const, (start, oldStart) => {
+watch(() => [model.value.fiscalMonthStart, model.value.fiscalYearStart] as const, (start, oldStart) => {
     const oldEnd = defaultEnd(...oldStart)
-    if (model.value.fiscal_month_end !== oldEnd.month || String(model.value.fiscal_year_end) !== String(oldEnd.year)) return
+    if (model.value.fiscalMonthEnd !== oldEnd.month || String(model.value.fiscalYearEnd) !== String(oldEnd.year)) return
 
     const end = defaultEnd(...start)
-    model.value.fiscal_month_end = end.month
-    model.value.fiscal_year_end = end.year
+    model.value.fiscalMonthEnd = end.month
+    model.value.fiscalYearEnd = end.year
 })
 </script>
 
@@ -55,14 +55,14 @@ watch(() => [model.value.fiscal_month_start, model.value.fiscal_year_start] as c
         <AppTextInput v-model="model.name" :label="$t('organization.name')" :placeholder="$t('organization.namePlaceholder')" maxlength="100" is-required :error-message="errors?.name" />
 
         <div class="grid gap-x-4 md:grid-cols-2">
-            <AppSelect v-model="model.sector_id" :label="$t('organization.sector')" :placeholder="$t('organization.sectorPlaceholder')" :options="options.sectors" is-required :error-message="errors?.sector_id" />
-            <AppSelect v-model="model.country_id" :label="$t('organization.country')" :placeholder="$t('organization.countryPlaceholder')" :options="options.countries" filterable is-required :error-message="errors?.country_id" />
-            <AppSelect v-model="model.currency_id" :label="$t('organization.currency')" :placeholder="$t('organization.currencyPlaceholder')" :options="options.currencies" filterable is-required :error-message="errors?.currency_id" />
-            <AppSelect v-model="model.timezone_id" :label="$t('organization.timezone')" :placeholder="$t('organization.timezonePlaceholder')" :options="options.timezones" filterable is-required :error-message="errors?.timezone_id" />
-            <AppSelect v-model="model.fiscal_month_start" :label="$t('organization.fiscalMonthStart')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscal_month_start" />
-            <AppTextInput v-model="model.fiscal_year_start" type="number" :label="$t('organization.fiscalYearStart')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscal_year_start" />
-            <AppSelect v-model="model.fiscal_month_end" :label="$t('organization.fiscalMonthEnd')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscal_month_end" />
-            <AppTextInput v-model="model.fiscal_year_end" type="number" :label="$t('organization.fiscalYearEnd')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscal_year_end" />
+            <AppSelect v-model="model.sectorId" :label="$t('organization.sector')" :placeholder="$t('organization.sectorPlaceholder')" :options="options.sectors" is-required :error-message="errors?.sectorId" />
+            <AppSelect v-model="model.countryId" :label="$t('organization.country')" :placeholder="$t('organization.countryPlaceholder')" :options="options.countries" filterable is-required :error-message="errors?.countryId" />
+            <AppSelect v-model="model.currencyId" :label="$t('organization.currency')" :placeholder="$t('organization.currencyPlaceholder')" :options="options.currencies" filterable is-required :error-message="errors?.currencyId" />
+            <AppSelect v-model="model.timezoneId" :label="$t('organization.timezone')" :placeholder="$t('organization.timezonePlaceholder')" :options="options.timezones" filterable is-required :error-message="errors?.timezoneId" />
+            <AppSelect v-model="model.fiscalMonthStart" :label="$t('organization.fiscalMonthStart')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscalMonthStart" />
+            <AppTextInput v-model="model.fiscalYearStart" type="number" :label="$t('organization.fiscalYearStart')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscalYearStart" />
+            <AppSelect v-model="model.fiscalMonthEnd" :label="$t('organization.fiscalMonthEnd')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscalMonthEnd" />
+            <AppTextInput v-model="model.fiscalYearEnd" type="number" :label="$t('organization.fiscalYearEnd')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscalYearEnd" />
             <AppTextInput v-model="model.email" type="email" :label="$t('organization.email')" :placeholder="$t('organization.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
             <AppTextInput v-model="model.phone" type="tel" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" maxlength="20" :error-message="errors?.phone" />
         </div>

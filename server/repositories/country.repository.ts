@@ -1,14 +1,14 @@
 import { db } from "../database";
 import { Country, countries } from "../database/schema";
 
-export type CreateCountry = Pick<Country, "name" | "code_iso">
+export type CreateCountry = Pick<Country, "name" | "codeIso">
 
 const findAllCodes = async (): Promise<string[]> => {
     const result = await db.query.countries.findMany({
-        columns: { code_iso: true }
+        columns: { codeIso: true }
     })
 
-    return result.map(item => item.code_iso)
+    return result.map(item => item.codeIso)
 }
 
 const createMany = async (data: CreateCountry[]) => {

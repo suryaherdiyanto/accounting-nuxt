@@ -2,10 +2,10 @@ import { bigint, pgTable, primaryKey } from "drizzle-orm/pg-core";
 
 // Members of an organization, its owner is on `organizations.user_id`
 export const usersOrganizations = pgTable("users_organizations", {
-    user_id: bigint("user_id", { mode: "number" }).notNull(),
-    organization_id: bigint("organization_id", { mode: "number" }).notNull(),
+    userId: bigint("user_id", { mode: "number" }).notNull(),
+    organizationId: bigint("organization_id", { mode: "number" }).notNull(),
 }, (table) => [
-    primaryKey({ columns: [table.user_id, table.organization_id] })
+    primaryKey({ columns: [table.userId, table.organizationId] })
 ]);
 
 export type UserOrganization = typeof usersOrganizations.$inferSelect

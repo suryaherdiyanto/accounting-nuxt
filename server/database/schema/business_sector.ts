@@ -4,8 +4,8 @@ export const businessSectors = pgTable("business_sectors", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
   name: varchar("name").notNull(),
   description: text("description"),
-  created_at: timestamp("created_at").defaultNow(),
-  updated_at: timestamp("updated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export type BusinessSector = typeof businessSectors.$inferSelect;

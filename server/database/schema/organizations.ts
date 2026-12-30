@@ -5,22 +5,22 @@ export const organizations = pgTable("organizations", {
   name: varchar("name").notNull(),
   logo: text("logo"),
   description: text("description"),
-  sector_id: bigserial("sector_id", { mode: "number" }).notNull(),
+  sectorId: bigserial("sector_id", { mode: "number" }).notNull(),
   email: varchar("email"),
   phone: varchar("phone"),
-  fiscal_year_end: varchar("fiscal_year_end", { length: 10 }).notNull(),
-  fiscal_month_end: varchar("fiscal_month_end", { length: 10 }).notNull(),
-  fiscal_month_start: varchar("fiscal_month_start", { length: 10 }).notNull(),
-  fiscal_year_start: varchar("fiscal_year_start", { length: 10 }).notNull(),
-  timezone_id: bigserial("timezone_id", { mode: "number" }).notNull(),
-  user_id: bigserial("user_id", { mode: "number" }).notNull(),
-  country_id: bigserial("country_id", { mode: "number" }).notNull(),
-  currency_id: bigserial("currency_id", { mode: "number" }).notNull(),
-  created_at: timestamp("created_at").defaultNow(),
-  updated_at: timestamp("updated_at").defaultNow(),
-  deleted_at: timestamp("deleted_at")
+  fiscalYearEnd: varchar("fiscal_year_end", { length: 10 }).notNull(),
+  fiscalMonthEnd: varchar("fiscal_month_end", { length: 10 }).notNull(),
+  fiscalMonthStart: varchar("fiscal_month_start", { length: 10 }).notNull(),
+  fiscalYearStart: varchar("fiscal_year_start", { length: 10 }).notNull(),
+  timezoneId: bigserial("timezone_id", { mode: "number" }).notNull(),
+  userId: bigserial("user_id", { mode: "number" }).notNull(),
+  countryId: bigserial("country_id", { mode: "number" }).notNull(),
+  currencyId: bigserial("currency_id", { mode: "number" }).notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  deletedAt: timestamp("deleted_at")
 }, (table) => [
-  index("user_id").on(table.user_id),
+  index("user_id").on(table.userId),
 ]);
 
 export type Organization = typeof organizations.$inferSelect;
