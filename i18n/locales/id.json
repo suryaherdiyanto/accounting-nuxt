@@ -111,6 +111,26 @@
     "or": "atau",
     "google": "Lanjutkan dengan Google"
   },
+  "vendor": {
+    "title": "Vendor",
+    "create": "Tambah Vendor",
+    "edit": "Ubah Vendor",
+    "detail": "Detail Vendor",
+    "delete": "Hapus Vendor",
+    "deleteConfirm": "Yakin ingin menghapus vendor {name}?",
+    "searchPlaceholder": "Cari vendor...",
+    "name": "Nama Vendor",
+    "namePlaceholder": "Contoh: PT Sumber Makmur",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Contoh: +62 21 1234567",
+    "email": "Email",
+    "emailPlaceholder": "Contoh: info{'@'}vendor.com",
+    "address": "Alamat",
+    "addressPlaceholder": "Alamat lengkap vendor",
+    "created": "Vendor berhasil ditambahkan",
+    "updated": "Vendor berhasil diperbarui",
+    "deleted": "Vendor berhasil dihapus"
+  },
   "coa": {
     "title": "Lis Akun",
     "create": "Tambah Akun",
@@ -194,6 +214,27 @@
     "updated": "Kategori berhasil diperbarui",
     "deleted": "Kategori berhasil dihapus"
   },
+  "customer": {
+    "title": "Customer",
+    "create": "Tambah Customer",
+    "edit": "Ubah Customer",
+    "detail": "Detail Customer",
+    "delete": "Hapus Customer",
+    "deleteConfirm": "Yakin ingin menghapus customer {name}?",
+    "data": "Data Customer",
+    "searchPlaceholder": "Cari nama, telepon, atau email...",
+    "name": "Nama Customer",
+    "namePlaceholder": "Contoh: Budi Santoso",
+    "phone": "Nomor Telepon",
+    "phonePlaceholder": "Contoh: +62 812 3456 7890",
+    "email": "Email",
+    "emailPlaceholder": "Contoh: budi{'@'}perusahaan.com",
+    "address": "Alamat",
+    "addressPlaceholder": "Contoh: Jl. Merdeka No. 1, Jakarta",
+    "created": "Customer berhasil ditambahkan",
+    "updated": "Customer berhasil diperbarui",
+    "deleted": "Customer berhasil dihapus"
+  },
   "organization": {
     "title": "Organisasi",
     "choose": "Pilih Organisasi",
@@ -257,6 +298,24 @@
       "emailInvalid": "Format email tidak valid",
       "unregistered": "Email tidak terdaftar"
     },
+    "vendor": {
+      "notFound": "Vendor tidak ditemukan",
+      "name": {
+        "required": "Nama vendor wajib diisi",
+        "max": "Nama vendor maksimal {max} karakter"
+      },
+      "phone": {
+        "required": "Nomor telepon wajib diisi",
+        "max": "Nomor telepon maksimal {max} karakter"
+      },
+      "email": {
+        "invalid": "Format email tidak valid",
+        "max": "Email maksimal {max} karakter"
+      },
+      "address": {
+        "invalid": "Alamat tidak valid"
+      }
+    },
     "coa": {
       "notFound": "Akun tidak ditemukan",
       "code": {
@@ -268,7 +327,7 @@
         "required": "Nama akun wajib diisi",
         "max": "Nama akun maksimal {max} karakter"
       },
-      "account_type": {
+      "accountType": {
         "required": "Tipe akun wajib dipilih",
         "invalid": "Tipe akun tidak valid"
       }
@@ -332,6 +391,25 @@
         "max": "Deskripsi maksimal {max} karakter"
       }
     },
+    "customer": {
+      "notFound": "Customer tidak ditemukan",
+      "name": {
+        "required": "Nama customer wajib diisi",
+        "max": "Nama customer maksimal {max} karakter"
+      },
+      "phone": {
+        "required": "Nomor telepon wajib diisi",
+        "max": "Nomor telepon maksimal {max} karakter"
+      },
+      "email": {
+        "invalid": "Email tidak valid",
+        "max": "Email maksimal {max} karakter",
+        "format": "Format email tidak valid"
+      },
+      "address": {
+        "invalid": "Alamat tidak valid"
+      }
+    },
     "file": {
       "nameRequired": "Nama berkas wajib diisi",
       "nameMax": "Nama berkas maksimal {max} karakter",
@@ -363,36 +441,36 @@
         "invalid": "Nomor telepon tidak valid",
         "max": "Nomor telepon maksimal {max} karakter"
       },
-      "sector_id": {
+      "sectorId": {
         "required": "Sektor bisnis wajib dipilih",
         "notFound": "Sektor bisnis tidak ditemukan"
       },
-      "country_id": {
+      "countryId": {
         "required": "Negara wajib dipilih",
         "notFound": "Negara tidak ditemukan"
       },
-      "currency_id": {
+      "currencyId": {
         "required": "Mata uang wajib dipilih",
         "notFound": "Mata uang tidak ditemukan"
       },
-      "timezone_id": {
+      "timezoneId": {
         "required": "Zona waktu wajib dipilih",
         "notFound": "Zona waktu tidak ditemukan"
       },
-      "fiscal_month_start": {
+      "fiscalMonthStart": {
         "required": "Bulan awal fiskal wajib dipilih",
         "invalid": "Bulan awal fiskal tidak valid"
       },
-      "fiscal_year_start": {
+      "fiscalYearStart": {
         "required": "Tahun awal fiskal wajib diisi",
         "invalid": "Tahun awal fiskal tidak valid"
       },
-      "fiscal_month_end": {
+      "fiscalMonthEnd": {
         "required": "Bulan akhir fiskal wajib dipilih",
         "invalid": "Bulan akhir fiskal tidak valid",
         "beforeStart": "Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal"
       },
-      "fiscal_year_end": {
+      "fiscalYearEnd": {
         "required": "Tahun akhir fiskal wajib diisi",
         "invalid": "Tahun akhir fiskal tidak valid",
         "beforeStart": "Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal"

@@ -20,27 +20,27 @@ const parseInput = (input: unknown): OrganizationInput => {
 // The tables have no foreign keys, so the references are checked here
 const assertReferencesExist = async (data: OrganizationInput) => {
     const [sector, country, currency, timezone] = await Promise.all([
-        businessSectorRepo.exists(data.sector_id),
-        countryRepo.exists(data.country_id),
-        currencyRepo.exists(data.currency_id),
-        timezoneRepo.exists(data.timezone_id),
+        businessSectorRepo.exists(data.sectorId),
+        countryRepo.exists(data.countryId),
+        currencyRepo.exists(data.currencyId),
+        timezoneRepo.exists(data.timezoneId),
     ])
     const errors: Record<string, string> = {}
 
-    if (!sector) errors.sector_id = "errors.organization.sector_id.notFound"
-    if (!country) errors.country_id = "errors.organization.country_id.notFound"
-    if (!currency) errors.currency_id = "errors.organization.currency_id.notFound"
-    if (!timezone) errors.timezone_id = "errors.organization.timezone_id.notFound"
+    if (!sector) errors.sectorId = "errors.organization.sectorId.notFound"
+    if (!country) errors.countryId = "errors.organization.countryId.notFound"
+    if (!currency) errors.currencyId = "errors.organization.currencyId.notFound"
+    if (!timezone) errors.timezoneId = "errors.organization.timezoneId.notFound"
 
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
 
 const toColumns = (data: OrganizationInput) => ({
     ...data,
-    fiscal_month_start: String(data.fiscal_month_start),
-    fiscal_year_start: String(data.fiscal_year_start),
-    fiscal_month_end: String(data.fiscal_month_end),
-    fiscal_year_end: String(data.fiscal_year_end)
+    fiscalMonthStart: String(data.fiscalMonthStart),
+    fiscalYearStart: String(data.fiscalYearStart),
+    fiscalMonthEnd: String(data.fiscalMonthEnd),
+    fiscalYearEnd: String(data.fiscalYearEnd)
 })
 
 const create = async (userId: number, input: unknown): Promise<Organization> => {
@@ -63,7 +63,7 @@ const getByUserId = async (userId: number): Promise<{ owned: Organization[], joi
 const findAccessible = async (userId: number, id: number): Promise<Organization> => {
     const organization = await organizationRepo.findById(id)
 
-    if (!organization || (organization.user_id !== userId && !await organizationRepo.isMember(userId, id))) {
+    if (!organization || (organization.userId !== userId && !await organizationRepo.isMember(userId, id))) {
         throw new NotFoundError("errors.organization.notFound")
     }
 
@@ -74,7 +74,7 @@ const findAccessible = async (userId: number, id: number): Promise<Organization>
 const update = async (userId: number, id: number, input: unknown): Promise<Organization> => {
     const data = parseInput(input)
 
-    if ((await organizationRepo.findById(id))?.user_id !== userId) throw new NotFoundError("errors.organization.notFound")
+    if ((await organizationRepo.findById(id))?.userId !== userId) throw new NotFoundError("errors.organization.notFound")
     await assertReferencesExist(data)
 
     const organization = await organizationRepo.update(userId, id, toColumns(data))

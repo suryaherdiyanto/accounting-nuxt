@@ -20,21 +20,21 @@ export const organizationSchema = z.object({
 	description: optionalText('description', 255),
 	email: optionalText('email', 255).refine(value => value === null || z.email().safeParse(value).success, key('email', 'format')),
 	phone: optionalText('phone', 20).refine(value => value === null || /^\+?[\d\s()-]+$/.test(value), key('phone', 'invalid')),
-	sector_id: requiredId('sector_id'),
-	country_id: requiredId('country_id'),
-	currency_id: requiredId('currency_id'),
-	timezone_id: requiredId('timezone_id'),
-	fiscal_month_start: fiscalMonth('fiscal_month_start'),
-	fiscal_year_start: fiscalYear('fiscal_year_start'),
-	fiscal_month_end: fiscalMonth('fiscal_month_end'),
-	fiscal_year_end: fiscalYear('fiscal_year_end'),
+	sectorId: requiredId('sectorId'),
+	countryId: requiredId('countryId'),
+	currencyId: requiredId('currencyId'),
+	timezoneId: requiredId('timezoneId'),
+	fiscalMonthStart: fiscalMonth('fiscalMonthStart'),
+	fiscalYearStart: fiscalYear('fiscalYearStart'),
+	fiscalMonthEnd: fiscalMonth('fiscalMonthEnd'),
+	fiscalYearEnd: fiscalYear('fiscalYearEnd'),
 }).superRefine((data, ctx) => {
 	// Only compare when the fields themselves are valid
 	if (ctx.issues.length) return
-	if (data.fiscal_year_end < data.fiscal_year_start) {
-		ctx.addIssue({ code: 'custom', path: ['fiscal_year_end'], message: key('fiscal_year_end', 'beforeStart') })
-	} else if (data.fiscal_year_end === data.fiscal_year_start && data.fiscal_month_end < data.fiscal_month_start) {
-		ctx.addIssue({ code: 'custom', path: ['fiscal_month_end'], message: key('fiscal_month_end', 'beforeStart') })
+	if (data.fiscalYearEnd < data.fiscalYearStart) {
+		ctx.addIssue({ code: 'custom', path: ['fiscalYearEnd'], message: key('fiscalYearEnd', 'beforeStart') })
+	} else if (data.fiscalYearEnd === data.fiscalYearStart && data.fiscalMonthEnd < data.fiscalMonthStart) {
+		ctx.addIssue({ code: 'custom', path: ['fiscalMonthEnd'], message: key('fiscalMonthEnd', 'beforeStart') })
 	}
 })
 

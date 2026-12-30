@@ -29,9 +29,9 @@ export const readOrganizationBody = async (event: H3Event) => {
 
 	return {
 		...body,
-		sector_id: decodeId(body?.sector_id),
-		country_id: decodeId(body?.country_id),
-		currency_id: decodeId(body?.currency_id),
-		timezone_id: decodeId(body?.timezone_id),
+		sectorId: decodeId(body?.sectorId),
+		countryId: decodeId(body?.countryId),
+		currencyId: decodeId(body?.currencyId),
+		timezoneId: decodeId(body?.timezoneId),
 	}
 }

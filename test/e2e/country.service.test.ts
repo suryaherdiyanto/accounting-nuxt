@@ -33,7 +33,7 @@ describe("Country Service", () => {
         it("should insert every country from the json source", async () => {
             expect(await countryService.seed()).toBe(initialCountries.length)
 
-            const result = await db.query.countries.findFirst({ where: { code_iso: "ID" } })
+            const result = await db.query.countries.findFirst({ where: { codeIso: "ID" } })
 
             expect(result?.name).toBe("Indonesia")
             expect(await db.$count(countries)).toBe(initialCountries.length)
@@ -51,7 +51,7 @@ describe("Country Service", () => {
             expect(await db.$count(countries)).toBe(initialCountries.length)
         })
         it("should insert nothing when one of the rows is invalid", async () => {
-            const data = [{ name: "Indonesia", code_iso: "ID" }, { name: "Invalid", code_iso: "TOOLONG" }]
+            const data = [{ name: "Indonesia", codeIso: "ID" }, { name: "Invalid", codeIso: "TOOLONG" }]
 
             await expect(countryService.seed(data)).rejects.toThrow()
             expect(await db.$count(countries)).toBe(0)

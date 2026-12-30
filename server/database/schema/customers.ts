@@ -1,4 +1,4 @@
-import { bigserial, index, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { bigint, bigserial, index, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const customers = pgTable("customers", {
     id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -7,9 +7,9 @@ export const customers = pgTable("customers", {
     email: varchar("email", { length: 255 }),
     address: text("address"),
     organizationId: bigserial("organization_id", { mode: "number" }).notNull(),
-    created_at: timestamp("created_at").defaultNow(),
-    updated_at: timestamp("updated_at").defaultNow(),
-    deleted_at: timestamp("deleted_at"),
+    createdAt: timestamp("created_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
+    deletedAt: timestamp("deleted_at"),
 }, (table) => [
     index("idx_customers_organization_id").on(table.organizationId)
 ]);
