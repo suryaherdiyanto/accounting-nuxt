@@ -160,6 +160,42 @@
     "updated": "Akun berhasil diperbarui",
     "deleted": "Akun berhasil dihapus"
   },
+  "product": {
+    "title": "Produk",
+    "create": "Tambah Produk",
+    "edit": "Ubah Produk",
+    "detail": "Detail Produk",
+    "delete": "Hapus Produk",
+    "deleteConfirm": "Yakin ingin menghapus produk {name}?",
+    "data": "Data Produk",
+    "searchPlaceholder": "Cari nama atau SKU...",
+    "name": "Nama Produk",
+    "namePlaceholder": "Contoh: Kopi Arabika 250 g",
+    "sku": "SKU",
+    "skuPlaceholder": "Contoh: KOPI-250",
+    "type": "Tipe Produk",
+    "typePlaceholder": "Pilih tipe produk",
+    "types": {
+      "physical": "Fisik",
+      "digital": "Digital",
+      "service": "Jasa"
+    },
+    "costPrice": "Harga Modal",
+    "sellingPrice": "Harga Jual",
+    "pricePlaceholder": "Contoh: 50.000",
+    "includeTax": "Harga sudah termasuk pajak",
+    "tax": "Pajak",
+    "taxIncluded": "Termasuk",
+    "taxExcluded": "Tidak termasuk",
+    "descriptionPlaceholder": "Jelaskan produk ini",
+    "image": "Gambar",
+    "imageUploading": "Tunggu sampai gambar selesai diunggah",
+    "createdAt": "Dibuat",
+    "updatedAt": "Diperbarui",
+    "created": "Produk berhasil ditambahkan",
+    "updated": "Produk berhasil diperbarui",
+    "deleted": "Produk berhasil dihapus"
+  },
   "category": {
     "title": "Kategori",
     "create": "Tambah Kategori",
@@ -294,6 +330,46 @@
       "accountType": {
         "required": "Tipe akun wajib dipilih",
         "invalid": "Tipe akun tidak valid"
+      }
+    },
+    "product": {
+      "notFound": "Produk tidak ditemukan",
+      "name": {
+        "required": "Nama produk wajib diisi",
+        "max": "Nama produk maksimal {max} karakter"
+      },
+      "sku": {
+        "invalid": "SKU tidak valid",
+        "max": "SKU maksimal {max} karakter",
+        "used": "SKU sudah digunakan"
+      },
+      "product_type": {
+        "required": "Tipe produk wajib dipilih",
+        "invalid": "Tipe produk tidak valid"
+      },
+      "cost_price": {
+        "required": "Harga modal wajib diisi",
+        "invalid": "Harga modal tidak valid",
+        "min": "Harga modal tidak boleh negatif",
+        "max": "Harga modal terlalu besar",
+        "decimals": "Harga modal maksimal 2 angka desimal"
+      },
+      "selling_price": {
+        "required": "Harga jual wajib diisi",
+        "invalid": "Harga jual tidak valid",
+        "min": "Harga jual tidak boleh negatif",
+        "max": "Harga jual terlalu besar",
+        "decimals": "Harga jual maksimal 2 angka desimal"
+      },
+      "include_tax": {
+        "invalid": "Pilihan pajak tidak valid"
+      },
+      "description": {
+        "invalid": "Deskripsi tidak valid"
+      },
+      "file_id": {
+        "notFound": "Gambar tidak ditemukan, silakan unggah ulang",
+        "notImage": "Berkas harus berupa gambar"
       }
     },
     "category": {

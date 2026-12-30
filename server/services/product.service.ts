@@ -1,0 +1,108 @@
+import { IMAGE_EXTENSIONS } from "../../shared/upload";
+import type { FileManager } from "../database/schema";
+import fileManagerRepo from "../repositories/filemanager.repository";
+import productRepo, { type ProductWithFile } from "../repositories/product.repository";
+import { ProductInput, productSchema } from "../schemas/product";
+import { PaginatedResults } from "../types/paginate";
+import { NotFoundError, ValidationError } from "../utils/errors";
+
+const parseInput = (input: unknown): ProductInput => {
+    const result = productSchema.safeParse(input)
+
+    if (!result.success) {
+        throw ValidationError.fromZod(result.error)
+    }
+
+    return result.data
+}
+
+// Rounded, 19.99 * 100 is 1998.9999999999998
+const toIso = (price: number) => Math.round(price * 100)
+
+const toRow = ({ product_type, file_id, ...data }: ProductInput) => ({
+    ...data,
+    productType: product_type,
+    filemanagerId: file_id,
+    cost_price_iso: toIso(data.cost_price),
+    selling_price_iso: toIso(data.selling_price),
+})
+
+// Checks what depends on other records, and returns the image of the product
+const assertValid = async (organizationId: number, { sku, file_id }: ProductInput, ignoreId?: number): Promise<FileManager | null> => {
+    const [sameSku, file] = await Promise.all([
+        sku === null ? null : productRepo.findBySku(organizationId, sku),
+        file_id === null ? null : fileManagerRepo.findByIdAndOrganizationId(organizationId, file_id),
+    ])
+    const errors: Record<string, string> = {}
+
+    if (sameSku && sameSku.id !== ignoreId) errors.sku = "errors.product.sku.used"
+    // A file of another organization is reported the same way as one that doesn't exist
+    if (file_id !== null && !file) errors.file_id = "errors.product.file_id.notFound"
+    if (file && !IMAGE_EXTENSIONS.includes(file.extension)) errors.file_id = "errors.product.file_id.notImage"
+
+    if (Object.keys(errors).length) throw new ValidationError(errors)
+
+    return file
+}
+
+const paginate = async (organizationId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<ProductWithFile>> => {
+    if (page < 1 || perPage < 1) {
+        throw new Error("page or perPage must be greater than 0")
+    }
+
+    const query = {
+        limit: perPage,
+        offset: (page - 1) * perPage,
+        search: options.search ? { keyword: options.search } : undefined,
+    }
+
+    const total = await productRepo.countQuery(organizationId, query)
+    const maxPage = Math.ceil(total / perPage)
+
+    return {
+        total: total,
+        totalPages: maxPage,
+        firstPage: 1,
+        lastPage: maxPage,
+        perPage: perPage,
+        items: await productRepo.query(organizationId, query)
+    }
+}
+
+const findByIdAndOrganizationId = async (organizationId: number, id: number) => {
+    return await productRepo.findByIdAndOrganizationId(organizationId, id)
+}
+
+const create = async (organizationId: number, input: unknown): Promise<ProductWithFile> => {
+    const data = parseInput(input)
+    const file = await assertValid(organizationId, data)
+
+    const product = await productRepo.create(organizationId, toRow(data))
+    if (!product) throw new Error("Gagal menyimpan produk")
+
+    return { ...product, file }
+}
+
+const update = async (organizationId: number, id: number, input: unknown): Promise<ProductWithFile> => {
+    const data = parseInput(input)
+
+    if (!await productRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("errors.product.notFound")
+    const file = await assertValid(organizationId, data, id)
+
+    const product = await productRepo.update(organizationId, id, toRow(data))
+    if (!product) throw new NotFoundError("errors.product.notFound")
+
+    return { ...product, file }
+}
+
+const remove = async (organizationId: number, id: number): Promise<void> => {
+    if (!await productRepo.remove(organizationId, id)) throw new NotFoundError("errors.product.notFound")
+}
+
+export default {
+    paginate,
+    findByIdAndOrganizationId,
+    create,
+    update,
+    remove
+}
