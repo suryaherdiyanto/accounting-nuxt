@@ -1,13 +1,15 @@
 import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
 import { FileManager, NewProduct, Product, products } from "../database/schema";
+import { escapeLike, toFilters } from "../utils/search";
 
 export type ProductSearchable = {
-    // Matches the name or the SKU
-    keyword?: string,
+    name?: string,
+    sku?: string,
 }
 
 export type ProductQuery = {
+    // Matches the name or the SKU
     search?: ProductSearchable,
     limit: number,
     offset: number
@@ -15,9 +17,6 @@ export type ProductQuery = {
 
 // With its image, if it has one
 export type ProductWithFile = Product & { file: FileManager | null }
-
-// The wildcards of LIKE are escaped to match them literally
-const escapeLike = (value: string) => value.replace(/[\\%_]/g, '\\$&')
 
 // Scoped to the organization and ignores soft-deleted rows
 const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<ProductWithFile | null> => {
@@ -49,16 +48,13 @@ const findBySku = async (organizationId: number, sku: string): Promise<Product |
 }
 
 const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithFile[]> => {
-    const pattern = `%${escapeLike(query.search?.keyword || '')}%`
+    const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
     return await db.query.products.findMany({
         where: {
             organizationId: organizationId,
-            OR: [
-                { name: { ilike: pattern } },
-                { sku: { ilike: pattern } }
-            ],
-            deletedAt: { isNull: true }
+            deletedAt: { isNull: true },
+            ...(filters.length > 0 && { OR: filters })
         },
         with: {
             file: true
@@ -74,12 +70,12 @@ const query = async (organizationId: number, query: ProductQuery): Promise<Produ
 }
 
 const countQuery = async (organizationId: number, query: ProductQuery): Promise<number> => {
-    const pattern = `%${escapeLike(query.search?.keyword || '')}%`
+    const filters = toFilters(query.search).map(([column, pattern]) => ilike(products[column], pattern))
 
     return await db.$count(products, and(
         eq(products.organizationId, organizationId),
         isNull(products.deletedAt),
-        or(ilike(products.name, pattern), ilike(products.sku, pattern))
+        or(...filters)
     ))
 }
 
