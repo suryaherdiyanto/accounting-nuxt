@@ -3,7 +3,6 @@ import { defineVitestProject } from '@nuxt/test-utils/config'
 
 export default defineConfig({
 	test: {
-		fileParallelism: false,
 		projects: [
 		  {
 			test: {
@@ -17,6 +16,7 @@ export default defineConfig({
 			  name: 'e2e',
 			  include: ['test/e2e/*.{test,spec}.ts'],
 			  environment: 'node',
+			  fileParallelism: false,
 			},
 		  },
 		  await defineVitestProject({
