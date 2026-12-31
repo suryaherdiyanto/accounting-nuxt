@@ -64,7 +64,7 @@ watch(() => [model.value.fiscalMonthStart, model.value.fiscalYearStart] as const
             <AppSelect v-model="model.fiscalMonthEnd" :label="$t('organization.fiscalMonthEnd')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscalMonthEnd" />
             <AppTextInput v-model="model.fiscalYearEnd" type="number" :label="$t('organization.fiscalYearEnd')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscalYearEnd" />
             <AppTextInput v-model="model.email" type="email" :label="$t('organization.email')" :placeholder="$t('organization.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
-            <AppTextInput v-model="model.phone" type="tel" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" maxlength="20" :error-message="errors?.phone" />
+            <AppPhoneInput v-model="model.phone" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" :error-message="errors?.phone" />
         </div>
 
         <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('organization.descriptionPlaceholder')" maxlength="255" :error-message="errors?.description" />

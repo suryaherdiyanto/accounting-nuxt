@@ -17,13 +17,13 @@ describe('CustomerForm', () => {
 
 		for (const [index, field] of fields.entries()) await field.setValue(values[index])
 
-		expect(model).toEqual({ name: 'Budi', phone: '0812', email: 'budi@toko.test', address: 'Jakarta' })
+		expect(model).toEqual({ name: 'Budi', phone: '+62812', email: 'budi@toko.test', address: 'Jakarta' })
 	})
 
 	it('shows the saved values, and only requires the name and phone', async () => {
 		const { fields } = await mount({ name: 'Budi', phone: '0812', email: 'budi@toko.test', address: 'Jakarta' })
 
-		expect(fields.map(field => (field.element as HTMLInputElement).value)).toEqual(['Budi', '0812', 'budi@toko.test', 'Jakarta'])
+		expect(fields.map(field => (field.element as HTMLInputElement).value)).toEqual(['Budi', '812', 'budi@toko.test', 'Jakarta'])
 		expect(fields.map(field => field.attributes('required') !== undefined)).toEqual([true, true, false, false])
 	})
 

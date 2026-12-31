@@ -24,7 +24,7 @@ const model = defineModel<VendorFormData>({ required: true })
         <AppTextInput v-model="model.name" :label="$t('vendor.name')" :placeholder="$t('vendor.namePlaceholder')" maxlength="255" is-required :error-message="errors?.name" />
 
         <div class="grid gap-x-4 md:grid-cols-2">
-            <AppTextInput v-model="model.phone" type="tel" :label="$t('vendor.phone')" :placeholder="$t('vendor.phonePlaceholder')" maxlength="30" is-required :error-message="errors?.phone" />
+            <AppPhoneInput v-model="model.phone" :label="$t('vendor.phone')" :placeholder="$t('vendor.phonePlaceholder')" is-required :error-message="errors?.phone" />
             <AppTextInput v-model="model.email" type="email" :label="$t('vendor.email')" :placeholder="$t('vendor.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
         </div>
 

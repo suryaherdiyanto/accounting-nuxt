@@ -19,14 +19,14 @@ describe('VendorForm', () => {
 		await wrapper.find('input[type="email"]').setValue('info@makmur.test')
 		await wrapper.find('textarea').setValue('Jl. Merdeka 1')
 
-		expect(model).toEqual({ name: 'PT Sumber Makmur', phone: '0211234567', email: 'info@makmur.test', address: 'Jl. Merdeka 1' })
+		expect(model).toEqual({ name: 'PT Sumber Makmur', phone: '+62211234567', email: 'info@makmur.test', address: 'Jl. Merdeka 1' })
 	})
 
 	it('starts with the saved values', async () => {
 		const { wrapper } = await mount({ name: 'Cahaya', phone: '021', email: 'a@b.test', address: 'Bandung' })
 
 		const values = wrapper.findAll('input, textarea').map(field => (field.element as HTMLInputElement).value)
-		expect(values).toEqual(['Cahaya', '021', 'a@b.test', 'Bandung'])
+		expect(values).toEqual(['Cahaya', '21', 'a@b.test', 'Bandung'])
 	})
 
 	it('only requires the name and phone', async () => {
