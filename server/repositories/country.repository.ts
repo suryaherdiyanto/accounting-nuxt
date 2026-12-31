@@ -25,6 +25,14 @@ const findAll = async () => {
     })
 }
 
+const findAllDialCodes = async (): Promise<Pick<Country, "name" | "dialCode">[]> => {
+    return await db.query.countries.findMany({
+        columns: { name: true, dialCode: true },
+        where: { dialCode: { ne: "" } },
+        orderBy: { name: "asc" }
+    })
+}
+
 const exists = async (id: number): Promise<boolean> => {
     return !!await db.query.countries.findFirst({ columns: { id: true }, where: { id: id } })
 }
@@ -33,6 +41,7 @@ export default {
     findAll,
     exists,
     findAllCodes,
+    findAllDialCodes,
     createMany,
     updateDialCode
 }

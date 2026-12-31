@@ -29,6 +29,25 @@ describe("Country Service", () => {
         await pool.end()
     })
 
+    describe("getDialCodes", () => {
+        it("should list each dial code once, leaving out the empty ones", async () => {
+            await db.insert(countries).values([
+                { name: "United States", codeIso: "US", dialCode: "+1" },
+                { name: "Indonesia", codeIso: "ID", dialCode: "+62" },
+                { name: "Canada", codeIso: "CA", dialCode: "+1" },
+                { name: "Unknown", codeIso: "XX", dialCode: "" },
+            ])
+
+            expect(await countryService.getDialCodes()).toEqual([
+                { dialCode: "+1", name: "Canada, United States" },
+                { dialCode: "+62", name: "Indonesia" },
+            ])
+        })
+        it("should be empty when there are no countries", async () => {
+            expect(await countryService.getDialCodes()).toEqual([])
+        })
+    })
+
     describe("seed", () => {
         it("should insert every country from the json source", async () => {
             expect(await countryService.seed()).toBe(initialCountries.length)

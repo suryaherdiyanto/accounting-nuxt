@@ -19,7 +19,19 @@ const seed = async (data: CreateCountry[] = initialCountries): Promise<number> =
     return missing.length + withoutDialCode.length
 }
 
+// One entry per dial code, with the names of the countries that share it, e.g. 'Canada, United States' for +1
+const getDialCodes = async (): Promise<{ dialCode: string, name: string }[]> => {
+    const names = new Map<string, string[]>()
+
+    for (const { dialCode, name } of await countryRepo.findAllDialCodes()) {
+        names.set(dialCode, [...names.get(dialCode) ?? [], name])
+    }
+
+    return Array.from(names, ([dialCode, countries]) => ({ dialCode, name: countries.join(", ") }))
+}
+
 export default {
     initialCountries,
-    seed
+    seed,
+    getDialCodes
 }
