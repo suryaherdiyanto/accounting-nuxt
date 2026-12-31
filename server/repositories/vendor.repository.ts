@@ -1,16 +1,20 @@
 import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
 import { vendors, Vendor, NewVendor } from "../database/schema";
+import { toFilters } from "../utils/search";
+
+export type VendorSearchable = {
+    name?: string,
+    phone?: string,
+    email?: string,
+}
 
 export type VendorQuery = {
     // Matches the name, phone or email
-    search?: string,
+    search?: VendorSearchable,
     limit: number,
     offset: number
 }
-
-// The wildcards of LIKE are escaped to match them literally
-const toPattern = (search = "") => `%${search.replace(/[\\%_]/g, '\\$&')}%`
 
 // Scoped to the organization and ignores soft-deleted rows
 const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<Vendor | null> => {
@@ -26,17 +30,13 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
 }
 
 const query = async (organizationId: number, query: VendorQuery): Promise<Vendor[]> => {
-    const pattern = toPattern(query.search)
+    const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
     return await db.query.vendors.findMany({
         where: {
             organizationId: organizationId,
             deletedAt: { isNull: true },
-            OR: [
-                { name: { ilike: pattern } },
-                { phone: { ilike: pattern } },
-                { email: { ilike: pattern } }
-            ]
+            ...(filters.length > 0 && { OR: filters })
         },
         limit: query.limit,
         offset: query.offset,
@@ -49,12 +49,12 @@ const query = async (organizationId: number, query: VendorQuery): Promise<Vendor
 }
 
 const countQuery = async (organizationId: number, query: VendorQuery): Promise<number> => {
-    const pattern = toPattern(query.search)
+    const filters = toFilters(query.search).map(([column, pattern]) => ilike(vendors[column], pattern))
 
     return await db.$count(vendors, and(
         eq(vendors.organizationId, organizationId),
         isNull(vendors.deletedAt),
-        or(ilike(vendors.name, pattern), ilike(vendors.phone, pattern), ilike(vendors.email, pattern))
+        or(...filters)
     ))
 }
 

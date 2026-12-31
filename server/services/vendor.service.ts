@@ -22,7 +22,8 @@ const paginate = async (organizationId: number, page: number, perPage: number, o
     const query = {
         limit: perPage,
         offset: (page - 1) * perPage,
-        search: options.search,
+        // The one keyword matches any of these
+        search: options.search ? { name: options.search, phone: options.search, email: options.search } : undefined,
     }
 
     const total = await vendorRepo.countQuery(organizationId, query)
