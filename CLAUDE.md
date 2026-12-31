@@ -153,13 +153,13 @@ The resource is the terms for list, create, edit pages, these pages are meant to
   - Create page:
     Only create this page when resource full type otherwise don't create it. Inside the page should be use same layout as list page just inside the card is now the form instead of table. The validation schema should be placed on `server/schemas/{resource_name}.ts`
 
-    At the bottom has 3 button, `Simpan`, `Simpan & buat baru`, `Kembali`
-    - Simpan:
-      Save data, go to list page, show success notification
-    - Simpan & buat baru:
-        Save data, show success notification and clear the form
+    At the bottom has 3 button aligned to the right, in this order from left to right: `Kembali`, `Simpan & buat baru`, `Simpan`
     - Kembali:
         Go back to list page
+    - Simpan & buat baru:
+        Save data, show success notification and clear the form
+    - Simpan:
+      Save data, go to list page, show success notification
 
   - Edit page:
     it's quite same thing as create page just the form data already been populated
