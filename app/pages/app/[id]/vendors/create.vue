@@ -49,9 +49,9 @@ async function save(createNew = false) {
             <VendorForm id="vendor-form" v-model="form" :errors="formErrors" @submit="save()" />
 
             <div class="mt-3 flex flex-wrap justify-end gap-2">
-                <AppButton type="submit" form="vendor-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
-                <AppButton soft :disabled="saving" @click="save(true)">{{ $t('common.saveAndNew') }}</AppButton>
                 <AppButton soft variant="secondary" :disabled="saving" @click="navigateTo(listPath)">{{ $t('common.back') }}</AppButton>
+                <AppButton soft :disabled="saving" @click="save(true)">{{ $t('common.saveAndNew') }}</AppButton>
+                <AppButton type="submit" form="vendor-form" :disabled="saving">{{ saving ? $t('common.saving') : $t('common.save') }}</AppButton>
             </div>
         </AppCard>
     </div>
