@@ -1,6 +1,7 @@
 import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
 import { customers, Customer, NewCustomer } from "../database/schema";
+import { toFilters } from "../utils/search";
 
 export type CustomerSearchable = {
     name?: string,
@@ -14,14 +15,6 @@ export type CustomerQuery = {
     limit: number,
     offset: number
 }
-
-// The wildcards of LIKE are escaped to match them literally
-const toPattern = (search: string) => `%${search.replace(/[\\%_]/g, '\\$&')}%`
-
-// Only the filled in fields are searched, without any there's no filter at all
-const toFilters = (search: CustomerSearchable = {}) => Object.entries(search)
-    .filter(([, value]) => value)
-    .map(([column, value]) => [column as keyof CustomerSearchable, toPattern(value)] as const)
 
 // Scoped to the organization and ignores soft-deleted rows
 const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<Customer | null> => {
