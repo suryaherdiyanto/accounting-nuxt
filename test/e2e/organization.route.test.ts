@@ -73,7 +73,7 @@ describe('organization routes', () => {
     await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations' })
     await pool.query(`insert into users (email) values ('owner@example.com'), ('member@example.com'), ('outsider@example.com')`)
     await pool.query(`insert into business_sectors (name) values ('Retail')`)
-    await pool.query(`insert into countries (name, code_iso) values ('Indonesia', 'ID')`)
+    await pool.query(`insert into countries (name, code_iso, dial_code) values ('Indonesia', 'ID', '+62')`)
     await pool.query(`insert into currencies (name, code_iso, symbol) values ('Rupiah', 'IDR', 'Rp')`)
     await pool.query(`insert into timezones (name, utc_offset) values ('Asia/Jakarta', 7)`)
     owner = await login('owner@example.com')

@@ -36,6 +36,7 @@ describe("Country Service", () => {
             const result = await db.query.countries.findFirst({ where: { codeIso: "ID" } })
 
             expect(result?.name).toBe("Indonesia")
+            expect(result?.dialCode).toBe("+62")
             expect(await db.$count(countries)).toBe(initialCountries.length)
         })
         it("should not insert duplicates when run again", async () => {
@@ -50,8 +51,19 @@ describe("Country Service", () => {
             expect(await countryService.seed()).toBe(initialCountries.length - 2)
             expect(await db.$count(countries)).toBe(initialCountries.length)
         })
+        it("should fill in the empty dial codes and keep the others", async () => {
+            await db.insert(countries).values([
+                { name: "Indonesia", codeIso: "ID", dialCode: "" },
+                { name: "Japan", codeIso: "JP", dialCode: "+0" },
+            ])
+
+            expect(await countryService.seed()).toBe(initialCountries.length - 1)
+            expect((await db.query.countries.findFirst({ where: { codeIso: "ID" } }))?.dialCode).toBe("+62")
+            expect((await db.query.countries.findFirst({ where: { codeIso: "JP" } }))?.dialCode).toBe("+0")
+            expect(await db.$count(countries)).toBe(initialCountries.length)
+        })
         it("should insert nothing when one of the rows is invalid", async () => {
-            const data = [{ name: "Indonesia", codeIso: "ID" }, { name: "Invalid", codeIso: "TOOLONG" }]
+            const data = [{ name: "Indonesia", codeIso: "ID", dialCode: "+62" }, { name: "Invalid", codeIso: "TOOLONG", dialCode: "+1" }]
 
             await expect(countryService.seed(data)).rejects.toThrow()
             expect(await db.$count(countries)).toBe(0)

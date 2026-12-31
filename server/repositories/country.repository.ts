@@ -1,14 +1,17 @@
+import { eq } from "drizzle-orm";
 import { db } from "../database";
 import { Country, countries } from "../database/schema";
 
-export type CreateCountry = Pick<Country, "name" | "codeIso">
+export type CreateCountry = Pick<Country, "name" | "codeIso" | "dialCode">
 
-const findAllCodes = async (): Promise<string[]> => {
-    const result = await db.query.countries.findMany({
-        columns: { codeIso: true }
+const findAllCodes = async (): Promise<Pick<Country, "codeIso" | "dialCode">[]> => {
+    return await db.query.countries.findMany({
+        columns: { codeIso: true, dialCode: true }
     })
+}
 
-    return result.map(item => item.codeIso)
+const updateDialCode = async (codeIso: string, dialCode: string) => {
+    await db.update(countries).set({ dialCode, updatedAt: new Date() }).where(eq(countries.codeIso, codeIso))
 }
 
 const createMany = async (data: CreateCountry[]) => {
@@ -30,5 +33,6 @@ export default {
     findAll,
     exists,
     findAllCodes,
-    createMany
+    createMany,
+    updateDialCode
 }
