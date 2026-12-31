@@ -85,6 +85,9 @@
     "next": "Berikutnya",
     "summary": "Menampilkan {from}–{to} dari {total} data"
   },
+  "phone": {
+    "dialCode": "Kode negara"
+  },
   "select": {
     "empty": "Data tidak ditemukan"
   },

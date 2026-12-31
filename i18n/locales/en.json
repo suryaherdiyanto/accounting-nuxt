@@ -85,6 +85,9 @@
     "next": "Next",
     "summary": "Showing {from}–{to} of {total} records"
   },
+  "phone": {
+    "dialCode": "Country dial code"
+  },
   "select": {
     "empty": "No results found"
   },
