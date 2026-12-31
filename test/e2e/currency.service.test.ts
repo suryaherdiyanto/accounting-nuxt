@@ -29,6 +29,18 @@ describe("Currency Service", () => {
         await pool.end()
     })
 
+    describe("getById", () => {
+        it("should return the code and symbol of the currency", async () => {
+            await currencyService.seed()
+            const currency = await db.query.currencies.findFirst({ where: { code: "CAD" } })
+
+            expect(await currencyService.getById(currency!.id)).toEqual({ code: "CAD", symbol: "$" })
+        })
+        it("should be null when the currency does not exist", async () => {
+            expect(await currencyService.getById(99999)).toBeNull()
+        })
+    })
+
     describe("seed", () => {
         it("should insert every currency using the native symbol", async () => {
             expect(await currencyService.seed()).toBe(initialCurrencies.length)

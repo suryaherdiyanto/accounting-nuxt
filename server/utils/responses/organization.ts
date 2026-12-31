@@ -1,4 +1,4 @@
-import type { Organization } from '../../database/schema'
+import type { Currency, Organization } from '../../database/schema'
 import { encodeId } from '../hashid'
 
 // What the client gets: obfuscated id, without the owner and the other internal ids
@@ -11,8 +11,8 @@ export const toOrganizationResponse = ({ id, name, description, email, phone }: 
 })
 
 // Also what the edit form needs, `is_owner` tells whether the user may edit it.
-// `dialCode` is that of the country, the default of the phone inputs
-export const toOrganizationDetailResponse = (organization: Organization, userId: number, dialCode: string) => ({
+// `dialCode` is that of the country, the default of the phone inputs, and `currency` is the one of the organization
+export const toOrganizationDetailResponse = (organization: Organization, userId: number, { dialCode, currency }: { dialCode: string, currency: Pick<Currency, 'code' | 'symbol'> | null }) => ({
 	...toOrganizationResponse(organization),
 	sectorId: encodeId(organization.sectorId),
 	countryId: encodeId(organization.countryId),
@@ -24,4 +24,5 @@ export const toOrganizationDetailResponse = (organization: Organization, userId:
 	fiscalYearEnd: organization.fiscalYearEnd,
 	is_owner: organization.userId === userId,
 	dialCode,
+	currency,
 })

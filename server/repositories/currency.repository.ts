@@ -22,12 +22,19 @@ const findAll = async () => {
     })
 }
 
+const findById = async (id: number): Promise<Pick<Currency, "code" | "symbol"> | null> => {
+    const result = await db.query.currencies.findFirst({ columns: { code: true, symbol: true }, where: { id: id } })
+
+    return result || null
+}
+
 const exists = async (id: number): Promise<boolean> => {
     return !!await db.query.currencies.findFirst({ columns: { id: true }, where: { id: id } })
 }
 
 export default {
     findAll,
+    findById,
     exists,
     findAllCodes,
     createMany

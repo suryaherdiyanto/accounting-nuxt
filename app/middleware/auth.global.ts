@@ -1,3 +1,4 @@
+import type { CurrentOrganization } from "~/composables/useOrganization"
 import type { Organization } from "~~/server/database/schema"
 
 const within = (path: string, base: string) => path === base || path.startsWith(`${base}/`)
@@ -34,8 +35,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
     if (organization.value?.id === id) return
 
     try {
-      const { name, logo, dialCode } = await request<Organization & { dialCode: string }>(`/api/organizations/${encodeURIComponent(id)}`)
-      organization.value = { id, name, logo, dialCode }
+      const { name, logo, dialCode, currency } = await request<Organization & Pick<CurrentOrganization, 'dialCode' | 'currency'>>(`/api/organizations/${encodeURIComponent(id)}`)
+      organization.value = { id, name, logo, dialCode, currency }
     } catch (error: any) {
       // Doesn't exist or no access
       if (error?.statusCode !== 404) throw error

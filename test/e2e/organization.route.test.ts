@@ -195,9 +195,10 @@ describe('organization routes', () => {
 
   it('lets only the owner edit and delete an organization', async () => {
     const url = `/api/organizations/${first}`
-    const { id, is_owner, dialCode, ...detail } = await (await send(owner, 'GET', url)).json()
+    const { id, is_owner, dialCode, currency, ...detail } = await (await send(owner, 'GET', url)).json()
     expect(is_owner).toBe(true)
     expect(dialCode).toBe('+62')
+    expect(currency).toEqual({ code: 'IDR', symbol: 'Rp' })
     expect(detail).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }
