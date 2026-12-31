@@ -30,8 +30,12 @@ const getDialCodes = async (): Promise<{ dialCode: string, name: string }[]> => 
     return Array.from(names, ([dialCode, countries]) => ({ dialCode, name: countries.join(", ") }))
 }
 
+// Empty when the country is unknown or has no dial code
+const getDialCode = async (id: number): Promise<string> => await countryRepo.findDialCodeById(id) ?? ""
+
 export default {
     initialCountries,
     seed,
-    getDialCodes
+    getDialCodes,
+    getDialCode
 }

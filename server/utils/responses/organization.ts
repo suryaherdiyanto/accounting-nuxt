@@ -10,8 +10,9 @@ export const toOrganizationResponse = ({ id, name, description, email, phone }: 
 	phone,
 })
 
-// Also what the edit form needs, `is_owner` tells whether the user may edit it
-export const toOrganizationDetailResponse = (organization: Organization, userId: number) => ({
+// Also what the edit form needs, `is_owner` tells whether the user may edit it.
+// `dialCode` is that of the country, the default of the phone inputs
+export const toOrganizationDetailResponse = (organization: Organization, userId: number, dialCode: string) => ({
 	...toOrganizationResponse(organization),
 	sectorId: encodeId(organization.sectorId),
 	countryId: encodeId(organization.countryId),
@@ -22,4 +23,5 @@ export const toOrganizationDetailResponse = (organization: Organization, userId:
 	fiscalMonthEnd: organization.fiscalMonthEnd,
 	fiscalYearEnd: organization.fiscalYearEnd,
 	is_owner: organization.userId === userId,
+	dialCode,
 })

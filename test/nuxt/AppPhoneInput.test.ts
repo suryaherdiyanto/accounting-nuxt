@@ -1,4 +1,4 @@
-import { afterEach, describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, beforeEach, describe, it, expect, beforeAll } from 'vitest'
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import AppPhoneInput from '~/components/forms/AppPhoneInput.vue'
@@ -129,6 +129,42 @@ describe('AppPhoneInput', () => {
 
 		await wrapper.setProps({ modelValue: '' })
 		expect(value()).toBe('')
+		expect(code()).toBe('+62')
+	})
+
+	describe('with an organization', () => {
+		const organization = () => useState<{ dialCode: string } | null>('organization')
+		beforeEach(() => { organization().value = { dialCode: '+60' } })
+		afterEach(() => { organization().value = null })
+
+		it('starts with the dial code of its country', async () => {
+			const { input, code, model } = await mount()
+
+			expect(code()).toBe('+60')
+			await input.setValue('012345')
+			expect(model()).toBe('+6012345')
+		})
+
+		it('keeps the dial code of a saved number', async () => {
+			const { code, value } = await mount('+628127773000')
+
+			expect(code()).toBe('+62')
+			expect(value()).toBe('8127773000')
+		})
+
+		it('prefers the given default, also when it changes', async () => {
+			const { code } = await mount()
+
+			await wrapper.setProps({ defaultDialCode: '+39' })
+			expect(code()).toBe('+39')
+		})
+	})
+
+	it('keeps the dial code of a typed number when the default changes', async () => {
+		const { input, code } = await mount()
+
+		await input.setValue('812')
+		await wrapper.setProps({ modelValue: '+62812', defaultDialCode: '+60' })
 		expect(code()).toBe('+62')
 	})
 

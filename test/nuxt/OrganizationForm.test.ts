@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { reactive } from 'vue'
+import { nextTick, reactive } from 'vue'
 import OrganizationForm from '~/components/forms/OrganizationForm.vue'
 
 const mount = async (end: { fiscalMonthEnd: string, fiscalYearEnd: string | number }) => {
@@ -20,6 +20,17 @@ describe('OrganizationForm', () => {
 		const { wrapper } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
 
 		expect(wrapper.findAll('[role="combobox"]').map(input => input.attributes('placeholder'))).toEqual(['Pilih negara', 'Pilih mata uang', 'Pilih zona waktu'])
+	})
+
+	it('uses the dial code of the selected country for the phone', async () => {
+		const { model, wrapper } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+		const phone = wrapper.find('input[type="tel"]')
+
+		await wrapper.setProps({ options: { sectors: [], countries: [{ label: 'Malaysia', value: 'my', dialCode: '+60' }], currencies: [], timezones: [] } })
+		model.countryId = 'my'
+		await nextTick()
+		await phone.setValue('012345')
+		expect(model.phone).toBe('+6012345')
 	})
 
 	it('ends the fiscal period 12 months after the start', async () => {

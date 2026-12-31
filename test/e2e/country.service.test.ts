@@ -48,6 +48,18 @@ describe("Country Service", () => {
         })
     })
 
+    describe("getDialCode", () => {
+        it("should return the dial code of the country", async () => {
+            await countryService.seed()
+            const country = await db.query.countries.findFirst({ where: { codeIso: "ID" } })
+
+            expect(await countryService.getDialCode(country!.id)).toBe("+62")
+        })
+        it("should be empty when the country does not exist", async () => {
+            expect(await countryService.getDialCode(99999)).toBe("")
+        })
+    })
+
     describe("seed", () => {
         it("should insert every country from the json source", async () => {
             expect(await countryService.seed()).toBe(initialCountries.length)

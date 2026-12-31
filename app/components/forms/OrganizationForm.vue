@@ -16,9 +16,9 @@ export type OrganizationFormData = {
 
 type Option = { label: string, value: string }
 
-defineProps<{
+const props = defineProps<{
     id: string
-    options: { sectors: Option[], countries: Option[], currencies: Option[], timezones: Option[] }
+    options: { sectors: Option[], countries: (Option & { dialCode: string })[], currencies: Option[], timezones: Option[] }
     // field name -> message, as returned by the API
     errors?: Record<string, string>
 }>()
@@ -32,6 +32,9 @@ const model = defineModel<OrganizationFormData>({ required: true })
 const { t } = useI18n()
 const monthOptions = computed(() => Array.from({ length: 12 }, (_, index) => String(index + 1))
     .map(value => ({ label: t(`months.${value}`), value })))
+
+// The phone follows the selected country
+const dialCode = computed(() => props.options.countries.find(country => country.value === model.value.countryId)?.dialCode)
 
 // The last month of a 12 month period, e.g. 1/2026 ends in 12/2026 and 4/2026 in 3/2027
 const defaultEnd = (month: string, year: string | number) => ({
@@ -64,7 +67,7 @@ watch(() => [model.value.fiscalMonthStart, model.value.fiscalYearStart] as const
             <AppSelect v-model="model.fiscalMonthEnd" :label="$t('organization.fiscalMonthEnd')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscalMonthEnd" />
             <AppTextInput v-model="model.fiscalYearEnd" type="number" :label="$t('organization.fiscalYearEnd')" :placeholder="$t('organization.yearPlaceholder')" is-required :error-message="errors?.fiscalYearEnd" />
             <AppTextInput v-model="model.email" type="email" :label="$t('organization.email')" :placeholder="$t('organization.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
-            <AppPhoneInput v-model="model.phone" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" :error-message="errors?.phone" />
+            <AppPhoneInput v-model="model.phone" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" :default-dial-code="dialCode" :error-message="errors?.phone" />
         </div>
 
         <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('organization.descriptionPlaceholder')" maxlength="255" :error-message="errors?.description" />

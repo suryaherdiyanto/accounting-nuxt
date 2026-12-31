@@ -34,8 +34,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
     if (organization.value?.id === id) return
 
     try {
-      const { name, logo } = await request<Organization>(`/api/organizations/${encodeURIComponent(id)}`)
-      organization.value = { id, name, logo }
+      const { name, logo, dialCode } = await request<Organization & { dialCode: string }>(`/api/organizations/${encodeURIComponent(id)}`)
+      organization.value = { id, name, logo, dialCode }
     } catch (error: any) {
       // Doesn't exist or no access
       if (error?.statusCode !== 404) throw error

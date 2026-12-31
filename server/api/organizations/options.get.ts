@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
 
 	return {
 		sectors: sectors.map(toOption),
-		countries: countries.map(toOption),
+		countries: countries.map(({ dialCode, ...country }) => ({ ...toOption(country), dialCode })),
 		currencies: currencies.map(({ id, name, code }) => toOption({ id, name: `${code} - ${name}` })),
 		timezones: timezones.map(toOption),
 	}

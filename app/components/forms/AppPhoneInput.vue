@@ -1,15 +1,14 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+const props = defineProps<{
     label?: string
     placeholder?: string
     errorMessage?: string
     isRequired?: boolean
     disabled?: boolean
     readonly?: boolean
+    // Of the organization's country when not given
     defaultDialCode?: string
-}>(), {
-    defaultDialCode: '+62',
-})
+}>()
 
 // The full number with its dial code, e.g. '+628127773000', or '' when empty.
 // A saved value in another format is shown converted, but kept until it is edited
@@ -17,7 +16,10 @@ const model = defineModel<string>({ default: '' })
 
 const { data: countries } = useFetch('/api/countries/dial-codes', { key: 'dial-codes', default: () => [] })
 
-const dialCode = ref(props.defaultDialCode)
+const { organization } = useOrganization()
+const fallbackCode = computed(() => props.defaultDialCode || organization.value?.dialCode || '+62')
+
+const dialCode = ref(fallbackCode.value)
 // The part after the dial code. Starts with '+' while it is an international number with an unknown dial code
 const number = ref('')
 
@@ -25,7 +27,7 @@ const number = ref('')
 const options = computed(() => {
     const list = countries.value.map(({ dialCode, name }) => ({ value: dialCode, label: `${name} (${dialCode})` }))
 
-    for (const code of [props.defaultDialCode, dialCode.value]) {
+    for (const code of [fallbackCode.value, dialCode.value]) {
         if (!list.some(option => option.value === code)) list.push({ value: code, label: code })
     }
 
@@ -66,7 +68,7 @@ function compose() {
 }
 
 function read(value: string) {
-    const parsed = parse(value, props.defaultDialCode)
+    const parsed = parse(value, fallbackCode.value)
     dialCode.value = parsed.code
     number.value = parsed.number
 }
@@ -76,6 +78,11 @@ read(model.value)
 // Changed from outside, e.g. the form was cleared
 watch(model, (value) => {
     if (value !== compose()) read(value)
+})
+// An empty or a local number follows the default, one with its own dial code keeps it
+watch(fallbackCode, (code) => {
+    if (!model.value) dialCode.value = code
+    else if (!model.value.startsWith('+')) read(model.value)
 })
 // A saved dial code is only recognized once the list is there
 watch(countries, () => {
