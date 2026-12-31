@@ -41,6 +41,48 @@ Input Form Spec:
 - All database operation should be done under `./server/repositories` folder.
 - All logic related to data query should be done under `./server/services` folder.
 
+# Repository
+- Must contains these methods as a base, in this example `Category` as the resource:
+```ts
+findByOrganizationIdAndId(organizationId: number, id:number)
+findBy(field: string)
+query(organizationId: number, query: CategoryQuery)
+countQuery(organizationId: number, query: CategoryQuery)
+create(organizationId: number, data: CategoryData)
+update(organizationId: number, data: CategoryData)
+softDelete(organizationId: number, id: number)
+```
+- Here how's you should define the resource query data, it starts with the name of the resource and then follow by `Query`, in this example how we define `CategoryQuery`:
+```ts
+export type CategorySearchable = {
+    name?: string,
+}
+
+export type CategoryQuery = {
+    search?: CategorySearchable,
+    limit: number,
+    offset: number
+}
+```
+if the filterable exist we define the `CategoryFilterable` type and define what fields can be filtered just the the `Searchable`:
+```ts
+export type CategorySearchable = {
+  name?: string,
+}
+
+export type CategoryFilterable = {
+  name?: string
+}
+
+export type CategoryQuery = {
+    search?: CategorySearchable,
+    filter?: CategoryFilterable,
+    limit: number,
+    offset: number
+}
+```
+Then the method `query()` must follow the `ResourceQuery` spec. the query builder must follow what's the search, filter, limit and the offet.
+
 # Querying Style
 Should use drizzle-orm prefer relational query style for simple query instead of sql like query, example:
 ```ts
