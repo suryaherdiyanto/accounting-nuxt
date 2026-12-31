@@ -2,15 +2,26 @@ import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
 import { customers, Customer, NewCustomer } from "../database/schema";
 
+export type CustomerSearchable = {
+    name?: string,
+    phone?: string,
+    email?: string,
+}
+
 export type CustomerQuery = {
     // Matches the name, phone or email
-    search?: string,
+    search?: CustomerSearchable,
     limit: number,
     offset: number
 }
 
 // The wildcards of LIKE are escaped to match them literally
-const toPattern = (search = '') => `%${search.replace(/[\\%_]/g, '\\$&')}%`
+const toPattern = (search: string) => `%${search.replace(/[\\%_]/g, '\\$&')}%`
+
+// Only the filled in fields are searched, without any there's no filter at all
+const toFilters = (search: CustomerSearchable = {}) => Object.entries(search)
+    .filter(([, value]) => value)
+    .map(([column, value]) => [column as keyof CustomerSearchable, toPattern(value)] as const)
 
 // Scoped to the organization and ignores soft-deleted rows
 const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<Customer | null> => {
@@ -26,17 +37,13 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
 }
 
 const query = async (organizationId: number, query: CustomerQuery): Promise<Customer[]> => {
-    const pattern = toPattern(query.search)
+    const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
     return await db.query.customers.findMany({
         where: {
             organizationId: organizationId,
             deletedAt: { isNull: true },
-            OR: [
-                { name: { ilike: pattern } },
-                { phone: { ilike: pattern } },
-                { email: { ilike: pattern } }
-            ]
+            ...(filters.length > 0 && { OR: filters })
         },
         limit: query.limit,
         offset: query.offset,
@@ -49,12 +56,12 @@ const query = async (organizationId: number, query: CustomerQuery): Promise<Cust
 }
 
 const countQuery = async (organizationId: number, query: CustomerQuery): Promise<number> => {
-    const pattern = toPattern(query.search)
+    const filters = toFilters(query.search).map(([column, pattern]) => ilike(customers[column], pattern))
 
     return await db.$count(customers, and(
         eq(customers.organizationId, organizationId),
         isNull(customers.deletedAt),
-        or(ilike(customers.name, pattern), ilike(customers.phone, pattern), ilike(customers.email, pattern))
+        or(...filters)
     ))
 }
 
