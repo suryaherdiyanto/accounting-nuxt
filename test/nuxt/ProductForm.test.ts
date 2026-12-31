@@ -61,10 +61,27 @@ describe('ProductForm', () => {
 		await wrapper.setProps({ errors: { sku: 'SKU sudah digunakan', file_id: 'Berkas harus berupa gambar' } })
 
 		expect(wrapper.findAll('option').map(option => option.text())).toEqual(['Pilih tipe produk', 'Fisik', 'Digital', 'Jasa'])
-		await wrapper.find('select').setValue('service')
-		expect(model.product_type).toBe('service')
 		expect(wrapper.text()).toContain('SKU sudah digunakan')
 		expect(wrapper.text()).toContain('Berkas harus berupa gambar')
+		await wrapper.find('select').setValue('service')
+		expect(model.product_type).toBe('service')
+	})
+
+	it('only asks the SKU and cost price of a physical product', async () => {
+		const { model, wrapper } = await mount({ sku: 'KP-1', cost_price: 5000 })
+
+		for (const type of ['digital', 'service']) {
+			await wrapper.find('select').setValue(type)
+			expect(wrapper.text()).not.toContain('SKU')
+			expect(wrapper.text()).not.toContain('Harga Modal')
+			expect(wrapper.findAll('input[inputmode="numeric"]')).toHaveLength(1)
+		}
+
+		await wrapper.find('select').setValue('physical')
+		expect(wrapper.text()).toContain('SKU')
+		expect(wrapper.text()).toContain('Harga Modal')
+		expect(wrapper.findAll('input[inputmode="numeric"]').map(valueOf)).toEqual(['5.000', ''])
+		expect(model).toMatchObject({ sku: 'KP-1', cost_price: 5000 })
 	})
 
 	describe('prices', () => {

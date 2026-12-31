@@ -18,7 +18,7 @@ const priceSchema = (field: 'cost_price' | 'selling_price') => z
 	.max(MAX_PRICE, `errors.product.${field}.max`)
 	.refine(value => Number(value.toFixed(2)) === value, `errors.product.${field}.decimals`)
 
-// Body of create and edit. The `_iso` prices are not part of it, they are computed by the service
+// Body of create and edit of a physical product. The `_iso` prices are not part of it, they are computed by the service
 export const productSchema = z.object({
 	name: z.string({ error: 'errors.product.name.required' }).trim().min(1, 'errors.product.name.required').max(255, 'errors.product.name.max'),
 	// Optional, stored as null when empty
@@ -32,4 +32,10 @@ export const productSchema = z.object({
 	file_id: z.number({ error: 'errors.product.file_id.notFound' }).nullish().transform(value => value ?? null),
 })
 
-export type ProductInput = z.infer<typeof productSchema>
+// Services and digital products have no SKU nor cost price, whatever is sent is dropped
+export const nonPhysicalProductSchema = productSchema.extend({
+	sku: z.unknown().optional().transform(() => null),
+	costPrice: z.unknown().optional().transform(() => null),
+})
+
+export type ProductInput = z.infer<typeof productSchema> | z.infer<typeof nonPhysicalProductSchema>

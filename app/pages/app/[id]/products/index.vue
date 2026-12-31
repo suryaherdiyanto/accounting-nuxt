@@ -123,7 +123,7 @@ async function remove() {
             >
                 <template #cell-sku="{ row }">{{ row.sku || '-' }}</template>
                 <template #cell-product_type="{ row }">{{ $t(`product.types.${row.product_type}`) }}</template>
-                <template #cell-cost_price="{ row }">{{ formatRupiah(row.cost_price, 2) }}</template>
+                <template #cell-cost_price="{ row }">{{ row.cost_price === null ? '-' : formatRupiah(row.cost_price, 2) }}</template>
                 <template #cell-selling_price="{ row }">{{ formatRupiah(row.selling_price, 2) }}</template>
 
                 <template #cell-actions="{ row }">
@@ -152,7 +152,7 @@ async function remove() {
             <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.product_type}`) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.costPrice') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatRupiah(viewing.cost_price, 2) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ viewing.cost_price === null ? '-' : formatRupiah(viewing.cost_price, 2) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.sellingPrice') }}</dt>
             <dd class="col-span-2 text-default-800">{{ formatRupiah(viewing.selling_price, 2) }}</dd>

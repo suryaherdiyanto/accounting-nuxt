@@ -2,12 +2,14 @@ import { IMAGE_EXTENSIONS } from "../../shared/upload";
 import type { FileManager } from "../database/schema";
 import fileManagerRepo from "../repositories/filemanager.repository";
 import productRepo, { type ProductWithFile } from "../repositories/product.repository";
-import { ProductInput, productSchema } from "../schemas/product";
+import { isPhysicalProduct } from "../../shared/types/product";
+import { ProductInput, productSchema, nonPhysicalProductSchema } from "../schemas/product";
 import { PaginatedResults } from "../types/paginate";
 import { NotFoundError, ValidationError } from "../utils/errors";
 
 const parseInput = (input: unknown): ProductInput => {
-    const result = productSchema.safeParse(input)
+    const type = (input as { productType?: unknown } | null)?.productType
+    const result = (isPhysicalProduct(type) ? productSchema : nonPhysicalProductSchema).safeParse(input)
 
     if (!result.success) {
         throw ValidationError.fromZod(result.error)
@@ -23,7 +25,7 @@ const toRow = ({ productType, file_id, ...data }: ProductInput) => ({
     ...data,
     productType: productType,
     filemanagerId: file_id,
-    costPriceIso: toIso(data.costPrice),
+    costPriceIso: data.costPrice === null ? null : toIso(data.costPrice),
     sellingPriceIso: toIso(data.sellingPrice),
 })
 
