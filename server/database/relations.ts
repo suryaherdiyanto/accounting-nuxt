@@ -10,4 +10,14 @@ export const relations = defineRelations(schema, (r) => ({
             to: r.fileManagers.id,
         }),
     },
+    organizations: {
+        currency: r.one.currencies({
+            from: r.organizations.currencyId,
+            to: r.currencies.id,
+        }),
+        country: r.one.countries({
+            from: r.organizations.countryId,
+            to: r.countries.id,
+        })
+    }
 }))
