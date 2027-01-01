@@ -13,7 +13,7 @@ const id = String((useRoute().params as { id: string }).id)
 
 type OrganizationDetail = Record<Exclude<keyof OrganizationFormData, 'description' | 'email' | 'phone'>, string>
     & Record<'description' | 'email' | 'phone', string | null>
-    & { id: string, is_owner: boolean }
+    & { id: string, is_owner: boolean, dialCode: string, currency: { code: string, symbol: string } | null }
 
 const [{ data: organization, error }, { data: options }] = await Promise.all([
     useFetch<OrganizationDetail>(`/api/organizations/${id}`),
@@ -28,7 +28,7 @@ if (!organization.value?.is_owner) {
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.organization.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { id: _id, is_owner: _isOwner, ...detail } = organization.value
+const { id: _id, is_owner: _isOwner, dialCode: _dialCode, currency: _currency, ...detail } = organization.value
 const form = ref<OrganizationFormData>({
     ...detail,
     description: detail.description ?? '',

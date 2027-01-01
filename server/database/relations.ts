@@ -3,4 +3,11 @@ import * as schema from "./schema"
 
 export const relations = defineRelations(schema, (r) => ({
     // Define your relations here
+    products: {
+        // The image, optional
+        file: r.one.fileManagers({
+            from: r.products.filemanagerId,
+            to: r.fileManagers.id,
+        }),
+    },
 }))

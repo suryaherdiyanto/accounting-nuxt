@@ -73,7 +73,7 @@ describe('organization routes', () => {
     await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations' })
     await pool.query(`insert into users (email) values ('owner@example.com'), ('member@example.com'), ('outsider@example.com')`)
     await pool.query(`insert into business_sectors (name) values ('Retail')`)
-    await pool.query(`insert into countries (name, code_iso) values ('Indonesia', 'ID')`)
+    await pool.query(`insert into countries (name, code_iso, dial_code) values ('Indonesia', 'ID', '+62')`)
     await pool.query(`insert into currencies (name, code_iso, symbol) values ('Rupiah', 'IDR', 'Rp')`)
     await pool.query(`insert into timezones (name, utc_offset) values ('Asia/Jakarta', 7)`)
     owner = await login('owner@example.com')
@@ -195,8 +195,10 @@ describe('organization routes', () => {
 
   it('lets only the owner edit and delete an organization', async () => {
     const url = `/api/organizations/${first}`
-    const { id, is_owner, ...detail } = await (await send(owner, 'GET', url)).json()
+    const { id, is_owner, dialCode, currency, ...detail } = await (await send(owner, 'GET', url)).json()
     expect(is_owner).toBe(true)
+    expect(dialCode).toBe('+62')
+    expect(currency).toEqual({ code: 'IDR', symbol: 'Rp' })
     expect(detail).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }

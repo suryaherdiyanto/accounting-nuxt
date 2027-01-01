@@ -1,0 +1,118 @@
+import { and, eq, ilike, isNull, or } from "drizzle-orm";
+import { db } from "../database";
+import { FileManager, NewProduct, Product, products } from "../database/schema";
+import { escapeLike, toFilters } from "../utils/search";
+
+export type ProductSearchable = {
+    name?: string,
+    sku?: string,
+}
+
+export type ProductQuery = {
+    // Matches the name or the SKU
+    search?: ProductSearchable,
+    limit: number,
+    offset: number
+}
+
+// With its image, if it has one
+export type ProductWithFile = Product & { file: FileManager | null }
+
+// Scoped to the organization and ignores soft-deleted rows
+const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<ProductWithFile | null> => {
+    const result = await db.query.products.findFirst({
+        where: {
+            id: id,
+            organizationId: organizationId,
+            deletedAt: { isNull: true }
+        },
+        with: {
+            file: true
+        }
+    })
+
+    return result || null
+}
+
+// Case insensitive
+const findBySku = async (organizationId: number, sku: string): Promise<Product | null> => {
+    const result = await db.query.products.findFirst({
+        where: {
+            organizationId: organizationId,
+            sku: { ilike: escapeLike(sku) },
+            deletedAt: { isNull: true }
+        }
+    })
+
+    return result || null
+}
+
+const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithFile[]> => {
+    const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
+
+    return await db.query.products.findMany({
+        where: {
+            organizationId: organizationId,
+            deletedAt: { isNull: true },
+            ...(filters.length > 0 && { OR: filters })
+        },
+        with: {
+            file: true
+        },
+        limit: query.limit,
+        offset: query.offset,
+        // id as tie-breaker keeps pagination stable
+        orderBy: {
+            name: "asc",
+            id: "asc"
+        }
+    })
+}
+
+const countQuery = async (organizationId: number, query: ProductQuery): Promise<number> => {
+    const filters = toFilters(query.search).map(([column, pattern]) => ilike(products[column], pattern))
+
+    return await db.$count(products, and(
+        eq(products.organizationId, organizationId),
+        isNull(products.deletedAt),
+        or(...filters)
+    ))
+}
+
+// organizationId comes from the `organizationId` argument, so callers don't pass it in the data
+const create = async (organizationId: number, data: Omit<NewProduct, "organizationId">): Promise<Product | null> => {
+    const result = await db.insert(products).values({ ...data, organizationId }).returning()
+
+    return result[0] || null
+}
+
+type UpdateProduct = Partial<Omit<NewProduct, "id" | "organizationId" | "created_at" | "updated_at" | "deletedAt">>
+
+const update = async (organizationId: number, id: number, data: UpdateProduct): Promise<Product | null> => {
+    const result = await db.update(products)
+        .set({ ...data, updatedAt: new Date() })
+        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
+        .returning()
+
+    return result[0] || null
+}
+
+// Soft delete, the row stays for the audit trail
+const remove = async (organizationId: number, id: number): Promise<boolean> => {
+    const result = await db.update(products)
+        .set({ deletedAt: new Date() })
+        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
+        .returning({ id: products.id })
+
+    return result.length > 0
+}
+
+export default {
+    findByIdAndOrganizationId,
+    findBySku,
+    query,
+    countQuery,
+    create,
+    update,
+    remove
+}

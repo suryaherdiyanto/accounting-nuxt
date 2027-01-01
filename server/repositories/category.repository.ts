@@ -1,6 +1,7 @@
 import { and, eq, ilike, isNull } from "drizzle-orm";
 import { db } from "../database";
 import { category, Category, NewCategory } from "../database/schema";
+import { escapeLike } from "../utils/search";
 
 export type CategorySearchable = {
     name?: string,
@@ -42,7 +43,7 @@ const findByName = async (organizationId: number, name: string): Promise<Categor
     const result = await db.query.category.findFirst({
         where: {
             organizationId: organizationId,
-            name: { ilike: name.replace(/[\\%_]/g, '\\$&') },
+            name: { ilike: escapeLike(name) },
             deletedAt: { isNull: true }
         }
     })

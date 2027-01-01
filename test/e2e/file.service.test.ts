@@ -55,7 +55,10 @@ describe("File Service", () => {
 		it("should write the file and record it", async () => {
 			const file = await upload("Laporan Akhir.TXT", source("halo dunia"))
 
-			expect(file).toMatchObject({ organizationId: 1, filename: "Laporan Akhir.TXT", extension: "txt", size: 10, storage: "local" })
+			expect(file).toMatchObject({ organizationId: 1, extension: "txt", size: 10, storage: "local" })
+			// The generated name, not the client's
+			expect(file.filename).toMatch(/^[0-9a-f-]{36}\.txt$/)
+			expect(file.path).toBe(`1/${file.filename}`)
 			expect(await readFile(join(uploadPath, file.path), "utf8")).toBe("halo dunia")
 		})
 		it("should keep a file arriving in many chunks intact", async () => {
@@ -111,7 +114,7 @@ describe("File Service", () => {
 		it("should save every file", async () => {
 			const files = await fileService.uploadMany(1, parts("a.txt", "b.csv"))
 
-			expect(files.map(file => file.filename)).toEqual(["a.txt", "b.csv"])
+			expect(files.map(file => file.extension)).toEqual(["txt", "csv"])
 			expect(await readFile(join(uploadPath, files[1]!.path), "utf8")).toBe("b.csv")
 		})
 		it("should keep nothing when one file is refused", async () => {

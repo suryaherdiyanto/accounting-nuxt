@@ -3,6 +3,7 @@
     {
       "name": "Afghanistan",
       "code": "AF",
+      "dial_code": "+93",
       "capital": "Kabul",
       "region": "Asia",
       "population": 38928346,
@@ -11,6 +12,7 @@
     {
       "name": "Albania",
       "code": "AL",
+      "dial_code": "+355",
       "capital": "Tirana",
       "region": "Europe",
       "population": 2877797,
@@ -19,6 +21,7 @@
     {
       "name": "Algeria",
       "code": "DZ",
+      "dial_code": "+213",
       "capital": "Algiers",
       "region": "Africa",
       "population": 43851044,
@@ -27,6 +30,7 @@
     {
       "name": "Argentina",
       "code": "AR",
+      "dial_code": "+54",
       "capital": "Buenos Aires",
       "region": "Americas",
       "population": 45195774,
@@ -35,6 +39,7 @@
     {
       "name": "Australia",
       "code": "AU",
+      "dial_code": "+61",
       "capital": "Canberra",
       "region": "Oceania",
       "population": 25499884,
@@ -43,6 +48,7 @@
     {
       "name": "Austria",
       "code": "AT",
+      "dial_code": "+43",
       "capital": "Vienna",
       "region": "Europe",
       "population": 9006398,
@@ -51,6 +57,7 @@
     {
       "name": "Belgium",
       "code": "BE",
+      "dial_code": "+32",
       "capital": "Brussels",
       "region": "Europe",
       "population": 11589623,
@@ -59,6 +66,7 @@
     {
       "name": "Brazil",
       "code": "BR",
+      "dial_code": "+55",
       "capital": "Brasília",
       "region": "Americas",
       "population": 212559417,
@@ -67,6 +75,7 @@
     {
       "name": "Canada",
       "code": "CA",
+      "dial_code": "+1",
       "capital": "Ottawa",
       "region": "Americas",
       "population": 37742154,
@@ -75,6 +84,7 @@
     {
       "name": "Chile",
       "code": "CL",
+      "dial_code": "+56",
       "capital": "Santiago",
       "region": "Americas",
       "population": 19116201,
@@ -83,6 +93,7 @@
     {
       "name": "China",
       "code": "CN",
+      "dial_code": "+86",
       "capital": "Beijing",
       "region": "Asia",
       "population": 1439323776,
@@ -91,6 +102,7 @@
     {
       "name": "Colombia",
       "code": "CO",
+      "dial_code": "+57",
       "capital": "Bogotá",
       "region": "Americas",
       "population": 50882891,
@@ -99,6 +111,7 @@
     {
       "name": "Czech Republic",
       "code": "CZ",
+      "dial_code": "+420",
       "capital": "Prague",
       "region": "Europe",
       "population": 10708981,
@@ -107,6 +120,7 @@
     {
       "name": "Denmark",
       "code": "DK",
+      "dial_code": "+45",
       "capital": "Copenhagen",
       "region": "Europe",
       "population": 5792202,
@@ -115,6 +129,7 @@
     {
       "name": "Egypt",
       "code": "EG",
+      "dial_code": "+20",
       "capital": "Cairo",
       "region": "Africa",
       "population": 102334404,
@@ -123,6 +138,7 @@
     {
       "name": "Finland",
       "code": "FI",
+      "dial_code": "+358",
       "capital": "Helsinki",
       "region": "Europe",
       "population": 5540720,
@@ -131,6 +147,7 @@
     {
       "name": "France",
       "code": "FR",
+      "dial_code": "+33",
       "capital": "Paris",
       "region": "Europe",
       "population": 65273511,
@@ -139,6 +156,7 @@
     {
       "name": "Germany",
       "code": "DE",
+      "dial_code": "+49",
       "capital": "Berlin",
       "region": "Europe",
       "population": 83783942,
@@ -147,6 +165,7 @@
     {
       "name": "Greece",
       "code": "GR",
+      "dial_code": "+30",
       "capital": "Athens",
       "region": "Europe",
       "population": 10423054,
@@ -155,6 +174,7 @@
     {
       "name": "India",
       "code": "IN",
+      "dial_code": "+91",
       "capital": "New Delhi",
       "region": "Asia",
       "population": 1380004385,
@@ -163,6 +183,7 @@
     {
       "name": "Indonesia",
       "code": "ID",
+      "dial_code": "+62",
       "capital": "Jakarta",
       "region": "Asia",
       "population": 273523615,
@@ -171,6 +192,7 @@
     {
       "name": "Ireland",
       "code": "IE",
+      "dial_code": "+353",
       "capital": "Dublin",
       "region": "Europe",
       "population": 4937786,
@@ -179,6 +201,7 @@
     {
       "name": "Israel",
       "code": "IL",
+      "dial_code": "+972",
       "capital": "Jerusalem",
       "region": "Asia",
       "population": 8655535,
@@ -187,6 +210,7 @@
     {
       "name": "Italy",
       "code": "IT",
+      "dial_code": "+39",
       "capital": "Rome",
       "region": "Europe",
       "population": 60461826,
@@ -195,6 +219,7 @@
     {
       "name": "Japan",
       "code": "JP",
+      "dial_code": "+81",
       "capital": "Tokyo",
       "region": "Asia",
       "population": 126476461,
@@ -203,6 +228,7 @@
     {
       "name": "Kenya",
       "code": "KE",
+      "dial_code": "+254",
       "capital": "Nairobi",
       "region": "Africa",
       "population": 53771296,
@@ -211,6 +237,7 @@
     {
       "name": "Malaysia",
       "code": "MY",
+      "dial_code": "+60",
       "capital": "Kuala Lumpur",
       "region": "Asia",
       "population": 32365999,
@@ -219,6 +246,7 @@
     {
       "name": "Mexico",
       "code": "MX",
+      "dial_code": "+52",
       "capital": "Mexico City",
       "region": "Americas",
       "population": 128932753,
@@ -227,6 +255,7 @@
     {
       "name": "Netherlands",
       "code": "NL",
+      "dial_code": "+31",
       "capital": "Amsterdam",
       "region": "Europe",
       "population": 17134872,
@@ -235,6 +264,7 @@
     {
       "name": "New Zealand",
       "code": "NZ",
+      "dial_code": "+64",
       "capital": "Wellington",
       "region": "Oceania",
       "population": 4822233,
@@ -243,6 +273,7 @@
     {
       "name": "Nigeria",
       "code": "NG",
+      "dial_code": "+234",
       "capital": "Abuja",
       "region": "Africa",
       "population": 206139589,
@@ -251,6 +282,7 @@
     {
       "name": "Norway",
       "code": "NO",
+      "dial_code": "+47",
       "capital": "Oslo",
       "region": "Europe",
       "population": 5421241,
@@ -259,6 +291,7 @@
     {
       "name": "Pakistan",
       "code": "PK",
+      "dial_code": "+92",
       "capital": "Islamabad",
       "region": "Asia",
       "population": 220892340,
@@ -267,6 +300,7 @@
     {
       "name": "Philippines",
       "code": "PH",
+      "dial_code": "+63",
       "capital": "Manila",
       "region": "Asia",
       "population": 109581078,
@@ -275,6 +309,7 @@
     {
       "name": "Poland",
       "code": "PL",
+      "dial_code": "+48",
       "capital": "Warsaw",
       "region": "Europe",
       "population": 37846611,
@@ -283,6 +318,7 @@
     {
       "name": "Portugal",
       "code": "PT",
+      "dial_code": "+351",
       "capital": "Lisbon",
       "region": "Europe",
       "population": 10196709,
@@ -291,6 +327,7 @@
     {
       "name": "Russia",
       "code": "RU",
+      "dial_code": "+7",
       "capital": "Moscow",
       "region": "Europe",
       "population": 145934462,
@@ -299,6 +336,7 @@
     {
       "name": "Saudi Arabia",
       "code": "SA",
+      "dial_code": "+966",
       "capital": "Riyadh",
       "region": "Asia",
       "population": 34813871,
@@ -307,6 +345,7 @@
     {
       "name": "Singapore",
       "code": "SG",
+      "dial_code": "+65",
       "capital": "Singapore",
       "region": "Asia",
       "population": 5850342,
@@ -315,6 +354,7 @@
     {
       "name": "South Africa",
       "code": "ZA",
+      "dial_code": "+27",
       "capital": "Pretoria",
       "region": "Africa",
       "population": 59308690,
@@ -323,6 +363,7 @@
     {
       "name": "South Korea",
       "code": "KR",
+      "dial_code": "+82",
       "capital": "Seoul",
       "region": "Asia",
       "population": 51269185,
@@ -331,6 +372,7 @@
     {
       "name": "Spain",
       "code": "ES",
+      "dial_code": "+34",
       "capital": "Madrid",
       "region": "Europe",
       "population": 46754778,
@@ -339,6 +381,7 @@
     {
       "name": "Sweden",
       "code": "SE",
+      "dial_code": "+46",
       "capital": "Stockholm",
       "region": "Europe",
       "population": 10099265,
@@ -347,6 +390,7 @@
     {
       "name": "Switzerland",
       "code": "CH",
+      "dial_code": "+41",
       "capital": "Bern",
       "region": "Europe",
       "population": 8654622,
@@ -355,6 +399,7 @@
     {
       "name": "Thailand",
       "code": "TH",
+      "dial_code": "+66",
       "capital": "Bangkok",
       "region": "Asia",
       "population": 69799978,
@@ -363,6 +408,7 @@
     {
       "name": "Turkey",
       "code": "TR",
+      "dial_code": "+90",
       "capital": "Ankara",
       "region": "Asia",
       "population": 84339067,
@@ -371,6 +417,7 @@
     {
       "name": "Ukraine",
       "code": "UA",
+      "dial_code": "+380",
       "capital": "Kyiv",
       "region": "Europe",
       "population": 43733762,
@@ -379,6 +426,7 @@
     {
       "name": "United Arab Emirates",
       "code": "AE",
+      "dial_code": "+971",
       "capital": "Abu Dhabi",
       "region": "Asia",
       "population": 9890402,
@@ -387,6 +435,7 @@
     {
       "name": "United Kingdom",
       "code": "GB",
+      "dial_code": "+44",
       "capital": "London",
       "region": "Europe",
       "population": 67886011,
@@ -395,6 +444,7 @@
     {
       "name": "United States",
       "code": "US",
+      "dial_code": "+1",
       "capital": "Washington, D.C.",
       "region": "Americas",
       "population": 331002651,
@@ -403,6 +453,7 @@
     {
       "name": "Vietnam",
       "code": "VN",
+      "dial_code": "+84",
       "capital": "Hanoi",
       "region": "Asia",
       "population": 97338579,

@@ -41,6 +41,48 @@ Input Form Spec:
 - All database operation should be done under `./server/repositories` folder.
 - All logic related to data query should be done under `./server/services` folder.
 
+# Repository
+- Must contains these methods as a base, in this example `Category` as the resource:
+```ts
+findByOrganizationIdAndId(organizationId: number, id:number)
+findBy(field: string)
+query(organizationId: number, query: CategoryQuery)
+countQuery(organizationId: number, query: CategoryQuery)
+create(organizationId: number, data: CategoryData)
+update(organizationId: number, data: CategoryData)
+softDelete(organizationId: number, id: number)
+```
+- Here how's you should define the resource query data, it starts with the name of the resource and then follow by `Query`, in this example how we define `CategoryQuery`:
+```ts
+export type CategorySearchable = {
+    name?: string,
+}
+
+export type CategoryQuery = {
+    search?: CategorySearchable,
+    limit: number,
+    offset: number
+}
+```
+if the filterable exist we define the `CategoryFilterable` type and define what fields can be filtered just the the `Searchable`:
+```ts
+export type CategorySearchable = {
+  name?: string,
+}
+
+export type CategoryFilterable = {
+  name?: string
+}
+
+export type CategoryQuery = {
+    search?: CategorySearchable,
+    filter?: CategoryFilterable,
+    limit: number,
+    offset: number
+}
+```
+Then the method `query()` must follow the `ResourceQuery` spec. the query builder must follow what's the search, filter, limit and the offet.
+
 # Querying Style
 Should use drizzle-orm prefer relational query style for simple query instead of sql like query, example:
 ```ts
@@ -111,13 +153,13 @@ The resource is the terms for list, create, edit pages, these pages are meant to
   - Create page:
     Only create this page when resource full type otherwise don't create it. Inside the page should be use same layout as list page just inside the card is now the form instead of table. The validation schema should be placed on `server/schemas/{resource_name}.ts`
 
-    At the bottom has 3 button, `Simpan`, `Simpan & buat baru`, `Kembali`
-    - Simpan:
-      Save data, go to list page, show success notification
-    - Simpan & buat baru:
-        Save data, show success notification and clear the form
+    At the bottom has 3 button aligned to the right, in this order from left to right: `Kembali`, `Simpan & buat baru`, `Simpan`
     - Kembali:
         Go back to list page
+    - Simpan & buat baru:
+        Save data, show success notification and clear the form
+    - Simpan:
+      Save data, go to list page, show success notification
 
   - Edit page:
     it's quite same thing as create page just the form data already been populated

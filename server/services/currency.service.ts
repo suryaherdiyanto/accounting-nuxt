@@ -13,7 +13,11 @@ const seed = async (data: CreateCurrency[] = initialCurrencies): Promise<number>
     return missing.length
 }
 
+// Null when the currency is unknown
+const getById = async (id: number) => await currencyRepo.findById(id)
+
 export default {
     initialCurrencies,
-    seed
+    seed,
+    getById
 }

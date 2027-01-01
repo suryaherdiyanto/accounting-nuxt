@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1d86068f-131b-4e55-a562-62efd03efb04",
+  "prevIds": [
+    "a79315c5-36a7-4ef9-a8d5-31e1a19e602f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "countries",
+        "dial_code"
+      ],
+      "writes": [
+        "s|col|public.countries.dial_code",
+        "n|col|public.countries.dial_code",
+        "e|col|public.countries.dial_code"
+      ],
+      "reads": [
+        "n|tbl|public.countries",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "countries",
+        "name": "dial_code",
+        "type": "varchar(10)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

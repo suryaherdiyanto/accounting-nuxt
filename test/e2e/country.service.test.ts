@@ -29,6 +29,37 @@ describe("Country Service", () => {
         await pool.end()
     })
 
+    describe("getDialCodes", () => {
+        it("should list each dial code once, leaving out the empty ones", async () => {
+            await db.insert(countries).values([
+                { name: "United States", codeIso: "US", dialCode: "+1" },
+                { name: "Indonesia", codeIso: "ID", dialCode: "+62" },
+                { name: "Canada", codeIso: "CA", dialCode: "+1" },
+                { name: "Unknown", codeIso: "XX", dialCode: "" },
+            ])
+
+            expect(await countryService.getDialCodes()).toEqual([
+                { dialCode: "+1", name: "Canada, United States" },
+                { dialCode: "+62", name: "Indonesia" },
+            ])
+        })
+        it("should be empty when there are no countries", async () => {
+            expect(await countryService.getDialCodes()).toEqual([])
+        })
+    })
+
+    describe("getDialCode", () => {
+        it("should return the dial code of the country", async () => {
+            await countryService.seed()
+            const country = await db.query.countries.findFirst({ where: { codeIso: "ID" } })
+
+            expect(await countryService.getDialCode(country!.id)).toBe("+62")
+        })
+        it("should be empty when the country does not exist", async () => {
+            expect(await countryService.getDialCode(99999)).toBe("")
+        })
+    })
+
     describe("seed", () => {
         it("should insert every country from the json source", async () => {
             expect(await countryService.seed()).toBe(initialCountries.length)
@@ -36,6 +67,7 @@ describe("Country Service", () => {
             const result = await db.query.countries.findFirst({ where: { codeIso: "ID" } })
 
             expect(result?.name).toBe("Indonesia")
+            expect(result?.dialCode).toBe("+62")
             expect(await db.$count(countries)).toBe(initialCountries.length)
         })
         it("should not insert duplicates when run again", async () => {
@@ -50,8 +82,19 @@ describe("Country Service", () => {
             expect(await countryService.seed()).toBe(initialCountries.length - 2)
             expect(await db.$count(countries)).toBe(initialCountries.length)
         })
+        it("should fill in the empty dial codes and keep the others", async () => {
+            await db.insert(countries).values([
+                { name: "Indonesia", codeIso: "ID", dialCode: "" },
+                { name: "Japan", codeIso: "JP", dialCode: "+0" },
+            ])
+
+            expect(await countryService.seed()).toBe(initialCountries.length - 1)
+            expect((await db.query.countries.findFirst({ where: { codeIso: "ID" } }))?.dialCode).toBe("+62")
+            expect((await db.query.countries.findFirst({ where: { codeIso: "JP" } }))?.dialCode).toBe("+0")
+            expect(await db.$count(countries)).toBe(initialCountries.length)
+        })
         it("should insert nothing when one of the rows is invalid", async () => {
-            const data = [{ name: "Indonesia", codeIso: "ID" }, { name: "Invalid", codeIso: "TOOLONG" }]
+            const data = [{ name: "Indonesia", codeIso: "ID", dialCode: "+62" }, { name: "Invalid", codeIso: "TOOLONG", dialCode: "+1" }]
 
             await expect(countryService.seed(data)).rejects.toThrow()
             expect(await db.$count(countries)).toBe(0)

@@ -27,7 +27,7 @@ describe("Organization Service", () => {
         await migrate(drizzle({ client: pool }), { migrationsFolder: './server/database/migrations', migrationsTable: '__drizzle_migrations'})
         await db.insert(users).values([{ email: "owner@example.com" }, { email: "member@example.com" }, { email: "outsider@example.com" }])
         await db.insert(businessSectors).values({ name: "Retail" })
-        await db.insert(countries).values({ name: "Indonesia", codeIso: "ID" })
+        await db.insert(countries).values({ name: "Indonesia", codeIso: "ID", dialCode: "+62" })
         await db.insert(currencies).values({ name: "Rupiah", code: "IDR", symbol: "Rp" })
         await db.insert(timezones).values({ name: "Asia/Jakarta", utcOffset: 7 })
     })

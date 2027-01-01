@@ -9,6 +9,7 @@
     "cancel": "Cancel",
     "back": "Back",
     "save": "Save",
+    "saveAndNew": "Save & create new",
     "saving": "Saving...",
     "deleting": "Deleting...",
     "loading": "Loading...",
@@ -84,6 +85,9 @@
     "next": "Next",
     "summary": "Showing {from}–{to} of {total} records"
   },
+  "phone": {
+    "dialCode": "Country dial code"
+  },
   "select": {
     "empty": "No results found"
   },
@@ -109,6 +113,26 @@
     "submit": "Log In with Email",
     "or": "or",
     "google": "Continue with Google"
+  },
+  "vendor": {
+    "title": "Vendors",
+    "create": "Add Vendor",
+    "edit": "Edit Vendor",
+    "detail": "Vendor Details",
+    "delete": "Delete Vendor",
+    "deleteConfirm": "Are you sure you want to delete the vendor {name}?",
+    "searchPlaceholder": "Search vendors...",
+    "name": "Vendor Name",
+    "namePlaceholder": "Example: Acme Supplies",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Example: 21 1234567",
+    "email": "Email",
+    "emailPlaceholder": "Example: info{'@'}vendor.com",
+    "address": "Address",
+    "addressPlaceholder": "Full address of the vendor",
+    "created": "Vendor added",
+    "updated": "Vendor updated",
+    "deleted": "Vendor deleted"
   },
   "coa": {
     "title": "Chart of Accounts",
@@ -139,6 +163,42 @@
     "updated": "Account updated",
     "deleted": "Account deleted"
   },
+  "product": {
+    "title": "Products",
+    "create": "Add Product",
+    "edit": "Edit Product",
+    "detail": "Product Details",
+    "delete": "Delete Product",
+    "deleteConfirm": "Are you sure you want to delete the product {name}?",
+    "data": "Product Details",
+    "searchPlaceholder": "Search name or SKU...",
+    "name": "Product Name",
+    "namePlaceholder": "Example: Arabica Coffee 250 g",
+    "sku": "SKU",
+    "skuPlaceholder": "Example: COFFEE-250",
+    "type": "Product Type",
+    "typePlaceholder": "Select a product type",
+    "types": {
+      "physical": "Physical",
+      "digital": "Digital",
+      "service": "Service"
+    },
+    "costPrice": "Cost Price",
+    "sellingPrice": "Selling Price",
+    "pricePlaceholder": "Example: 50.000",
+    "includeTax": "Prices include tax",
+    "tax": "Tax",
+    "taxIncluded": "Included",
+    "taxExcluded": "Not included",
+    "descriptionPlaceholder": "Describe this product",
+    "image": "Image",
+    "imageUploading": "Wait until the image has been uploaded",
+    "createdAt": "Created",
+    "updatedAt": "Updated",
+    "created": "Product added",
+    "updated": "Product updated",
+    "deleted": "Product deleted"
+  },
   "category": {
     "title": "Categories",
     "create": "Add Category",
@@ -156,6 +216,27 @@
     "created": "Category added",
     "updated": "Category updated",
     "deleted": "Category deleted"
+  },
+  "customer": {
+    "title": "Customers",
+    "create": "Add Customer",
+    "edit": "Edit Customer",
+    "detail": "Customer Details",
+    "delete": "Delete Customer",
+    "deleteConfirm": "Are you sure you want to delete the customer {name}?",
+    "data": "Customer Details",
+    "searchPlaceholder": "Search name, phone or email...",
+    "name": "Customer Name",
+    "namePlaceholder": "Example: John Smith",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Example: 812 3456 7890",
+    "email": "Email",
+    "emailPlaceholder": "Example: john{'@'}company.com",
+    "address": "Address",
+    "addressPlaceholder": "Example: 1 Main Street, Jakarta",
+    "created": "Customer added",
+    "updated": "Customer updated",
+    "deleted": "Customer deleted"
   },
   "organization": {
     "title": "Organizations",
@@ -188,7 +269,7 @@
     "email": "Email",
     "emailPlaceholder": "Example: info{'@'}company.com",
     "phone": "Phone Number",
-    "phonePlaceholder": "Example: +62 21 1234567",
+    "phonePlaceholder": "Example: 21 1234567",
     "descriptionPlaceholder": "Describe your organization",
     "created": "Organization created",
     "updated": "Organization updated",
@@ -220,6 +301,24 @@
       "emailInvalid": "Enter a valid email address",
       "unregistered": "This email is not registered"
     },
+    "vendor": {
+      "notFound": "Vendor not found",
+      "name": {
+        "required": "Vendor name is required",
+        "max": "Vendor name can be at most {max} characters"
+      },
+      "phone": {
+        "required": "Phone number is required",
+        "max": "Phone number can be at most {max} characters"
+      },
+      "email": {
+        "invalid": "Enter a valid email address",
+        "max": "Email can be at most {max} characters"
+      },
+      "address": {
+        "invalid": "Address is not valid"
+      }
+    },
     "coa": {
       "notFound": "Account not found",
       "code": {
@@ -234,6 +333,46 @@
       "accountType": {
         "required": "Select an account type",
         "invalid": "Account type is not valid"
+      }
+    },
+    "product": {
+      "notFound": "Product not found",
+      "name": {
+        "required": "Product name is required",
+        "max": "Product name can be at most {max} characters"
+      },
+      "sku": {
+        "invalid": "SKU is not valid",
+        "max": "SKU can be at most {max} characters",
+        "used": "This SKU is already in use"
+      },
+      "product_type": {
+        "required": "Select a product type",
+        "invalid": "Product type is not valid"
+      },
+      "cost_price": {
+        "required": "Cost price is required",
+        "invalid": "Cost price is not valid",
+        "min": "Cost price can't be negative",
+        "max": "Cost price is too large",
+        "decimals": "Cost price can have at most 2 decimals"
+      },
+      "selling_price": {
+        "required": "Selling price is required",
+        "invalid": "Selling price is not valid",
+        "min": "Selling price can't be negative",
+        "max": "Selling price is too large",
+        "decimals": "Selling price can have at most 2 decimals"
+      },
+      "include_tax": {
+        "invalid": "Tax option is not valid"
+      },
+      "description": {
+        "invalid": "Description is not valid"
+      },
+      "file_id": {
+        "notFound": "Image not found, please upload it again",
+        "notImage": "The file must be an image"
       }
     },
     "category": {
@@ -253,6 +392,25 @@
       "description": {
         "invalid": "Description is not valid",
         "max": "Description can be at most {max} characters"
+      }
+    },
+    "customer": {
+      "notFound": "Customer not found",
+      "name": {
+        "required": "Customer name is required",
+        "max": "Customer name can be at most {max} characters"
+      },
+      "phone": {
+        "required": "Phone number is required",
+        "max": "Phone number can be at most {max} characters"
+      },
+      "email": {
+        "invalid": "Email is not valid",
+        "max": "Email can be at most {max} characters",
+        "format": "Enter a valid email address"
+      },
+      "address": {
+        "invalid": "Address is not valid"
       }
     },
     "file": {

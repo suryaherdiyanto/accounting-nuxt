@@ -9,7 +9,7 @@ export const products = pgTable("products", {
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),
     productType: productType("product_type").notNull(),
-    costPrice: numeric("cost_price", { mode: "number", precision: 12, scale: 2 }).notNull(),
+    costPrice: numeric("cost_price", { mode: "number", precision: 12, scale: 2 }),
     costPriceIso: bigint("cost_price_iso", { mode: "number" }),
     sellingPrice: numeric("selling_price", { mode: "number", precision: 12, scale: 2 }).notNull(),
     sellingPriceIso: bigint("selling_price_iso", { mode: "number" }).notNull(),
