@@ -46,7 +46,7 @@ const upload = async (organizationId: number, { open, ...input }: UploadPart): P
 		if (size === 0) throw new ValidationError({ file: "errors.file.empty" })
 
 		const file = await fileManagerRepo.create(organizationId, {
-			filename,
+			filename: storedName,
 			extension,
 			size,
 			path: `${dir}/${storedName}`,
