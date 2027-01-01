@@ -260,7 +260,7 @@
     "currencyPlaceholder": "Select a currency",
     "timezone": "Time Zone",
     "timezonePlaceholder": "Select a time zone",
-    "fiscalDate": "Fiscal Start Date",
+    "fiscalDate": "Date & month end of the fiscal year",
     "fiscalMonth": "Fiscal Start Month",
     "datePlaceholder": "Select a date",
     "monthPlaceholder": "Select a month",

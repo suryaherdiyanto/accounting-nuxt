@@ -47,7 +47,7 @@ const dialCode = computed(() => props.options.countries.find(country => country.
             <AppSelect v-model="model.currencyId" :label="$t('organization.currency')" :placeholder="$t('organization.currencyPlaceholder')" :options="options.currencies" filterable is-required :error-message="errors?.currencyId" />
             <AppSelect v-model="model.timezoneId" :label="$t('organization.timezone')" :placeholder="$t('organization.timezonePlaceholder')" :options="options.timezones" filterable is-required :error-message="errors?.timezoneId" />
             <AppSelect v-model="model.fiscalDate" :label="$t('organization.fiscalDate')" :placeholder="$t('organization.datePlaceholder')" :options="dateOptions" is-required :error-message="errors?.fiscalDate" />
-            <AppSelect v-model="model.fiscalMonth" :label="$t('organization.fiscalMonth')" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" is-required :error-message="errors?.fiscalMonth" />
+            <AppSelect v-model="model.fiscalMonth" label="&nbsp" :placeholder="$t('organization.monthPlaceholder')" :options="monthOptions" :error-message="errors?.fiscalMonth" />
             <AppTextInput v-model="model.email" type="email" :label="$t('organization.email')" :placeholder="$t('organization.emailPlaceholder')" maxlength="255" :error-message="errors?.email" />
             <AppPhoneInput v-model="model.phone" :label="$t('organization.phone')" :placeholder="$t('organization.phonePlaceholder')" :default-dial-code="dialCode" :error-message="errors?.phone" />
         </div>
