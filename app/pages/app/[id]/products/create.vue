@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProductFormData } from '~/components/forms/ProductForm.vue'
+import type { ProductFormData } from '~/types/product'
 
 const { t } = useI18n()
 const getErrorMessage = useErrorMessage()
@@ -16,10 +16,10 @@ const listPath = appPath('/products')
 const emptyForm = (): ProductFormData => ({
     name: '',
     sku: '',
-    product_type: '',
-    cost_price: null,
-    selling_price: null,
-    include_tax: false,
+    productType: '',
+    costPrice: null,
+    sellingPrice: null,
+    includeTax: false,
     description: '',
     file: null,
 })

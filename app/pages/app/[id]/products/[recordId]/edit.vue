@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProductFormData } from '~/components/forms/ProductForm.vue'
+import type { ProductFormData } from '~/types/product'
 
 const { t } = useI18n()
 const getErrorMessage = useErrorMessage()
@@ -27,14 +27,14 @@ if (!product.value) {
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.product.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { name, sku, product_type, cost_price, selling_price, include_tax, description, file } = product.value
+const { name, sku, productType, costPrice, sellingPrice, includeTax, description, file } = product.value
 const form = ref<ProductFormData>({
     name,
     sku: sku ?? '',
-    product_type,
-    cost_price,
-    selling_price,
-    include_tax: include_tax ?? false,
+    productType,
+    costPrice,
+    sellingPrice,
+    includeTax: includeTax ?? false,
     description: description ?? '',
     file,
 })

@@ -1,19 +1,7 @@
 <script setup lang="ts">
 import { IMAGE_ACCEPT, type UploadedFile } from '#shared/upload'
-import type { ProductType } from '#shared/types/product'
 import { isPhysicalProduct, productTypes } from '#shared/types/product'
-
-export type ProductFormData = {
-    name: string
-    sku: string
-    product_type: ProductType | ''
-    cost_price: number | null
-    selling_price: number | null
-    include_tax: boolean
-    description: string
-    // The uploaded image
-    file: Pick<UploadedFile, 'id' | 'filename'> | null
-}
+import type { ProductFormData } from '~/types/product'
 
 defineProps<{
     id: string
@@ -58,15 +46,15 @@ function submit() {
     <form :id="id" novalidate @submit.prevent="submit">
         <AppTextInput v-model="model.name" :label="$t('product.name')" :placeholder="$t('product.namePlaceholder')" maxlength="255" is-required :error-message="errors?.name" />
 
-        <AppTextInput v-if="isPhysicalProduct(model.product_type)" v-model="model.sku" :label="$t('product.sku')" :placeholder="$t('product.skuPlaceholder')" maxlength="100" :error-message="errors?.sku" />
-        <AppSelect v-model="model.product_type" :label="$t('product.type')" :placeholder="$t('product.typePlaceholder')" :options="typeOptions" is-required :error-message="errors?.product_type" />
-        <AppMoneyInput v-if="isPhysicalProduct(model.product_type)" v-model="model.cost_price" :label="$t('product.costPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.cost_price">
+        <AppTextInput v-if="isPhysicalProduct(model.productType)" v-model="model.sku" :label="$t('product.sku')" :placeholder="$t('product.skuPlaceholder')" maxlength="100" :error-message="errors?.sku" />
+        <AppSelect v-model="model.productType" :label="$t('product.type')" :placeholder="$t('product.typePlaceholder')" :options="typeOptions" is-required :error-message="errors?.productType" />
+        <AppMoneyInput v-if="isPhysicalProduct(model.productType)" v-model="model.costPrice" :label="$t('product.costPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.costPrice">
             <template #prefix>Rp</template>
         </AppMoneyInput>
-        <AppMoneyInput v-model="model.selling_price" :label="$t('product.sellingPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.selling_price">
+        <AppMoneyInput v-model="model.sellingPrice" :label="$t('product.sellingPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.sellingPrice">
             <template #prefix>Rp</template>
         </AppMoneyInput>
-        <AppCheckbox v-model="model.include_tax" :label="$t('product.includeTax')" :error-message="errors?.include_tax" />
+        <AppCheckbox v-model="model.includeTax" :label="$t('product.includeTax')" :error-message="errors?.includeTax" />
         <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('product.descriptionPlaceholder')" :error-message="errors?.description" />
 
         <AppFileUpload v-model="files" :label="$t('product.image')" :accept="IMAGE_ACCEPT" auto-upload :error-message="errors?.file_id" @uploaded="onUploaded" />
