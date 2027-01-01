@@ -147,8 +147,8 @@ describe('organization routes', () => {
 
     const { owned, joined } = await (await send(member, 'GET', '/api/organizations')).json()
     expect(owned).toEqual([])
-    // no internal ids
-    expect(joined).toEqual([{ id: first, name: 'Toko Satu', description: null, email: null, phone: null }])
+    // every id is obfuscated, the internal ones are numbers
+    expect(joined).toEqual([{ id: first, name: 'Toko Satu', description: null, email: null, phone: null, userId: expect.any(String) }])
   })
 
   it.each([

@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { reactive } from 'vue'
-import ProductForm, { type ProductFormData } from '~/components/forms/ProductForm.vue'
+import ProductForm from '~/components/forms/ProductForm.vue'
+import type { ProductFormData } from '~/types/product'
 
 // Stands in for the files API, the test decides how each request ends
 class FakeXhr {
@@ -26,7 +27,7 @@ class FakeXhr {
 }
 
 const mount = async (data: Partial<ProductFormData> = {}) => {
-	const model = reactive<ProductFormData>({ name: 'Kopi', sku: '', product_type: '', cost_price: null, selling_price: null, include_tax: false, description: '', file: null, ...data })
+	const model = reactive<ProductFormData>({ name: 'Kopi', sku: '', productType: '', costPrice: null, sellingPrice: null, includeTax: false, description: '', file: null, ...data })
 	const wrapper = await mountSuspended(ProductForm, { props: { id: 'form', modelValue: model } })
 	const drop = async (name: string, type = 'image/png') => {
 		await wrapper.find('[data-dropzone]').trigger('drop', { dataTransfer: { files: [new File(['x'], name, { type, lastModified: 1 })] } })
@@ -64,11 +65,11 @@ describe('ProductForm', () => {
 		expect(wrapper.text()).toContain('SKU sudah digunakan')
 		expect(wrapper.text()).toContain('Berkas harus berupa gambar')
 		await wrapper.find('select').setValue('service')
-		expect(model.product_type).toBe('service')
+		expect(model.productType).toBe('service')
 	})
 
 	it('only asks the SKU and cost price of a physical product', async () => {
-		const { model, wrapper } = await mount({ sku: 'KP-1', cost_price: 5000 })
+		const { model, wrapper } = await mount({ sku: 'KP-1', costPrice: 5000 })
 
 		for (const type of ['digital', 'service']) {
 			await wrapper.find('select').setValue(type)
@@ -81,7 +82,7 @@ describe('ProductForm', () => {
 		expect(wrapper.text()).toContain('SKU')
 		expect(wrapper.text()).toContain('Harga Modal')
 		expect(wrapper.findAll('input[inputmode="numeric"]').map(valueOf)).toEqual(['5.000', ''])
-		expect(model).toMatchObject({ sku: 'KP-1', cost_price: 5000 })
+		expect(model).toMatchObject({ sku: 'KP-1', costPrice: 5000 })
 	})
 
 	describe('prices', () => {
@@ -90,29 +91,29 @@ describe('ProductForm', () => {
 
 			await prices[0]!.setValue('15000')
 			expect(valueOf(prices[0]!)).toBe('15.000')
-			expect(model.cost_price).toBe(15000)
+			expect(model.costPrice).toBe(15000)
 		})
 
 		it('keep the decimals of a saved price until it is edited', async () => {
-			const { model, prices } = await mount({ cost_price: 1019.99, selling_price: 2500.5 })
+			const { model, prices } = await mount({ costPrice: 1019.99, sellingPrice: 2500.5 })
 
 			expect(prices.map(valueOf)).toEqual(['1.019,99', '2.500,5'])
-			expect(model).toMatchObject({ cost_price: 1019.99, selling_price: 2500.5 })
+			expect(model).toMatchObject({ costPrice: 1019.99, sellingPrice: 2500.5 })
 
 			// A digit added at the end, not 101999x
 			await prices[0]!.setValue('1.019,995')
-			expect(model.cost_price).toBe(1019)
+			expect(model.costPrice).toBe(1019)
 			expect(valueOf(prices[0]!)).toBe('1.019')
 			// Only the separator deleted
 			await prices[1]!.setValue('2.5005')
-			expect(model.selling_price).toBe(2500)
+			expect(model.sellingPrice).toBe(2500)
 		})
 
 		it('can replace a price with decimals', async () => {
-			const { model, prices } = await mount({ cost_price: 19.99 })
+			const { model, prices } = await mount({ costPrice: 19.99 })
 
 			await prices[0]!.setValue('30000')
-			expect(model.cost_price).toBe(30000)
+			expect(model.costPrice).toBe(30000)
 		})
 	})
 
