@@ -9,11 +9,12 @@ useHead({ title: () => `${config.public.appName} - ${t('organization.edit')}` })
 const toast = useToast()
 const { $csrfFetch } = useNuxtApp()
 const { organization: current } = useOrganization()
+const { user } = useUserSession()
 const id = String((useRoute().params as { id: string }).id)
 
 type OrganizationDetail = Omit<OrganizationFormData, 'description' | 'email' | 'phone'>
     & Record<'description' | 'email' | 'phone', string | null>
-    & { id: string, userId: string, is_owner: boolean, country: object | null, currency: object | null }
+    & { id: string, userId: string, country: object | null, currency: object | null }
 
 const [{ data: organization, error }, { data: options }] = await Promise.all([
     useFetch<OrganizationDetail>(`/api/organizations/${id}`),
@@ -23,12 +24,12 @@ const [{ data: organization, error }, { data: options }] = await Promise.all([
 ])
 
 // Members can open the organization, but only its owner can edit it
-if (!organization.value?.is_owner) {
+if (!organization.value || organization.value.userId !== user.value?.id) {
     const statusCode = error.value?.statusCode ?? 404
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.organization.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { id: _id, userId: _userId, is_owner: _isOwner, country: _country, currency: _currency, ...detail } = organization.value
+const { id: _id, userId: _userId, country: _country, currency: _currency, ...detail } = organization.value
 const form = ref<OrganizationFormData>({
     ...detail,
     description: detail.description ?? '',

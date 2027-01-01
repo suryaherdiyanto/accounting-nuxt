@@ -193,8 +193,7 @@ describe('organization routes', () => {
 
   it('lets only the owner edit and delete an organization', async () => {
     const url = `/api/organizations/${first}`
-    const { id, userId, is_owner, country, currency, ...detail } = await (await send(owner, 'GET', url)).json()
-    expect(is_owner).toBe(true)
+    const { id, userId, country, currency, ...detail } = await (await send(owner, 'GET', url)).json()
     expect(country).toMatchObject({ dialCode: '+62' })
     expect(currency).toMatchObject({ code: 'IDR', symbol: 'Rp' })
     expect(detail).toMatchObject({ fiscalDate: 1, fiscalMonth: 1 })
