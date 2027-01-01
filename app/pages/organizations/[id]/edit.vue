@@ -11,9 +11,9 @@ const { $csrfFetch } = useNuxtApp()
 const { organization: current } = useOrganization()
 const id = String((useRoute().params as { id: string }).id)
 
-type OrganizationDetail = Record<Exclude<keyof OrganizationFormData, 'description' | 'email' | 'phone'>, string>
+type OrganizationDetail = Omit<OrganizationFormData, 'description' | 'email' | 'phone'>
     & Record<'description' | 'email' | 'phone', string | null>
-    & { id: string, is_owner: boolean, dialCode: string, currency: { code: string, symbol: string } | null }
+    & { id: string, userId: string, is_owner: boolean, country: object | null, currency: object | null }
 
 const [{ data: organization, error }, { data: options }] = await Promise.all([
     useFetch<OrganizationDetail>(`/api/organizations/${id}`),
@@ -28,7 +28,7 @@ if (!organization.value?.is_owner) {
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.organization.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { id: _id, is_owner: _isOwner, dialCode: _dialCode, currency: _currency, ...detail } = organization.value
+const { id: _id, userId: _userId, is_owner: _isOwner, country: _country, currency: _currency, ...detail } = organization.value
 const form = ref<OrganizationFormData>({
     ...detail,
     description: detail.description ?? '',
