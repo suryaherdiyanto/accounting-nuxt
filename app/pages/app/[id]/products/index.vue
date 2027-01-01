@@ -122,9 +122,9 @@ async function remove() {
                 @search="setSearch"
             >
                 <template #cell-sku="{ row }">{{ row.sku || '-' }}</template>
-                <template #cell-product_type="{ row }">{{ $t(`product.types.${row.product_type}`) }}</template>
-                <template #cell-cost_price="{ row }">{{ row.cost_price === null ? '-' : formatRupiah(row.cost_price, 2) }}</template>
-                <template #cell-selling_price="{ row }">{{ formatRupiah(row.selling_price, 2) }}</template>
+                <template #cell-product_type="{ row }">{{ $t(`product.types.${row.productType}`) }}</template>
+                <template #cell-cost_price="{ row }">{{ row.costPrice === null ? '-' : formatMoney(row.costPrice, organization?.currency?.code, 2) }}</template>
+                <template #cell-selling_price="{ row }">{{ formatMoney(row.sellingPrice, organization?.currency?.code, 2) }}</template>
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
@@ -149,16 +149,16 @@ async function remove() {
             <dd class="col-span-2 text-default-800">{{ viewing.sku || '-' }}</dd>
 
             <dt class="text-default-500">{{ $t('product.type') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.product_type}`) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.productType}`) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.costPrice') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ viewing.cost_price === null ? '-' : formatRupiah(viewing.cost_price, 2) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ viewing.costPrice === null ? '-' : formatMoney(viewing.costPrice, organization?.currency?.code, 2) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.sellingPrice') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatRupiah(viewing.selling_price, 2) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatMoney(viewing.sellingPrice, organization?.currency?.code, 2) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.tax') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ viewing.include_tax ? $t('product.taxIncluded') : $t('product.taxExcluded') }}</dd>
+            <dd class="col-span-2 text-default-800">{{ viewing.includeTax ? $t('product.taxIncluded') : $t('product.taxExcluded') }}</dd>
 
             <dt class="text-default-500">{{ $t('common.description') }}</dt>
             <dd class="col-span-2 whitespace-pre-line break-words text-default-800">{{ viewing.description || '-' }}</dd>
@@ -167,10 +167,10 @@ async function remove() {
             <dd class="col-span-2 break-words text-default-800">{{ viewing.file?.filename ?? '-' }}</dd>
 
             <dt class="text-default-500">{{ $t('product.createdAt') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.created_at!, $i18n.locale) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.createdAt!, $i18n.locale) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.updatedAt') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updated_at!, $i18n.locale) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.updatedAt!, $i18n.locale) }}</dd>
         </dl>
 
         <template #footer>

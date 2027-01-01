@@ -125,7 +125,7 @@
     "name": "Nama Vendor",
     "namePlaceholder": "Contoh: PT Sumber Makmur",
     "phone": "Nomor Telepon",
-    "phonePlaceholder": "Contoh: 21 1234567",
+    "phonePlaceholder": "Contoh: 211234567",
     "email": "Email",
     "emailPlaceholder": "Contoh: info{'@'}vendor.com",
     "address": "Alamat",
@@ -229,7 +229,7 @@
     "name": "Nama Customer",
     "namePlaceholder": "Contoh: Budi Santoso",
     "phone": "Nomor Telepon",
-    "phonePlaceholder": "Contoh: 812 3456 7890",
+    "phonePlaceholder": "Contoh: 81234567890",
     "email": "Email",
     "emailPlaceholder": "Contoh: budi{'@'}perusahaan.com",
     "address": "Alamat",
@@ -260,16 +260,14 @@
     "currencyPlaceholder": "Pilih mata uang",
     "timezone": "Zona Waktu",
     "timezonePlaceholder": "Pilih zona waktu",
-    "fiscalMonthStart": "Bulan Awal Fiskal",
-    "fiscalYearStart": "Tahun Awal Fiskal",
-    "fiscalMonthEnd": "Bulan Akhir Fiskal",
-    "fiscalYearEnd": "Tahun Akhir Fiskal",
+    "fiscalDate": "Tanggal & bulan akhir tahun fiskal",
+    "fiscalMonth": "Bulan Akhir Fiskal",
+    "datePlaceholder": "Pilih tanggal",
     "monthPlaceholder": "Pilih bulan",
-    "yearPlaceholder": "Contoh: 2026",
     "email": "Email",
     "emailPlaceholder": "Contoh: info{'@'}perusahaan.com",
     "phone": "Nomor Telepon",
-    "phonePlaceholder": "Contoh: 21 1234567",
+    "phonePlaceholder": "Contoh: 211234567",
     "descriptionPlaceholder": "Jelaskan organisasi Anda",
     "created": "Organisasi berhasil dibuat",
     "updated": "Organisasi berhasil diperbarui",
@@ -460,23 +458,14 @@
         "required": "Zona waktu wajib dipilih",
         "notFound": "Zona waktu tidak ditemukan"
       },
-      "fiscalMonthStart": {
-        "required": "Bulan awal fiskal wajib dipilih",
-        "invalid": "Bulan awal fiskal tidak valid"
+      "fiscalDate": {
+        "required": "Tanggal akhir fiskal wajib dipilih",
+        "invalid": "Tanggal akhir fiskal tidak valid",
+        "notInMonth": "Tanggal tersebut tidak ada pada bulan yang dipilih"
       },
-      "fiscalYearStart": {
-        "required": "Tahun awal fiskal wajib diisi",
-        "invalid": "Tahun awal fiskal tidak valid"
-      },
-      "fiscalMonthEnd": {
+      "fiscalMonth": {
         "required": "Bulan akhir fiskal wajib dipilih",
-        "invalid": "Bulan akhir fiskal tidak valid",
-        "beforeStart": "Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal"
-      },
-      "fiscalYearEnd": {
-        "required": "Tahun akhir fiskal wajib diisi",
-        "invalid": "Tahun akhir fiskal tidak valid",
-        "beforeStart": "Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal"
+        "invalid": "Bulan akhir fiskal tidak valid"
       }
     }
   }

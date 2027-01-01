@@ -4,9 +4,10 @@ import organizationService from '../services/organization.service'
 import { requireUserId } from './auth'
 import { httpError, toHttpError } from './errors'
 import { decodeId } from './hashid'
+import { OrganizationWithRelations } from '../repositories/organization.repository'
 
 // The organization of the `[id]` in the URL, 404 unless the user owns it or is a member
-export const requireOrganization = async (event: H3Event): Promise<Organization> => {
+export const requireOrganization = async (event: H3Event): Promise<OrganizationWithRelations> => {
 	const userId = await requireUserId(event)
 	const id = decodeId(getRouterParam(event, 'id'))
 

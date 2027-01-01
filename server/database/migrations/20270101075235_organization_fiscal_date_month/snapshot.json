@@ -1,0 +1,169 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "b993adb4-0a0e-45ac-8fea-f19586751cef",
+  "prevIds": [
+    "20a48008-6254-423b-b252-baaff115a67a"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_date"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_date",
+        "n|col|public.organizations.fiscal_date",
+        "e|col|public.organizations.fiscal_date"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_month"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_month",
+        "n|col|public.organizations.fiscal_month",
+        "e|col|public.organizations.fiscal_month"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_year_end"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_year_end",
+        "n|col|public.organizations.fiscal_year_end",
+        "e|col|public.organizations.fiscal_year_end"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_month_end"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_month_end",
+        "n|col|public.organizations.fiscal_month_end",
+        "e|col|public.organizations.fiscal_month_end"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_month_start"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_month_start",
+        "n|col|public.organizations.fiscal_month_start",
+        "e|col|public.organizations.fiscal_month_start"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "organizations",
+        "fiscal_year_start"
+      ],
+      "writes": [
+        "s|col|public.organizations.fiscal_year_start",
+        "n|col|public.organizations.fiscal_year_start",
+        "e|col|public.organizations.fiscal_year_start"
+      ],
+      "reads": [
+        "n|tbl|public.organizations",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "organizations",
+        "name": "fiscal_date",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "organizations",
+        "name": "fiscal_month",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"organizations\",\"fiscal_year_end\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"organizations\",\"fiscal_month_end\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"organizations\",\"fiscal_month_start\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"organizations\",\"fiscal_year_start\"]"
+    }
+  ]
+}

@@ -55,10 +55,8 @@ const createOrganization = async (headers: Headers, name: string): Promise<strin
     countryId: options.countries[0].value,
     currencyId: options.currencies[0].value,
     timezoneId: options.timezones[0].value,
-    fiscalMonthStart: '1',
-    fiscalYearStart: 2026,
-    fiscalMonthEnd: '12',
-    fiscalYearEnd: 2026,
+    fiscalDate: '31',
+    fiscalMonth: '12',
   })
   expect(res.status).toBe(201)
   return (await res.json()).id
@@ -195,11 +193,10 @@ describe('organization routes', () => {
 
   it('lets only the owner edit and delete an organization', async () => {
     const url = `/api/organizations/${first}`
-    const { id, is_owner, dialCode, currency, ...detail } = await (await send(owner, 'GET', url)).json()
-    expect(is_owner).toBe(true)
-    expect(dialCode).toBe('+62')
-    expect(currency).toEqual({ code: 'IDR', symbol: 'Rp' })
-    expect(detail).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+    const { id, userId, country, currency, ...detail } = await (await send(owner, 'GET', url)).json()
+    expect(country).toMatchObject({ dialCode: '+62' })
+    expect(currency).toMatchObject({ code: 'IDR', symbol: 'Rp' })
+    expect(detail).toMatchObject({ fiscalDate: 31, fiscalMonth: 12 })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }
 
@@ -208,7 +205,13 @@ describe('organization routes', () => {
       expect((await send(headers, 'DELETE', url)).status).toBe(404)
       expect(await redirectOf(headers, `/organizations/${first}/edit`)).toBe(404)
     }
-    expect(await redirectOf(owner, `/organizations/${first}/edit`)).toBe(200)
+    // The form is filled with the saved values
+    const page = await fetch(`/organizations/${first}/edit`, { headers: owner })
+    expect(page.status).toBe(200)
+    const html = await page.text()
+    for (const value of [detail.sectorId, detail.timezoneId, detail.fiscalMonth]) {
+      expect(html).toMatch(new RegExp(`<option[^>]*value="${value}"[^>]* selected`))
+    }
 
     const updated = await send(owner, 'PUT', url, body)
     expect(updated.status).toBe(200)

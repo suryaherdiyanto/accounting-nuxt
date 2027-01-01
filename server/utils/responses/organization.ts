@@ -1,28 +1,30 @@
-import type { Currency, Organization } from '../../database/schema'
+import { OrganizationWithRelations } from '~~/server/repositories/organization.repository'
 import { encodeId } from '../hashid'
+import { Organization } from '~~/server/database/schema'
 
-// What the client gets: obfuscated id, without the owner and the other internal ids
-export const toOrganizationResponse = ({ id, name, description, email, phone }: Organization) => ({
+// What the client gets, with every id obfuscated
+export const toOrganizationResponse = ({ id, name, description, userId, email, phone, sectorId, countryId, currencyId, timezoneId, fiscalDate, fiscalMonth, country, currency }: OrganizationWithRelations) => ({
 	id: encodeId(id),
 	name,
 	description,
 	email,
 	phone,
+	userId: encodeId(userId),
+	sectorId: encodeId(sectorId),
+	countryId: encodeId(countryId),
+	currencyId: encodeId(currencyId),
+	timezoneId: encodeId(timezoneId),
+	fiscalDate,
+	fiscalMonth,
+	country: country ? { ...country, id: encodeId(country.id) } : null,
+	currency: currency ? { ...currency, id: encodeId(currency.id) } : null,
 })
 
-// Also what the edit form needs, `is_owner` tells whether the user may edit it.
-// `dialCode` is that of the country, the default of the phone inputs, and `currency` is the one of the organization
-export const toOrganizationDetailResponse = (organization: Organization, userId: number, { dialCode, currency }: { dialCode: string, currency: Pick<Currency, 'code' | 'symbol'> | null }) => ({
-	...toOrganizationResponse(organization),
-	sectorId: encodeId(organization.sectorId),
-	countryId: encodeId(organization.countryId),
-	currencyId: encodeId(organization.currencyId),
-	timezoneId: encodeId(organization.timezoneId),
-	fiscalMonthStart: organization.fiscalMonthStart,
-	fiscalYearStart: organization.fiscalYearStart,
-	fiscalMonthEnd: organization.fiscalMonthEnd,
-	fiscalYearEnd: organization.fiscalYearEnd,
-	is_owner: organization.userId === userId,
-	dialCode,
-	currency,
+export const toBaseOrganizationResponse = ({ id, name, description, userId, email, phone, countryId, currencyId }: Organization) => ({
+	id: encodeId(id),
+	name,
+	description,
+	email,
+	phone,
+	userId: encodeId(userId),
 })

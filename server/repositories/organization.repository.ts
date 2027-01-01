@@ -1,12 +1,21 @@
 import { and, asc, eq, getTableColumns, isNull, ne } from "drizzle-orm";
 import { db } from "../database";
-import { NewOrganization, Organization, organizations, usersOrganizations } from "../database/schema";
+import { Country, Currency, NewOrganization, Organization, organizations, usersOrganizations } from "../database/schema";
 
-const findById = async (id: number): Promise<Organization | null> => {
+export type OrganizationWithRelations = Organization & {
+    country: Country | null,
+    currency: Currency | null
+}
+
+const findById = async (id: number): Promise<OrganizationWithRelations | null> => {
     const result = await db.query.organizations.findFirst({
         where: {
             id: id,
             deletedAt: { isNull: true }
+        },
+        with: {
+            country: true,
+            currency: true
         }
     })
 

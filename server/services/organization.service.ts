@@ -2,7 +2,7 @@ import { Organization } from "../database/schema";
 import businessSectorRepo from "../repositories/business_sector.repository";
 import countryRepo from "../repositories/country.repository";
 import currencyRepo from "../repositories/currency.repository";
-import organizationRepo from "../repositories/organization.repository";
+import organizationRepo, { OrganizationWithRelations } from "../repositories/organization.repository";
 import timezoneRepo from "../repositories/timezone.repository";
 import { OrganizationInput, organizationSchema } from "../schemas/organization";
 import { NotFoundError, ValidationError } from "../utils/errors";
@@ -35,19 +35,11 @@ const assertReferencesExist = async (data: OrganizationInput) => {
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
 
-const toColumns = (data: OrganizationInput) => ({
-    ...data,
-    fiscalMonthStart: String(data.fiscalMonthStart),
-    fiscalYearStart: String(data.fiscalYearStart),
-    fiscalMonthEnd: String(data.fiscalMonthEnd),
-    fiscalYearEnd: String(data.fiscalYearEnd)
-})
-
 const create = async (userId: number, input: unknown): Promise<Organization> => {
     const data = parseInput(input)
     await assertReferencesExist(data)
 
-    const organization = await organizationRepo.create(userId, toColumns(data))
+    const organization = await organizationRepo.create(userId, data)
     if (!organization) throw new Error("Gagal menyimpan organisasi")
 
     return organization
@@ -60,7 +52,7 @@ const getByUserId = async (userId: number): Promise<{ owned: Organization[], joi
 }
 
 // Same error whether it doesn't exist or belongs to others, so ids can't be probed
-const findAccessible = async (userId: number, id: number): Promise<Organization> => {
+const findAccessible = async (userId: number, id: number): Promise<OrganizationWithRelations> => {
     const organization = await organizationRepo.findById(id)
 
     if (!organization || (organization.userId !== userId && !await organizationRepo.isMember(userId, id))) {
@@ -77,7 +69,7 @@ const update = async (userId: number, id: number, input: unknown): Promise<Organ
     if ((await organizationRepo.findById(id))?.userId !== userId) throw new NotFoundError("errors.organization.notFound")
     await assertReferencesExist(data)
 
-    const organization = await organizationRepo.update(userId, id, toColumns(data))
+    const organization = await organizationRepo.update(userId, id, data)
     if (!organization) throw new NotFoundError("errors.organization.notFound")
 
     return organization

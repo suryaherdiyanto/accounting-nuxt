@@ -125,7 +125,7 @@
     "name": "Vendor Name",
     "namePlaceholder": "Example: Acme Supplies",
     "phone": "Phone Number",
-    "phonePlaceholder": "Example: 21 1234567",
+    "phonePlaceholder": "Example: 211234567",
     "email": "Email",
     "emailPlaceholder": "Example: info{'@'}vendor.com",
     "address": "Address",
@@ -229,7 +229,7 @@
     "name": "Customer Name",
     "namePlaceholder": "Example: John Smith",
     "phone": "Phone Number",
-    "phonePlaceholder": "Example: 812 3456 7890",
+    "phonePlaceholder": "Example: 81234567890",
     "email": "Email",
     "emailPlaceholder": "Example: john{'@'}company.com",
     "address": "Address",
@@ -260,16 +260,14 @@
     "currencyPlaceholder": "Select a currency",
     "timezone": "Time Zone",
     "timezonePlaceholder": "Select a time zone",
-    "fiscalMonthStart": "Fiscal Start Month",
-    "fiscalYearStart": "Fiscal Start Year",
-    "fiscalMonthEnd": "Fiscal End Month",
-    "fiscalYearEnd": "Fiscal End Year",
+    "fiscalDate": "Date & month end of the fiscal year",
+    "fiscalMonth": "Fiscal End Month",
+    "datePlaceholder": "Select a date",
     "monthPlaceholder": "Select a month",
-    "yearPlaceholder": "Example: 2026",
     "email": "Email",
     "emailPlaceholder": "Example: info{'@'}company.com",
     "phone": "Phone Number",
-    "phonePlaceholder": "Example: 21 1234567",
+    "phonePlaceholder": "Example: 211234567",
     "descriptionPlaceholder": "Describe your organization",
     "created": "Organization created",
     "updated": "Organization updated",
@@ -460,23 +458,14 @@
         "required": "Select a time zone",
         "notFound": "Time zone not found"
       },
-      "fiscalMonthStart": {
-        "required": "Select a fiscal start month",
-        "invalid": "Fiscal start month is not valid"
+      "fiscalDate": {
+        "required": "Select a fiscal end date",
+        "invalid": "Fiscal end date is not valid",
+        "notInMonth": "That date does not exist in the selected month"
       },
-      "fiscalYearStart": {
-        "required": "Fiscal start year is required",
-        "invalid": "Fiscal start year is not valid"
-      },
-      "fiscalMonthEnd": {
+      "fiscalMonth": {
         "required": "Select a fiscal end month",
-        "invalid": "Fiscal end month is not valid",
-        "beforeStart": "The fiscal end month can't be before the start month"
-      },
-      "fiscalYearEnd": {
-        "required": "Fiscal end year is required",
-        "invalid": "Fiscal end year is not valid",
-        "beforeStart": "The fiscal end year can't be before the start year"
+        "invalid": "Fiscal end month is not valid"
       }
     }
   }

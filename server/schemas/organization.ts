@@ -9,10 +9,8 @@ const requiredId = (field: string) => z.number({ error: key(field, 'required') }
 const optionalText = (field: string, max: number) => z.string({ error: key(field, 'invalid') }).trim()
 	.max(max, key(field, 'max')).nullish().transform(value => value || null)
 
-const fiscalMonth = (field: string) => z.coerce.number({ error: key(field, 'required') }).int(key(field, 'invalid'))
-	.min(1, key(field, 'required')).max(12, key(field, 'invalid'))
-const fiscalYear = (field: string) => z.coerce.number({ error: key(field, 'required') }).int(key(field, 'invalid'))
-	.min(1900, key(field, 'invalid')).max(2100, key(field, 'invalid'))
+const integerBetween = (field: string, max: number) => z.coerce.number({ error: key(field, 'required') }).int(key(field, 'invalid'))
+	.min(1, key(field, 'required')).max(max, key(field, 'invalid'))
 
 // Body of create, with the ids already decoded
 export const organizationSchema = z.object({
@@ -24,17 +22,15 @@ export const organizationSchema = z.object({
 	countryId: requiredId('countryId'),
 	currencyId: requiredId('currencyId'),
 	timezoneId: requiredId('timezoneId'),
-	fiscalMonthStart: fiscalMonth('fiscalMonthStart'),
-	fiscalYearStart: fiscalYear('fiscalYearStart'),
-	fiscalMonthEnd: fiscalMonth('fiscalMonthEnd'),
-	fiscalYearEnd: fiscalYear('fiscalYearEnd'),
+	// Day and month the fiscal year ends, every year
+	fiscalDate: integerBetween('fiscalDate', 31),
+	fiscalMonth: integerBetween('fiscalMonth', 12),
 }).superRefine((data, ctx) => {
 	// Only compare when the fields themselves are valid
 	if (ctx.issues.length) return
-	if (data.fiscalYearEnd < data.fiscalYearStart) {
-		ctx.addIssue({ code: 'custom', path: ['fiscalYearEnd'], message: key('fiscalYearEnd', 'beforeStart') })
-	} else if (data.fiscalYearEnd === data.fiscalYearStart && data.fiscalMonthEnd < data.fiscalMonthStart) {
-		ctx.addIssue({ code: 'custom', path: ['fiscalMonthEnd'], message: key('fiscalMonthEnd', 'beforeStart') })
+	// A leap year, so 29 February is accepted
+	if (data.fiscalDate > new Date(2000, data.fiscalMonth, 0).getDate()) {
+		ctx.addIssue({ code: 'custom', path: ['fiscalDate'], message: key('fiscalDate', 'notInMonth') })
 	}
 })
 
