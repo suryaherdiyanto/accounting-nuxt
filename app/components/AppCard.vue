@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
     <div class="card h-full">
-		<div class="card-body rounded-t-md bg-slate-100">
+		<div class="card-body rounded-t-md bg-slate-100 dark:bg-default-200">
             <h6 v-if="title || $slots.title" class="flex justify-between items-center">
                 <div class="card-title">
                     <slot name="title">{{ title }}</slot>
