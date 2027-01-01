@@ -22,7 +22,7 @@ export const organizationSchema = z.object({
 	countryId: requiredId('countryId'),
 	currencyId: requiredId('currencyId'),
 	timezoneId: requiredId('timezoneId'),
-	// Day and month the fiscal year starts, every year
+	// Day and month the fiscal year ends, every year
 	fiscalDate: integerBetween('fiscalDate', 31),
 	fiscalMonth: integerBetween('fiscalMonth', 12),
 }).superRefine((data, ctx) => {

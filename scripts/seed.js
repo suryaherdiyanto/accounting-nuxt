@@ -55,8 +55,8 @@ async function seedOrganization(userId) {
         countryId: country.id,
         currencyId: currency.id,
         timezoneId: timezone.id,
-        fiscalDate: 1,
-        fiscalMonth: 1,
+        fiscalDate: 31,
+        fiscalMonth: 12,
     })
 
     console.log("Seeded organization:", organization.name)

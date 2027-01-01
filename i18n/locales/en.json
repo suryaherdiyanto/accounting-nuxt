@@ -261,7 +261,7 @@
     "timezone": "Time Zone",
     "timezonePlaceholder": "Select a time zone",
     "fiscalDate": "Date & month end of the fiscal year",
-    "fiscalMonth": "Fiscal Start Month",
+    "fiscalMonth": "Fiscal End Month",
     "datePlaceholder": "Select a date",
     "monthPlaceholder": "Select a month",
     "email": "Email",
@@ -459,13 +459,13 @@
         "notFound": "Time zone not found"
       },
       "fiscalDate": {
-        "required": "Select a fiscal start date",
-        "invalid": "Fiscal start date is not valid",
+        "required": "Select a fiscal end date",
+        "invalid": "Fiscal end date is not valid",
         "notInMonth": "That date does not exist in the selected month"
       },
       "fiscalMonth": {
-        "required": "Select a fiscal start month",
-        "invalid": "Fiscal start month is not valid"
+        "required": "Select a fiscal end month",
+        "invalid": "Fiscal end month is not valid"
       }
     }
   }

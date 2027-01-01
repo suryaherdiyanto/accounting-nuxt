@@ -19,7 +19,7 @@ const pool = new Pool({
 })
 
 const [owner, member, outsider] = [1, 2, 3]
-const valid = { name: "Toko Maju", sectorId: 1, countryId: 1, currencyId: 1, timezoneId: 1, fiscalDate: "1", fiscalMonth: 1 }
+const valid = { name: "Toko Maju", sectorId: 1, countryId: 1, currencyId: 1, timezoneId: 1, fiscalDate: "31", fiscalMonth: 12 }
 const names = (items: { name: string }[]) => items.map(item => item.name)
 
 describe("Organization Service", () => {
@@ -42,10 +42,10 @@ describe("Organization Service", () => {
 
             expect(organization).toMatchObject({
                 name: "Toko Maju", userId: owner, email: null, phone: "+62 21 1234567",
-                fiscalDate: 1, fiscalMonth: 1,
+                fiscalDate: 31, fiscalMonth: 12,
             })
         })
-        it.each([[31, 12], [29, 2], [30, 4]])("should store a fiscal start of %i/%i", async (fiscalDate, fiscalMonth) => {
+        it.each([[31, 3], [29, 2], [30, 4]])("should store a fiscal end of %i/%i", async (fiscalDate, fiscalMonth) => {
             const organization = await organizationService.create(outsider, { ...valid, fiscalDate, fiscalMonth })
 
             expect(organization).toMatchObject({ fiscalDate, fiscalMonth })
@@ -126,7 +126,7 @@ describe("Organization Service", () => {
             await db.insert(usersOrganizations).values({ userId: member, organizationId: id })
         })
 
-        it("should update the organization and its fiscal start", async () => {
+        it("should update the organization and its fiscal end", async () => {
             const updated = await organizationService.update(owner, id, { ...valid, name: "Baru", fiscalDate: 15, fiscalMonth: 7, userId: outsider })
 
             expect(updated).toMatchObject({ id, name: "Baru", userId: owner, fiscalDate: 15, fiscalMonth: 7 })
