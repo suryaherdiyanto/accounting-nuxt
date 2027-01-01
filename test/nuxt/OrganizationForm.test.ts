@@ -3,27 +3,27 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { nextTick, reactive } from 'vue'
 import OrganizationForm from '~/components/forms/OrganizationForm.vue'
 
-const mount = async (end: { fiscalMonthEnd: string, fiscalYearEnd: string | number }) => {
+const mount = async () => {
 	const model = reactive({
 		name: '', description: '', email: '', phone: '', sectorId: '', countryId: '', currencyId: '', timezoneId: '',
-		fiscalMonthStart: '1', fiscalYearStart: '2026' as string | number, ...end,
+		fiscalDate: '1' as string | number, fiscalMonth: '1' as string | number,
 	})
 	const options = { sectors: [], countries: [], currencies: [], timezones: [] }
 	const wrapper = await mountSuspended(OrganizationForm, { props: { id: 'form', modelValue: model, options } })
 
-	// selects: sector, start month, end month
-	return { model, wrapper, month: wrapper.findAll('select')[1]!, year: wrapper.findAll('input[type="number"]')[0]! }
+	// selects: sector, fiscal date, fiscal month
+	return { model, wrapper, date: wrapper.findAll('select')[1]!, month: wrapper.findAll('select')[2]! }
 }
 
 describe('OrganizationForm', () => {
 	it('has filterable countries, currencies and timezones', async () => {
-		const { wrapper } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+		const { wrapper } = await mount()
 
 		expect(wrapper.findAll('[role="combobox"]').map(input => input.attributes('placeholder'))).toEqual(['Pilih negara', 'Pilih mata uang', 'Pilih zona waktu'])
 	})
 
 	it('uses the dial code of the selected country for the phone', async () => {
-		const { model, wrapper } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+		const { model, wrapper } = await mount()
 		const phone = wrapper.find('input[type="tel"]')
 
 		await wrapper.setProps({ options: { sectors: [], countries: [{ label: 'Malaysia', value: 'my', dialCode: '+60' }], currencies: [], timezones: [] } })
@@ -33,22 +33,13 @@ describe('OrganizationForm', () => {
 		expect(model.phone).toBe('+6012345')
 	})
 
-	it('ends the fiscal period 12 months after the start', async () => {
-		const { model, month, year } = await mount({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+	it('picks the day and month the fiscal year starts', async () => {
+		const { model, date, month } = await mount()
 
+		expect(date.findAll('option:not([disabled])')).toHaveLength(31)
+		expect(month.findAll('option:not([disabled])')).toHaveLength(12)
+		await date.setValue('15')
 		await month.setValue('4')
-		expect(model).toMatchObject({ fiscalMonthEnd: '3', fiscalYearEnd: 2027 })
-		await year.setValue('')
-		await year.setValue('2030')
-		expect(model).toMatchObject({ fiscalMonthEnd: '3', fiscalYearEnd: 2031 })
-		await month.setValue('1')
-		expect(model).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: 2030 })
-	})
-
-	it('keeps a customised end', async () => {
-		const { model, month } = await mount({ fiscalMonthEnd: '6', fiscalYearEnd: '2027' })
-
-		await month.setValue('4')
-		expect(model).toMatchObject({ fiscalMonthEnd: '6', fiscalYearEnd: '2027' })
+		expect(model).toMatchObject({ fiscalDate: '15', fiscalMonth: '4' })
 	})
 })

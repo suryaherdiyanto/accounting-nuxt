@@ -35,19 +35,11 @@ const assertReferencesExist = async (data: OrganizationInput) => {
     if (Object.keys(errors).length) throw new ValidationError(errors)
 }
 
-const toColumns = (data: OrganizationInput) => ({
-    ...data,
-    fiscalMonthStart: String(data.fiscalMonthStart),
-    fiscalYearStart: String(data.fiscalYearStart),
-    fiscalMonthEnd: String(data.fiscalMonthEnd),
-    fiscalYearEnd: String(data.fiscalYearEnd)
-})
-
 const create = async (userId: number, input: unknown): Promise<Organization> => {
     const data = parseInput(input)
     await assertReferencesExist(data)
 
-    const organization = await organizationRepo.create(userId, toColumns(data))
+    const organization = await organizationRepo.create(userId, data)
     if (!organization) throw new Error("Gagal menyimpan organisasi")
 
     return organization
@@ -77,7 +69,7 @@ const update = async (userId: number, id: number, input: unknown): Promise<Organ
     if ((await organizationRepo.findById(id))?.userId !== userId) throw new NotFoundError("errors.organization.notFound")
     await assertReferencesExist(data)
 
-    const organization = await organizationRepo.update(userId, id, toColumns(data))
+    const organization = await organizationRepo.update(userId, id, data)
     if (!organization) throw new NotFoundError("errors.organization.notFound")
 
     return organization

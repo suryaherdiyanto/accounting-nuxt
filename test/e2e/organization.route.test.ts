@@ -55,10 +55,8 @@ const createOrganization = async (headers: Headers, name: string): Promise<strin
     countryId: options.countries[0].value,
     currencyId: options.currencies[0].value,
     timezoneId: options.timezones[0].value,
-    fiscalMonthStart: '1',
-    fiscalYearStart: 2026,
-    fiscalMonthEnd: '12',
-    fiscalYearEnd: 2026,
+    fiscalDate: '1',
+    fiscalMonth: '1',
   })
   expect(res.status).toBe(201)
   return (await res.json()).id
@@ -199,7 +197,7 @@ describe('organization routes', () => {
     expect(is_owner).toBe(true)
     expect(dialCode).toBe('+62')
     expect(currency).toEqual({ code: 'IDR', symbol: 'Rp' })
-    expect(detail).toMatchObject({ fiscalMonthEnd: '12', fiscalYearEnd: '2026' })
+    expect(detail).toMatchObject({ fiscalDate: 1, fiscalMonth: 1 })
     // The detail is what the edit form sends back
     const body = { ...detail, name: 'Toko Baru' }
 

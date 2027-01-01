@@ -260,12 +260,10 @@
     "currencyPlaceholder": "Pilih mata uang",
     "timezone": "Zona Waktu",
     "timezonePlaceholder": "Pilih zona waktu",
-    "fiscalMonthStart": "Bulan Awal Fiskal",
-    "fiscalYearStart": "Tahun Awal Fiskal",
-    "fiscalMonthEnd": "Bulan Akhir Fiskal",
-    "fiscalYearEnd": "Tahun Akhir Fiskal",
+    "fiscalDate": "Tanggal Awal Fiskal",
+    "fiscalMonth": "Bulan Awal Fiskal",
+    "datePlaceholder": "Pilih tanggal",
     "monthPlaceholder": "Pilih bulan",
-    "yearPlaceholder": "Contoh: 2026",
     "email": "Email",
     "emailPlaceholder": "Contoh: info{'@'}perusahaan.com",
     "phone": "Nomor Telepon",
@@ -460,23 +458,14 @@
         "required": "Zona waktu wajib dipilih",
         "notFound": "Zona waktu tidak ditemukan"
       },
-      "fiscalMonthStart": {
+      "fiscalDate": {
+        "required": "Tanggal awal fiskal wajib dipilih",
+        "invalid": "Tanggal awal fiskal tidak valid",
+        "notInMonth": "Tanggal tersebut tidak ada pada bulan yang dipilih"
+      },
+      "fiscalMonth": {
         "required": "Bulan awal fiskal wajib dipilih",
         "invalid": "Bulan awal fiskal tidak valid"
-      },
-      "fiscalYearStart": {
-        "required": "Tahun awal fiskal wajib diisi",
-        "invalid": "Tahun awal fiskal tidak valid"
-      },
-      "fiscalMonthEnd": {
-        "required": "Bulan akhir fiskal wajib dipilih",
-        "invalid": "Bulan akhir fiskal tidak valid",
-        "beforeStart": "Bulan akhir fiskal tidak boleh sebelum bulan awal fiskal"
-      },
-      "fiscalYearEnd": {
-        "required": "Tahun akhir fiskal wajib diisi",
-        "invalid": "Tahun akhir fiskal tidak valid",
-        "beforeStart": "Tahun akhir fiskal tidak boleh sebelum tahun awal fiskal"
       }
     }
   }

@@ -260,12 +260,10 @@
     "currencyPlaceholder": "Select a currency",
     "timezone": "Time Zone",
     "timezonePlaceholder": "Select a time zone",
-    "fiscalMonthStart": "Fiscal Start Month",
-    "fiscalYearStart": "Fiscal Start Year",
-    "fiscalMonthEnd": "Fiscal End Month",
-    "fiscalYearEnd": "Fiscal End Year",
+    "fiscalDate": "Fiscal Start Date",
+    "fiscalMonth": "Fiscal Start Month",
+    "datePlaceholder": "Select a date",
     "monthPlaceholder": "Select a month",
-    "yearPlaceholder": "Example: 2026",
     "email": "Email",
     "emailPlaceholder": "Example: info{'@'}company.com",
     "phone": "Phone Number",
@@ -460,23 +458,14 @@
         "required": "Select a time zone",
         "notFound": "Time zone not found"
       },
-      "fiscalMonthStart": {
+      "fiscalDate": {
+        "required": "Select a fiscal start date",
+        "invalid": "Fiscal start date is not valid",
+        "notInMonth": "That date does not exist in the selected month"
+      },
+      "fiscalMonth": {
         "required": "Select a fiscal start month",
         "invalid": "Fiscal start month is not valid"
-      },
-      "fiscalYearStart": {
-        "required": "Fiscal start year is required",
-        "invalid": "Fiscal start year is not valid"
-      },
-      "fiscalMonthEnd": {
-        "required": "Select a fiscal end month",
-        "invalid": "Fiscal end month is not valid",
-        "beforeStart": "The fiscal end month can't be before the start month"
-      },
-      "fiscalYearEnd": {
-        "required": "Fiscal end year is required",
-        "invalid": "Fiscal end year is not valid",
-        "beforeStart": "The fiscal end year can't be before the start year"
       }
     }
   }
