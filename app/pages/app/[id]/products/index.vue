@@ -123,8 +123,8 @@ async function remove() {
             >
                 <template #cell-sku="{ row }">{{ row.sku || '-' }}</template>
                 <template #cell-product_type="{ row }">{{ $t(`product.types.${row.productType}`) }}</template>
-                <template #cell-cost_price="{ row }">{{ row.costPrice === null ? '-' : formatRupiah(row.costPrice, 2) }}</template>
-                <template #cell-selling_price="{ row }">{{ formatRupiah(row.sellingPrice, 2) }}</template>
+                <template #cell-cost_price="{ row }">{{ row.costPrice === null ? '-' : formatMoney(row.costPrice, organization?.currency?.code, 2) }}</template>
+                <template #cell-selling_price="{ row }">{{ formatMoney(row.sellingPrice, organization?.currency?.code, 2) }}</template>
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
@@ -152,10 +152,10 @@ async function remove() {
             <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.productType}`) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.costPrice') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ viewing.costPrice === null ? '-' : formatRupiah(viewing.costPrice, 2) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ viewing.costPrice === null ? '-' : formatMoney(viewing.costPrice, organization?.currency?.code, 2) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.sellingPrice') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ formatRupiah(viewing.sellingPrice, 2) }}</dd>
+            <dd class="col-span-2 text-default-800">{{ formatMoney(viewing.sellingPrice, organization?.currency?.code, 2) }}</dd>
 
             <dt class="text-default-500">{{ $t('product.tax') }}</dt>
             <dd class="col-span-2 text-default-800">{{ viewing.includeTax ? $t('product.taxIncluded') : $t('product.taxExcluded') }}</dd>
