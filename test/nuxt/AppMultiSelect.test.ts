@@ -60,6 +60,23 @@ describe('AppMultiSelect', () => {
 		expect(selected()).toEqual(['Bahan Baku'])
 	})
 
+	it('opens from anywhere in the box, but not when removing', async () => {
+		const { input, isOpen, selected } = await mount([options[0]!, options[1]!])
+		const box = input.element.parentElement!
+		// The selected ones are inside it
+		expect(box.textContent).toContain('Bahan Baku')
+
+		await wrapper.find('button[aria-label="Hapus Barang Jadi"]').trigger('mousedown')
+		await wrapper.find('button[aria-label="Hapus Barang Jadi"]').trigger('click')
+		expect(selected()).toEqual(['Bahan Baku'])
+		expect(isOpen()).toBe(false)
+
+		box.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+		await nextTick()
+		expect(isOpen()).toBe(true)
+		expect(document.activeElement).toBe(input.element)
+	})
+
 	it('filters the options and emits the search once typing stops', async () => {
 		const { input, labels } = await mount([], { creatable: false })
 

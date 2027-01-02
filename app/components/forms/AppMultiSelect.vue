@@ -149,6 +149,17 @@ function onEscape(event: KeyboardEvent) {
     close()
 }
 
+// The whole box works as the input, and using it keeps the focus and the list as they are
+function onBoxMousedown(event: MouseEvent) {
+    const target = event.target as HTMLElement
+    if (target === input.value) return
+    event.preventDefault()
+    // A remove button only removes
+    if (target.closest('button') || props.disabled) return
+    input.value?.focus()
+    open()
+}
+
 function onBackspace() {
     const last = model.value.at(-1)
     if (!query.value && last) remove(last)
@@ -160,41 +171,52 @@ function onBackspace() {
         <label v-if="props.label" :for="id" class="inline-block mb-2 font-medium">
             {{ props.label }} <span v-if="props.isRequired" class="text-danger">*</span>
         </label>
-        <ul v-if="model.length" class="mb-2 flex flex-wrap gap-1.5">
-            <li v-for="option in model" :key="option.value" class="inline-flex max-w-full items-center gap-1 rounded bg-primary/10 py-1 pe-1.5 ps-2.5 text-sm text-primary">
-                <span class="truncate">{{ option.label }}</span>
-                <button type="button" class="flex shrink-0" :disabled="props.disabled" :aria-label="$t('select.remove', { name: option.label })" @click="remove(option)">
-                    <i class="iconify lucide--x size-3.5"></i>
-                </button>
-            </li>
-        </ul>
         <div class="relative">
-            <input
-                :id="id"
-                ref="input"
-                v-bind="$attrs"
-                type="text"
-                role="combobox"
-                autocomplete="off"
-                aria-autocomplete="list"
-                :aria-expanded="isOpen"
-                :aria-controls="listId"
-                :aria-activedescendant="isOpen && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined"
-                :value="query"
-                :placeholder="props.placeholder"
-                :disabled="props.disabled"
-                :aria-invalid="!!props.errorMessage"
-                :class="['form-input pe-9', { '!border-danger': props.errorMessage }]"
-                @focus="open"
-                @click="open"
-                @input="onInput"
-                @blur="close"
-                @keydown.down.prevent="move(1)"
-                @keydown.up.prevent="move(-1)"
-                @keydown.enter="onEnter"
-                @keydown.esc="onEscape"
-                @keydown.delete="onBackspace"
+            <!-- Looks like `form-input`, with the selected ones and the input inside. `!` because `form-input` wins over utilities -->
+            <div
+                :class="[
+                    'form-input !flex !h-auto min-h-9.25 flex-wrap items-center gap-1.5 !py-1 pe-9 focus-within:ring-[3px] focus-within:ring-default-300/30',
+                    model.length ? 'ps-1.5' : 'ps-3',
+                    props.errorMessage ? '!border-danger' : 'focus-within:!border-default-300',
+                    props.disabled ? 'cursor-not-allowed opacity-70' : 'cursor-text',
+                ]"
+                @mousedown="onBoxMousedown"
             >
+                <ul v-if="model.length" class="contents">
+                    <li v-for="option in model" :key="option.value" class="inline-flex max-w-full items-center gap-1 rounded bg-primary/10 py-0.5 pe-1.5 ps-2.5 text-sm text-primary">
+                        <span class="truncate">{{ option.label }}</span>
+                        <button type="button" class="flex shrink-0 cursor-pointer disabled:cursor-not-allowed" :disabled="props.disabled" :aria-label="$t('select.remove', { name: option.label })" @click="remove(option)">
+                            <i class="iconify lucide--x size-3.5"></i>
+                        </button>
+                    </li>
+                </ul>
+                <input
+                    :id="id"
+                    ref="input"
+                    v-bind="$attrs"
+                    type="text"
+                    role="combobox"
+                    autocomplete="off"
+                    aria-autocomplete="list"
+                    :aria-expanded="isOpen"
+                    :aria-controls="listId"
+                    :aria-activedescendant="isOpen && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined"
+                    :value="query"
+                    :placeholder="model.length ? undefined : props.placeholder"
+                    :disabled="props.disabled"
+                    :aria-invalid="!!props.errorMessage"
+                    class="h-6 min-w-12 flex-1 border-0 bg-transparent p-0 text-default-800 outline-none placeholder:text-default-400 focus:ring-0 disabled:cursor-not-allowed"
+                    @focus="open"
+                    @click="open"
+                    @input="onInput"
+                    @blur="close"
+                    @keydown.down.prevent="move(1)"
+                    @keydown.up.prevent="move(-1)"
+                    @keydown.enter="onEnter"
+                    @keydown.esc="onEscape"
+                    @keydown.delete="onBackspace"
+                >
+            </div>
             <i class="iconify lucide--chevron-down pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-default-500"></i>
             <!-- mousedown.prevent keeps the focus on the input, otherwise blur closes the list before the click -->
             <div v-show="isOpen" class="absolute inset-x-0 top-full z-30 mt-1 rounded border border-default-200 bg-card p-1 shadow-sm" @mousedown.prevent>
