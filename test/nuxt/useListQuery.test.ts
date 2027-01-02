@@ -48,4 +48,23 @@ describe('useListQuery', () => {
 		await expectQuery({ search: 'kas', sort: 'balance', order: 'asc' })
 		expect(list.listQuery.page).toBe(1)
 	})
+
+	it('keeps the filters in the URL and goes back to page 1 when they change', async () => {
+		let list!: ReturnType<typeof useListQuery>
+		await mountSuspended({
+			setup() {
+				list = useListQuery(['category'])
+				return () => null
+			},
+		}, { route: '/login?category=abc&page=3' })
+
+		expect(list.listQuery.filter).toEqual({ category: 'abc' })
+
+		list.setFilter('category', 'xyz')
+		await expectQuery({ category: 'xyz' })
+		expect(list.listQuery.page).toBe(1)
+
+		list.setFilter('category', '')
+		await expectQuery({})
+	})
 })
