@@ -5,7 +5,6 @@ export const productType = pgEnum("product_type", ["physical", "digital", "servi
 
 export const products = pgTable("products", {
     id: bigserial("id", { mode: "number" }).primaryKey(),
-    sku: varchar("sku", { length: 100 }),
     name: varchar("name", { length: 255 }).notNull(),
     description: text("description"),
     productType: productType("product_type").notNull(),
@@ -20,8 +19,8 @@ export const products = pgTable("products", {
     updatedAt: timestamp("updated_at").defaultNow(),
     deletedAt: timestamp("deleted_at"),
 }, (table) => [
-    index("idx_products_organization_id_sku").on(table.organizationId, table.sku),
-    uniqueIndex("uniq_products_organization_id_sku").on(table.organizationId, table.sku).where(isNull(table.deletedAt))
+    index("idx_products_organization_id").on(table.organizationId),
+    uniqueIndex("uniq_products_organization_id").on(table.organizationId).where(isNull(table.deletedAt))
 ]);
 
 export type Product = typeof products.$inferSelect
