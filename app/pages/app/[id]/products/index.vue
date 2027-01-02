@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { productTypes, type ProductType } from '#shared/types/product'
+import type { SortOrder } from '~~/server/types/sort'
+
 const { t } = useI18n()
 const getErrorMessage = useErrorMessage()
 const config = useRuntimeConfig()
@@ -14,20 +17,59 @@ const listPath = appPath('/products')
 const columns = computed<TableColumn[]>(() => [
     { key: 'name', label: t('product.name') },
     { key: 'product_type', label: t('product.type') },
-    { key: 'cost_price', label: t('product.costPrice'), class: 'text-end' },
-    { key: 'selling_price', label: t('product.sellingPrice'), class: 'text-end' },
+    { key: 'categories', label: t('product.categories') },
+    // Must stay in sync with the sortable columns of product.repository.ts
+    { key: 'sellingPrice', label: t('product.sellingPrice'), sortable: true, class: 'text-end' },
     { key: 'actions', label: t('common.actions'), class: 'w-32 text-center' },
 ])
 
 /* List, the state lives in the URL query */
-const { listQuery, setSearch } = useListQuery()
+const { listQuery, setSearch, setFilter, setOrder } = useListQuery(['type', 'category'])
 
 const { data, status, refresh } = await useFetch(endpoint, {
     query: computed(() => ({
         page: listQuery.page,
         per_page: listQuery.perPage,
         search: listQuery.search,
+        sort: listQuery.sort?.column as 'sellingPrice' | undefined,
+        order: listQuery.sort?.direction as SortOrder | undefined,
+        type: (listQuery.filter.type || undefined) as ProductType | undefined,
+        category: listQuery.filter.category || undefined,
     })),
+})
+
+/* Filters */
+const typeOptions = computed(() => [
+    { value: '', label: t('product.allTypes') },
+    ...productTypes.map(value => ({ value, label: t(`product.types.${value}`) })),
+])
+
+const typeFilter = computed({
+    get: () => listQuery.filter.type ?? '',
+    set: (value: string | number) => setFilter('type', String(value)),
+})
+
+const categoriesEndpoint = `/api/organizations/${organization.value!.id}/categories` as const
+const requestFetch = useRequestFetch()
+
+// Every page of them, the API returns at most 100 at a time
+const { data: categories } = await useAsyncData(`filter:${categoriesEndpoint}`, async () => {
+    const fetchPage = (page: number) => requestFetch<{ items: { id: string, name: string }[], totalPages: number }>(categoriesEndpoint, { query: { page, per_page: 100 } })
+
+    const first = await fetchPage(1)
+    const rest = await Promise.all(Array.from({ length: Math.max(first.totalPages - 1, 0) }, (_, index) => fetchPage(index + 2)))
+
+    return [first, ...rest].flatMap(result => result.items)
+})
+
+const categoryOptions = computed(() => [
+    { value: '', label: t('product.allCategories') },
+    ...(categories.value ?? []).map(({ id, name }) => ({ value: id, label: name })),
+])
+
+const categoryFilter = computed({
+    get: () => listQuery.filter.category ?? '',
+    set: (value: string | number) => setFilter('category', String(value)),
 })
 
 type Product = NonNullable<typeof data.value>['items'][number]
@@ -116,13 +158,29 @@ async function remove() {
                 :columns="columns"
                 :rows="data?.items ?? []"
                 :search="listQuery?.search || undefined"
+                :order="listQuery.sort"
                 :loading="status === 'pending' && !data"
                 :search-placeholder="$t('product.searchPlaceholder')"
                 @search="setSearch"
+                @order="setOrder"
             >
+                <template #filters>
+                    <div class="w-full sm:w-64">
+                        <AppSelect v-model="typeFilter" :label="$t('product.type')" :options="typeOptions" />
+                    </div>
+                    <div class="w-full sm:w-64">
+                        <AppSelect v-model="categoryFilter" :label="$t('product.categories')" :options="categoryOptions" filterable />
+                    </div>
+                </template>
+
                 <template #cell-product_type="{ row }">{{ $t(`product.types.${row.productType}`) }}</template>
-                <template #cell-cost_price="{ row }">{{ row.costPrice === null ? '-' : formatMoney(row.costPrice, organization?.currency?.code, 2) }}</template>
-                <template #cell-selling_price="{ row }">{{ formatMoney(row.sellingPrice, organization?.currency?.code, 2) }}</template>
+                <template #cell-categories="{ row }">
+                    <div v-if="row.categories.length" class="flex flex-wrap gap-1.5">
+                        <AppBadge v-for="category in row.categories" :key="category.id">{{ category.name }}</AppBadge>
+                    </div>
+                    <template v-else>-</template>
+                </template>
+                <template #cell-sellingPrice="{ row }">{{ formatMoney(row.sellingPrice, organization?.currency?.code, 2) }}</template>
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">

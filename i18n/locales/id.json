@@ -169,6 +169,8 @@
   "product": {
     "categories": "Kategori",
     "categoriesPlaceholder": "Cari atau tambah kategori...",
+    "allCategories": "Semua kategori",
+    "allTypes": "Semua tipe",
     "title": "Produk",
     "create": "Tambah Produk",
     "edit": "Ubah Produk",

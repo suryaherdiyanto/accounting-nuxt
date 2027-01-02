@@ -169,6 +169,8 @@
   "product": {
     "categories": "Categories",
     "categoriesPlaceholder": "Search or add a category...",
+    "allCategories": "All categories",
+    "allTypes": "All types",
     "title": "Products",
     "create": "Add Product",
     "edit": "Edit Product",
