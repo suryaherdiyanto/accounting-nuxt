@@ -89,6 +89,9 @@
     "dialCode": "Kode negara"
   },
   "select": {
+    "remove": "Hapus {name}",
+    "create": "Tambah \"{name}\"",
+    "loading": "Mencari...",
     "empty": "Data tidak ditemukan"
   },
   "upload": {
@@ -164,6 +167,10 @@
     "deleted": "Akun berhasil dihapus"
   },
   "product": {
+    "categories": "Kategori",
+    "categoriesPlaceholder": "Cari atau tambah kategori...",
+    "allCategories": "Semua kategori",
+    "allTypes": "Semua tipe",
     "title": "Produk",
     "create": "Tambah Produk",
     "edit": "Ubah Produk",
@@ -171,11 +178,9 @@
     "delete": "Hapus Produk",
     "deleteConfirm": "Yakin ingin menghapus produk {name}?",
     "data": "Data Produk",
-    "searchPlaceholder": "Cari nama atau SKU...",
+    "searchPlaceholder": "Cari nama produk...",
     "name": "Nama Produk",
     "namePlaceholder": "Contoh: Kopi Arabika 250 g",
-    "sku": "SKU",
-    "skuPlaceholder": "Contoh: KOPI-250",
     "type": "Tipe Produk",
     "typePlaceholder": "Pilih tipe produk",
     "types": {
@@ -334,15 +339,14 @@
       }
     },
     "product": {
+      "category_ids": {
+        "invalid": "Kategori tidak valid",
+        "notFound": "Kategori tidak ditemukan"
+      },
       "notFound": "Produk tidak ditemukan",
       "name": {
         "required": "Nama produk wajib diisi",
         "max": "Nama produk maksimal {max} karakter"
-      },
-      "sku": {
-        "invalid": "SKU tidak valid",
-        "max": "SKU maksimal {max} karakter",
-        "used": "SKU sudah digunakan"
       },
       "product_type": {
         "required": "Tipe produk wajib dipilih",

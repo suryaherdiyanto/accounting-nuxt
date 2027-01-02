@@ -143,7 +143,7 @@ The resource is the terms for list, create, edit pages, these pages are meant to
 
     - Filters
         Don't add filters unless specified, but if do here how's it should like:
-          - Filters should be place between the table and the search bar.
+          - Filters should be place inline with the search bar, with the search bar on the far right.
           - Each filters column contains label on the top and the filter input on the bottom.
           - No apply button on the filter, it should be imediately apply the filter on selected.
 

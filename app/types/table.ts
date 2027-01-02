@@ -15,4 +15,6 @@ export type TableQuery = {
     perPage: number
     search: string | null
     sort: TableOrder | null
+    // Empty string means not filtered
+    filter: Record<string, string>
 }

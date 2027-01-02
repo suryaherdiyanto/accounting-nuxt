@@ -15,12 +15,12 @@ const listPath = appPath('/products')
 
 const emptyForm = (): ProductFormData => ({
     name: '',
-    sku: '',
     productType: '',
     costPrice: null,
     sellingPrice: null,
     includeTax: false,
     description: '',
+    categories: [],
     file: null,
 })
 

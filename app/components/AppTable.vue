@@ -33,6 +33,8 @@ const selected = defineModel<T[]>('selected', { default: () => [] })
 defineSlots<{
     [cell: `cell-${string}`]: (props: { row: T, value: unknown, index: number }) => any
     empty?: () => any
+    // Placed in line with the search bar
+    filters?: () => any
 }>()
 
 /* Search (debounced 300ms) */
@@ -110,8 +112,11 @@ const colspan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
 
 <template>
     <div>
-        <div v-if="searchable" class="flex justify-end mb-4">
-            <div class="relative w-full sm:w-64">
+        <!-- The filters and the search bar share a row, aligned on their inputs. The search stays on the far right -->
+        <div v-if="searchable || $slots.filters" class="flex flex-wrap items-end gap-x-3 mb-1">
+            <slot name="filters" />
+
+            <div v-if="searchable" class="relative w-full sm:w-64 sm:ms-auto mb-3">
                 <i class="iconify tabler--search absolute start-3 top-1/2 -translate-y-1/2 text-base text-default-500"></i>
                 <input
                     v-model="keyword"

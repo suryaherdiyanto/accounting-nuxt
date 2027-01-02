@@ -14,8 +14,7 @@ const recordId = String((useRoute().params as { recordId: string }).recordId)
 const endpoint = `/api/organizations/${organization.value!.id}/products/${encodeURIComponent(recordId)}`
 const listPath = appPath('/products')
 
-type ProductDetail = Omit<ProductFormData, 'sku' | 'description' | 'include_tax'> & {
-    sku: string | null
+type ProductDetail = Omit<ProductFormData, 'description' | 'include_tax'> & {
     description: string | null
     include_tax: boolean | null
 }
@@ -27,16 +26,16 @@ if (!product.value) {
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.product.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { name, sku, productType, costPrice, sellingPrice, includeTax, description, file } = product.value
+const { name, productType, costPrice, sellingPrice, includeTax, description, file, categories } = product.value
 const form = ref<ProductFormData>({
     name,
-    sku: sku ?? '',
     productType,
     costPrice,
     sellingPrice,
     includeTax: includeTax ?? false,
     description: description ?? '',
     file,
+    categories,
 })
 const formErrors = ref<Record<string, string>>({})
 const saving = ref(false)

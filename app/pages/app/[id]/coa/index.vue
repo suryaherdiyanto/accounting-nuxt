@@ -175,7 +175,7 @@ async function remove() {
                     </span>
                 </template>
 
-                <template #cell-balance="{ value }">{{ formatRupiah(value as number) }}</template>
+                <template #cell-balance="{ value }">{{ formatMoney(value as number, organization?.currency?.code) }}</template>
 
                 <template #cell-actions="{ row }">
                     <div class="flex items-center justify-center gap-1">
@@ -207,7 +207,7 @@ async function remove() {
             </dd>
 
             <dt class="text-default-500">{{ $t('coa.balance') }}</dt>
-            <dd class="col-span-2 font-medium text-default-800">{{ formatRupiah(viewing.balance) }}</dd>
+            <dd class="col-span-2 font-medium text-default-800">{{ formatMoney(viewing.balance, organization?.currency?.code) }}</dd>
 
             <dt class="text-default-500">{{ $t('coa.createdAt') }}</dt>
             <dd class="col-span-2 text-default-800">{{ formatDateTime(viewing.createdAt, $i18n.locale) }}</dd>
