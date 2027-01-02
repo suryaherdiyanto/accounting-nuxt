@@ -89,6 +89,9 @@
     "dialCode": "Kode negara"
   },
   "select": {
+    "remove": "Hapus {name}",
+    "create": "Tambah \"{name}\"",
+    "loading": "Mencari...",
     "empty": "Data tidak ditemukan"
   },
   "upload": {
@@ -164,6 +167,8 @@
     "deleted": "Akun berhasil dihapus"
   },
   "product": {
+    "categories": "Kategori",
+    "categoriesPlaceholder": "Cari atau tambah kategori...",
     "title": "Produk",
     "create": "Tambah Produk",
     "edit": "Ubah Produk",
@@ -332,6 +337,10 @@
       }
     },
     "product": {
+      "category_ids": {
+        "invalid": "Kategori tidak valid",
+        "notFound": "Kategori tidak ditemukan"
+      },
       "notFound": "Produk tidak ditemukan",
       "name": {
         "required": "Nama produk wajib diisi",

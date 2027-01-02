@@ -1,6 +1,6 @@
 import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
-import { FileManager, NewProduct, Product, products } from "../database/schema";
+import { categoriesProducts, Category, FileManager, NewProduct, Product, products } from "../database/schema";
 import { toFilters } from "../utils/search";
 
 export type ProductSearchable = {
@@ -13,26 +13,33 @@ export type ProductQuery = {
     offset: number
 }
 
-// With its image, if it has one
-export type ProductWithFile = Product & { file: FileManager | null }
+// With its image, if it has one, and its categories
+export type ProductWithRelations = Product & { file: FileManager | null, categories: Category[] }
+
+// Soft-deleted categories stay linked, but are not returned
+const withRelations = {
+    file: true,
+    categories: {
+        where: { deletedAt: { isNull: true } },
+        orderBy: { name: "asc", id: "asc" }
+    }
+} as const
 
 // Scoped to the organization and ignores soft-deleted rows
-const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<ProductWithFile | null> => {
+const findByIdAndOrganizationId = async (organizationId: number, id: number): Promise<ProductWithRelations | null> => {
     const result = await db.query.products.findFirst({
         where: {
             id: id,
             organizationId: organizationId,
             deletedAt: { isNull: true }
         },
-        with: {
-            file: true
-        }
+        with: withRelations
     })
 
     return result || null
 }
 
-const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithFile[]> => {
+const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithRelations[]> => {
     const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
     return await db.query.products.findMany({
@@ -41,9 +48,7 @@ const query = async (organizationId: number, query: ProductQuery): Promise<Produ
             deletedAt: { isNull: true },
             ...(filters.length > 0 && { OR: filters })
         },
-        with: {
-            file: true
-        },
+        with: withRelations,
         limit: query.limit,
         offset: query.offset,
         // id as tie-breaker keeps pagination stable
@@ -65,21 +70,37 @@ const countQuery = async (organizationId: number, query: ProductQuery): Promise<
 }
 
 // organizationId comes from the `organizationId` argument, so callers don't pass it in the data
-const create = async (organizationId: number, data: Omit<NewProduct, "organizationId">): Promise<Product | null> => {
-    const result = await db.insert(products).values({ ...data, organizationId }).returning()
+const create = async (organizationId: number, data: Omit<NewProduct, "organizationId">, categoryIds: number[]): Promise<Product | null> => {
+    return await db.transaction(async (tx) => {
+        const [product] = await tx.insert(products).values({ ...data, organizationId }).returning()
 
-    return result[0] || null
+        if (product && categoryIds.length) {
+            await tx.insert(categoriesProducts).values(categoryIds.map(categoryId => ({ categoryId, productId: product.id })))
+        }
+
+        return product || null
+    })
 }
 
 type UpdateProduct = Partial<Omit<NewProduct, "id" | "organizationId" | "created_at" | "updated_at" | "deletedAt">>
 
-const update = async (organizationId: number, id: number, data: UpdateProduct): Promise<Product | null> => {
-    const result = await db.update(products)
-        .set({ ...data, updatedAt: new Date() })
-        .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
-        .returning()
+// `categoryIds` replaces the categories of the product
+const update = async (organizationId: number, id: number, data: UpdateProduct, categoryIds: number[]): Promise<Product | null> => {
+    return await db.transaction(async (tx) => {
+        const [product] = await tx.update(products)
+            .set({ ...data, updatedAt: new Date() })
+            .where(and(eq(products.id, id), eq(products.organizationId, organizationId), isNull(products.deletedAt)))
+            .returning()
 
-    return result[0] || null
+        if (!product) return null
+
+        await tx.delete(categoriesProducts).where(eq(categoriesProducts.productId, id))
+        if (categoryIds.length) {
+            await tx.insert(categoriesProducts).values(categoryIds.map(categoryId => ({ categoryId, productId: id })))
+        }
+
+        return product
+    })
 }
 
 // Soft delete, the row stays for the audit trail

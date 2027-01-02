@@ -26,7 +26,7 @@ if (!product.value) {
     throw createError({ statusCode, message: statusCode === 404 ? t('errors.product.notFound') : getErrorMessage(error.value), fatal: true })
 }
 
-const { name, productType, costPrice, sellingPrice, includeTax, description, file } = product.value
+const { name, productType, costPrice, sellingPrice, includeTax, description, file, categories } = product.value
 const form = ref<ProductFormData>({
     name,
     productType,
@@ -35,6 +35,7 @@ const form = ref<ProductFormData>({
     includeTax: includeTax ?? false,
     description: description ?? '',
     file,
+    categories,
 })
 const formErrors = ref<Record<string, string>>({})
 const saving = ref(false)

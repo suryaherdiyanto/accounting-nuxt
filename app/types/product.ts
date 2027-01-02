@@ -7,6 +7,7 @@ export type ProductFormData = {
     sellingPrice: number | null
     includeTax: boolean
     description: string
+    categories: { id: string, name: string }[]
     // The uploaded image
     file: Pick<UploadedFile, 'id' | 'filename'> | null
 }

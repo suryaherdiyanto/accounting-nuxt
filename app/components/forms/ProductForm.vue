@@ -14,11 +14,65 @@ const emit = defineEmits<{
 }>()
 
 const model = defineModel<ProductFormData>({ required: true })
-// Whether the image is still being uploaded, saving now would leave it out
+// Whether the image is still being uploaded or a category created, saving now would leave it out
 const uploading = defineModel<boolean>('uploading', { default: false })
 
 const { t } = useI18n()
 const typeOptions = computed(() => productTypes.map(value => ({ label: t(`product.types.${value}`), value })))
+
+/* Categories */
+type Category = ProductFormData['categories'][number]
+
+const getErrorMessage = useErrorMessage()
+const { $csrfFetch } = useNuxtApp()
+const { organization } = useOrganization()
+const categoriesEndpoint = `/api/organizations/${organization.value!.id}/categories` as const
+
+const toOption = ({ id, name }: Category) => ({ value: id, label: name })
+const selectedCategories = computed({
+    get: () => model.value.categories.map(toOption),
+    set: (options) => { model.value.categories = options.map(({ value, label }) => ({ id: String(value), name: label })) },
+})
+
+const categoryOptions = ref<ReturnType<typeof toOption>[]>([])
+const searching = ref(false)
+const creating = ref(false)
+const categoryError = ref('')
+// Only the answer of the last search counts, an earlier one may arrive after it
+let searchId = 0
+
+async function searchCategories(search: string) {
+    const current = ++searchId
+    searching.value = true
+    categoryError.value = ''
+
+    try {
+        const { items } = await $fetch<{ items: Category[] }>(categoriesEndpoint, { query: { search: search || undefined, per_page: 100 } })
+        if (current === searchId) categoryOptions.value = items.map(toOption)
+    } catch (error: any) {
+        if (current === searchId) categoryError.value = getErrorMessage(error)
+    } finally {
+        if (current === searchId) searching.value = false
+    }
+}
+
+async function createCategory(name: string) {
+    if (creating.value) return
+    creating.value = true
+    categoryError.value = ''
+
+    try {
+        const category = await $csrfFetch<Category>(categoriesEndpoint, { method: 'POST', body: { name } })
+        model.value.categories = [...model.value.categories, { id: category.id, name: category.name }]
+        categoryOptions.value = [...categoryOptions.value, toOption(category)]
+    } catch (error: any) {
+        // e.g. another name with the same slug
+        const errors = error?.data?.data?.errors
+        categoryError.value = errors?.name ?? errors?.slug ?? getErrorMessage(error)
+    } finally {
+        creating.value = false
+    }
+}
 
 /* Image */
 // Picked in this form. `model.file` follows once it is uploaded, so a failed or cancelled upload keeps the current image
@@ -30,8 +84,10 @@ function onUploaded(file: File, { id, filename }: UploadedFile) {
     model.value.file = { id, filename }
 }
 
+const imageUploading = computed(() => files.value.some(file => file !== uploadedFile.value))
+watch([imageUploading, creating], () => { uploading.value = imageUploading.value || creating.value })
+
 watch([files, uploadedFile], ([current], [previous]) => {
-    uploading.value = current.some(file => file !== uploadedFile.value)
     // Removed after it was uploaded
     if (!current.length && previous[0] && previous[0] === uploadedFile.value) model.value.file = null
 })
@@ -47,6 +103,18 @@ function submit() {
         <AppTextInput v-model="model.name" :label="$t('product.name')" :placeholder="$t('product.namePlaceholder')" maxlength="255" is-required :error-message="errors?.name" />
 
         <AppSelect v-model="model.productType" :label="$t('product.type')" :placeholder="$t('product.typePlaceholder')" :options="typeOptions" is-required :error-message="errors?.productType" />
+        <AppMultiSelect
+            v-model="selectedCategories"
+            :label="$t('product.categories')"
+            :placeholder="$t('product.categoriesPlaceholder')"
+            :options="categoryOptions"
+            :loading="searching || creating"
+            :error-message="categoryError || errors?.category_ids"
+            maxlength="50"
+            creatable
+            @search="searchCategories"
+            @create="createCategory"
+        />
         <AppMoneyInput v-if="isPhysicalProduct(model.productType)" v-model="model.costPrice" :label="$t('product.costPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.costPrice">
             <template #prefix>Rp</template>
         </AppMoneyInput>
@@ -57,7 +125,7 @@ function submit() {
         <AppTextarea v-model="model.description" :label="$t('common.description')" :placeholder="$t('product.descriptionPlaceholder')" :error-message="errors?.description" />
 
         <AppFileUpload v-model="files" :label="$t('product.image')" :accept="IMAGE_ACCEPT" auto-upload :error-message="errors?.file_id" @uploaded="onUploaded" />
-        <p v-if="uploading" class="mb-3 text-sm text-default-500">{{ $t('product.imageUploading') }}</p>
+        <p v-if="imageUploading" class="mb-3 text-sm text-default-500">{{ $t('product.imageUploading') }}</p>
 
         <!-- The saved image, only its name because files can't be downloaded yet -->
         <div v-if="model.file && !files.length" class="mb-3 flex items-center gap-3 rounded border border-dashed border-default-200 p-2.5 dark:border-white/14">

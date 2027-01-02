@@ -3,14 +3,16 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator"
 import { Pool } from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import productService from "../../server/services/product.service"
+import categoryService from "../../server/services/category.service"
 import fileManagerRepo from "../../server/repositories/filemanager.repository"
 import { db } from "../../server/database";
 import { products, users } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 import { NotFoundError, ValidationError } from "../../server/utils/errors";
-import { decodeId } from "../../server/utils/hashid";
+import { decodeId, encodeId } from "../../server/utils/hashid";
+import { readProductBody } from "../../server/utils/product";
 import { toProductResponse } from "../../server/utils/responses/product";
 
 
@@ -148,6 +150,65 @@ describe("Product Service", () => {
         })
     })
 
+    describe("categories", () => {
+        const createCategory = (organizationId: number, name: string) => categoryService.create(organizationId, { name })
+        const namesOf = (product: { categories: { name: string }[] } | null) => product?.categories.map(category => category.name)
+        let food: number, drink: number, foreign: number
+
+        beforeAll(async () => {
+            food = (await createCategory(1, "Makanan")).id
+            drink = (await createCategory(1, "Minuman")).id
+            foreign = (await createCategory(2, "Rahasia")).id
+        })
+
+        it("should save them once each, and return them ordered by name", async () => {
+            const product = await productService.create(1, input({ name: "Paket", category_ids: [drink, food, drink] }))
+
+            expect(namesOf(product)).toEqual(["Makanan", "Minuman"])
+            expect(namesOf(await productService.findByIdAndOrganizationId(1, product.id))).toEqual(["Makanan", "Minuman"])
+            expect(namesOf((await productService.paginate(1, 1, 15, { search: "Paket" })).items[0]!)).toEqual(["Makanan", "Minuman"])
+        })
+        it("should replace and remove them", async () => {
+            const { id } = await productService.create(1, input({ category_ids: [food] }))
+
+            expect(namesOf(await productService.update(1, id, input({ category_ids: [drink] })))).toEqual(["Minuman"])
+            expect(namesOf(await productService.findByIdAndOrganizationId(1, id))).toEqual(["Minuman"])
+            await productService.update(1, id, input())
+            expect(namesOf(await productService.findByIdAndOrganizationId(1, id))).toEqual([])
+        })
+        it("should reject one of another organization, deleted or unknown, and keep the current ones", async () => {
+            const deleted = (await createCategory(1, "Lama")).id
+            await categoryService.remove(1, deleted)
+            const { id } = await productService.create(1, input({ category_ids: [food] }))
+
+            for (const category_id of [foreign, deleted, 99999, 0]) {
+                expect(await errorsOf(productService.create(1, input({ category_ids: [food, category_id] })))).toEqual({ category_ids: "errors.product.category_ids.notFound" })
+                await expect(productService.update(1, id, input({ category_ids: [category_id] }))).rejects.toBeInstanceOf(ValidationError)
+            }
+            expect(namesOf(await productService.findByIdAndOrganizationId(1, id))).toEqual(["Makanan"])
+        })
+        it("should reject anything that is not a list", async () => {
+            expect(await errorsOf(productService.create(1, input({ category_ids: "abc" })))).toEqual({ category_ids: "errors.product.category_ids.invalid" })
+        })
+        it("should no longer return a category once it is deleted", async () => {
+            const category = (await createCategory(1, "Musiman")).id
+            const { id } = await productService.create(1, input({ category_ids: [food, category] }))
+
+            await categoryService.remove(1, category)
+
+            expect(namesOf(await productService.findByIdAndOrganizationId(1, id))).toEqual(["Makanan"])
+        })
+        it("should decode the ids of the request, and obfuscate them in the response", async () => {
+            vi.stubGlobal("readBody", async () => input({ category_ids: [encodeId(food), "bukan-id"] }))
+            const body = await readProductBody({} as Parameters<typeof readProductBody>[0])
+            vi.unstubAllGlobals()
+
+            expect(body.category_ids).toEqual([food, 0])
+            const response = toProductResponse(await productService.create(1, input({ category_ids: [food] })))
+            expect(response.categories).toEqual([{ id: encodeId(food), name: "Makanan" }])
+        })
+    })
+
     describe("image", () => {
         it("should save an image of the organization, and return it with the product", async () => {
             const file = await createFile(1, "foto.png", "png")
@@ -241,7 +302,7 @@ describe("Product Service", () => {
             const product = await productService.create(1, input({ file_id: file.id }))
             const response = toProductResponse(product)
 
-            expect(Object.keys(response).sort()).toEqual(["costPrice", "createdAt", "description", "file", "id", "includeTax", "name", "productType", "sellingPrice", "updatedAt"])
+            expect(Object.keys(response).sort()).toEqual(["categories", "costPrice", "createdAt", "description", "file", "id", "includeTax", "name", "productType", "sellingPrice", "updatedAt"])
             expect(decodeId(response.id)).toBe(product.id)
             expect(Object.keys(response.file!)).toEqual(["id", "filename"])
             expect(decodeId(response.file!.id)).toBe(file.id)

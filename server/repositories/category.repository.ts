@@ -26,6 +26,20 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
     return result || null
 }
 
+const findByIdsAndOrganizationId = async (organizationId: number, ids: number[]): Promise<Category[]> => {
+    return await db.query.category.findMany({
+        where: {
+            id: { in: ids },
+            organizationId: organizationId,
+            deletedAt: { isNull: true }
+        },
+        orderBy: {
+            name: "asc",
+            id: "asc"
+        }
+    })
+}
+
 const findBySlug = async (organizationId: number, slug: string): Promise<Category | null> => {
     const result = await db.query.category.findFirst({
         where: {
@@ -114,6 +128,7 @@ const remove = async (organizationId: number, id: number): Promise<boolean> => {
 
 export default {
     findByIdAndOrganizationId,
+    findByIdsAndOrganizationId,
     findBySlug,
     findByName,
     query,

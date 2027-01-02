@@ -1,7 +1,8 @@
 import { IMAGE_EXTENSIONS } from "../../shared/upload";
 import type { FileManager } from "../database/schema";
+import categoryRepo from "../repositories/category.repository";
 import fileManagerRepo from "../repositories/filemanager.repository";
-import productRepo, { type ProductWithFile } from "../repositories/product.repository";
+import productRepo, { type ProductWithRelations } from "../repositories/product.repository";
 import { isPhysicalProduct } from "../../shared/types/product";
 import { ProductInput, productSchema, nonPhysicalProductSchema } from "../schemas/product";
 import { PaginatedResults } from "../types/paginate";
@@ -21,7 +22,7 @@ const parseInput = (input: unknown): ProductInput => {
 // Rounded, 19.99 * 100 is 1998.9999999999998
 const toIso = (price: number) => Math.round(price * 100)
 
-const toRow = ({ productType, file_id, ...data }: ProductInput) => ({
+const toRow = ({ productType, file_id, category_ids, ...data }: ProductInput) => ({
     ...data,
     productType: productType,
     filemanagerId: file_id,
@@ -29,21 +30,27 @@ const toRow = ({ productType, file_id, ...data }: ProductInput) => ({
     sellingPriceIso: toIso(data.sellingPrice),
 })
 
-// Checks what depends on other records, and returns the image of the product
-const assertValid = async (organizationId: number, { file_id }: ProductInput): Promise<FileManager | null> => {
-    const file = file_id === null ? null : await fileManagerRepo.findByIdAndOrganizationId(organizationId, file_id)
+// Checks what depends on other records, and returns the image and categories of the product
+const assertValid = async (organizationId: number, { file_id, category_ids }: ProductInput): Promise<Pick<ProductWithRelations, "file" | "categories">> => {
+    const [file, categories] = await Promise.all([
+        file_id === null ? null : fileManagerRepo.findByIdAndOrganizationId(organizationId, file_id),
+        category_ids.length ? categoryRepo.findByIdsAndOrganizationId(organizationId, category_ids) : [],
+    ])
     const errors: Record<string, string> = {}
 
     // A file of another organization is reported the same way as one that doesn't exist
     if (file_id !== null && !file) errors.file_id = "errors.product.file_id.notFound"
     if (file && !IMAGE_EXTENSIONS.includes(file.extension)) errors.file_id = "errors.product.file_id.notImage"
 
+    // Same as the file, also when it is deleted
+    if (categories.length !== category_ids.length) errors.category_ids = "errors.product.category_ids.notFound"
+
     if (Object.keys(errors).length) throw new ValidationError(errors)
 
-    return file
+    return { file, categories }
 }
 
-const paginate = async (organizationId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<ProductWithFile>> => {
+const paginate = async (organizationId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<ProductWithRelations>> => {
     if (page < 1 || perPage < 1) {
         throw new Error("page or perPage must be greater than 0")
     }
@@ -71,26 +78,26 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number) => 
     return await productRepo.findByIdAndOrganizationId(organizationId, id)
 }
 
-const create = async (organizationId: number, input: unknown): Promise<ProductWithFile> => {
+const create = async (organizationId: number, input: unknown): Promise<ProductWithRelations> => {
     const data = parseInput(input)
-    const file = await assertValid(organizationId, data)
+    const relations = await assertValid(organizationId, data)
 
-    const product = await productRepo.create(organizationId, toRow(data))
+    const product = await productRepo.create(organizationId, toRow(data), data.category_ids)
     if (!product) throw new Error("Gagal menyimpan produk")
 
-    return { ...product, file }
+    return { ...product, ...relations }
 }
 
-const update = async (organizationId: number, id: number, input: unknown): Promise<ProductWithFile> => {
+const update = async (organizationId: number, id: number, input: unknown): Promise<ProductWithRelations> => {
     const data = parseInput(input)
 
     if (!await productRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("errors.product.notFound")
-    const file = await assertValid(organizationId, data)
+    const relations = await assertValid(organizationId, data)
 
-    const product = await productRepo.update(organizationId, id, toRow(data))
+    const product = await productRepo.update(organizationId, id, toRow(data), data.category_ids)
     if (!product) throw new NotFoundError("errors.product.notFound")
 
-    return { ...product, file }
+    return { ...product, ...relations }
 }
 
 const remove = async (organizationId: number, id: number): Promise<void> => {

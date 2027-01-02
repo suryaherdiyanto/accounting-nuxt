@@ -28,6 +28,10 @@ export const productSchema = z.object({
 	description: z.string({ error: 'errors.product.description.invalid' }).trim().nullish().transform(value => value || null),
 	// The image, the service checks whether it may be used
 	file_id: z.number({ error: 'errors.product.file_id.notFound' }).nullish().transform(value => value ?? null),
+	// The service checks they are categories of the organization
+	category_ids: z.array(z.number({ error: 'errors.product.category_ids.notFound' }), { error: 'errors.product.category_ids.invalid' })
+		.default([])
+		.transform(ids => [...new Set(ids)]),
 })
 
 // Services and digital products have no cost price, whatever is sent is dropped

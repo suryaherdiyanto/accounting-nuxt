@@ -20,6 +20,7 @@ const emptyForm = (): ProductFormData => ({
     sellingPrice: null,
     includeTax: false,
     description: '',
+    categories: [],
     file: null,
 })
 

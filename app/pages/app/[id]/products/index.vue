@@ -146,6 +146,9 @@ async function remove() {
             <dt class="text-default-500">{{ $t('product.type') }}</dt>
             <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.productType}`) }}</dd>
 
+            <dt class="text-default-500">{{ $t('product.categories') }}</dt>
+            <dd class="col-span-2 break-words text-default-800">{{ viewing.categories.map(category => category.name).join(', ') || '-' }}</dd>
+
             <dt class="text-default-500">{{ $t('product.costPrice') }}</dt>
             <dd class="col-span-2 text-default-800">{{ viewing.costPrice === null ? '-' : formatMoney(viewing.costPrice, organization?.currency?.code, 2) }}</dd>
 

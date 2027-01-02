@@ -89,6 +89,9 @@
     "dialCode": "Country dial code"
   },
   "select": {
+    "remove": "Remove {name}",
+    "create": "Add \"{name}\"",
+    "loading": "Searching...",
     "empty": "No results found"
   },
   "upload": {
@@ -164,6 +167,8 @@
     "deleted": "Account deleted"
   },
   "product": {
+    "categories": "Categories",
+    "categoriesPlaceholder": "Search or add a category...",
     "title": "Products",
     "create": "Add Product",
     "edit": "Edit Product",
@@ -332,6 +337,10 @@
       }
     },
     "product": {
+      "category_ids": {
+        "invalid": "Categories are not valid",
+        "notFound": "Category not found"
+      },
       "notFound": "Product not found",
       "name": {
         "required": "Product name is required",
