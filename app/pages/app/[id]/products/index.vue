@@ -62,14 +62,15 @@ const { data: categories } = await useAsyncData(`filter:${categoriesEndpoint}`, 
     return [first, ...rest].flatMap(result => result.items)
 })
 
-const categoryOptions = computed(() => [
-    { value: '', label: t('product.allCategories') },
-    ...(categories.value ?? []).map(({ id, name }) => ({ value: id, label: name })),
-])
+const categoryOptions = computed(() => (categories.value ?? []).map(({ id, name }) => ({ value: id, label: name })))
 
+// The URL holds the ids separated by commas, the select works with whole options
 const categoryFilter = computed({
-    get: () => listQuery.filter.category ?? '',
-    set: (value: string | number) => setFilter('category', String(value)),
+    get: () => {
+        const ids = listQuery.filter.category?.split(',') ?? []
+        return categoryOptions.value.filter(option => ids.includes(option.value))
+    },
+    set: (options: { value: string | number }[]) => setFilter('category', options.map(option => option.value).join(',')),
 })
 
 type Product = NonNullable<typeof data.value>['items'][number]
@@ -169,7 +170,7 @@ async function remove() {
                         <AppSelect v-model="typeFilter" :label="$t('product.type')" :options="typeOptions" />
                     </div>
                     <div class="w-full sm:w-64">
-                        <AppSelect v-model="categoryFilter" :label="$t('product.categories')" :options="categoryOptions" filterable />
+                        <AppMultiSelect v-model="categoryFilter" :label="$t('product.categories')" :placeholder="$t('product.allCategories')" :options="categoryOptions" />
                     </div>
                 </template>
 

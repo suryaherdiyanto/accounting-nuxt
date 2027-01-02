@@ -9,7 +9,8 @@ export type ProductSearchable = {
 }
 
 export type ProductFilterable = {
-    categoryId?: number,
+    // Products in any of them
+    categoryIds?: number[],
     productType?: Product["productType"],
 }
 
@@ -54,7 +55,7 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
 const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithRelations[]> => {
     const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
-    const { categoryId, productType } = query.filter ?? {}
+    const { categoryIds, productType } = query.filter ?? {}
 
     return await db.query.products.findMany({
         where: {
@@ -62,8 +63,8 @@ const query = async (organizationId: number, query: ProductQuery): Promise<Produ
             deletedAt: { isNull: true },
             ...(filters.length > 0 && { OR: filters }),
             ...(productType && { productType }),
-            // An id of 0 matches nothing, so it may not be skipped like an absent one
-            ...(categoryId !== undefined && { categories: { id: categoryId, deletedAt: { isNull: true } } })
+            // A relation filter, a product in several of them is still returned once
+            ...(categoryIds?.length && { categories: { id: { in: categoryIds }, deletedAt: { isNull: true } } })
         },
         with: withRelations,
         limit: query.limit,
@@ -77,23 +78,23 @@ const query = async (organizationId: number, query: ProductQuery): Promise<Produ
     })
 }
 
-// Products linked to the category, none once it is deleted
-const inCategory = (categoryId: number) => inArray(products.id, db.select({ id: categoriesProducts.productId })
+// Products linked to any of the categories, deleted ones don't count
+const inCategories = (categoryIds: number[]) => inArray(products.id, db.select({ id: categoriesProducts.productId })
     .from(categoriesProducts)
     .innerJoin(category, eq(category.id, categoriesProducts.categoryId))
-    .where(and(eq(category.id, categoryId), isNull(category.deletedAt))))
+    .where(and(inArray(category.id, categoryIds), isNull(category.deletedAt))))
 
 const countQuery = async (organizationId: number, query: ProductQuery): Promise<number> => {
     const filters = toFilters(query.search).map(([column, pattern]) => ilike(products[column], pattern))
 
-    const { categoryId, productType } = query.filter ?? {}
+    const { categoryIds, productType } = query.filter ?? {}
 
     return await db.$count(products, and(
         eq(products.organizationId, organizationId),
         isNull(products.deletedAt),
         or(...filters),
         productType ? eq(products.productType, productType) : undefined,
-        categoryId === undefined ? undefined : inCategory(categoryId)
+        categoryIds?.length ? inCategories(categoryIds) : undefined
     ))
 }
 

@@ -15,11 +15,11 @@ export default defineEventHandler(async (event) => {
 
 	const { page, per_page, search, category, type, sort, order } = parsed.data
 	// No category has id 0, so an invalid one gives an empty list instead of an unfiltered one
-	const categoryId = category ? decodeId(category) ?? 0 : undefined
+	const categoryIds = category ? category.split(',').map(id => decodeId(id) ?? 0) : undefined
 
 	const result = await productService.paginate(organizationId, page, per_page, {
 		search,
-		categoryId,
+		categoryIds,
 		productType: type,
 		sort: sort ? { column: sort, direction: order } : undefined,
 	})

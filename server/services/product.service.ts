@@ -71,7 +71,7 @@ const paginate = async (organizationId: number, page: number, perPage: number, o
         limit: perPage,
         offset: (page - 1) * perPage,
         search: options.search ? { name: options.search } : undefined,
-        filter: { categoryId: options.categoryId, productType: options.productType },
+        filter: { categoryIds: options.categoryIds, productType: options.productType },
         sort: sort ? { [sort.column]: sort.direction } : undefined,
     }
 

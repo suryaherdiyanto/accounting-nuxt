@@ -206,20 +206,32 @@ describe("Product Service", () => {
             await productService.create(1, input({ name: "Keripik", category_ids: [snack, food] }))
             await productService.create(1, input({ name: "Biskuit", category_ids: [snack] }))
 
-            const first = await productService.paginate(1, 1, 1, { categoryId: snack })
+            const first = await productService.paginate(1, 1, 1, { categoryIds: [snack] })
             expect(first).toMatchObject({ total: 2, totalPages: 2 })
             expect(first.items.map(item => item.name)).toEqual(["Biskuit"])
             // Every category of the product, not only the filtered one
-            const result = await productService.paginate(1, 1, 15, { categoryId: snack, search: "kerip" })
+            const result = await productService.paginate(1, 1, 15, { categoryIds: [snack], search: "kerip" })
             expect(result.total).toBe(1)
             expect(namesOf(result.items[0]!)).toEqual(["Camilan", "Makanan"])
+        })
+        it("should return products in any of the categories, each once", async () => {
+            const [hot, cold] = [(await createCategory(1, "Panas")).id, (await createCategory(1, "Dingin")).id]
+            await productService.create(1, input({ name: "Termos", category_ids: [hot, cold] }))
+            await productService.create(1, input({ name: "Kompor", category_ids: [hot] }))
+            await productService.create(1, input({ name: "Es Batu", category_ids: [cold] }))
+
+            const result = await productService.paginate(1, 1, 15, { categoryIds: [hot, cold] })
+            expect(result.total).toBe(3)
+            expect(result.items.map(item => item.name)).toEqual(["Es Batu", "Kompor", "Termos"])
+            // An unknown one doesn't take away the others
+            expect((await productService.paginate(1, 1, 15, { categoryIds: [hot, 0] })).total).toBe(2)
         })
         it("should filter on a product type, together with a category", async () => {
             const mixed = (await createCategory(1, "Campuran")).id
             await productService.create(1, input({ name: "Ebook", productType: "digital", category_ids: [mixed] }))
             await productService.create(1, input({ name: "Buku", category_ids: [mixed] }))
 
-            const result = await productService.paginate(1, 1, 15, { categoryId: mixed, productType: "digital" })
+            const result = await productService.paginate(1, 1, 15, { categoryIds: [mixed], productType: "digital" })
             expect(result.total).toBe(1)
             expect(result.items.map(item => item.name)).toEqual(["Ebook"])
 
@@ -233,7 +245,7 @@ describe("Product Service", () => {
             await categoryService.remove(1, deleted)
 
             for (const categoryId of [0, 99999, deleted, foreign]) {
-                expect(await productService.paginate(1, 1, 15, { categoryId })).toMatchObject({ total: 0, items: [] })
+                expect(await productService.paginate(1, 1, 15, { categoryIds: [categoryId] })).toMatchObject({ total: 0, items: [] })
             }
         })
         it("should no longer return a category once it is deleted", async () => {

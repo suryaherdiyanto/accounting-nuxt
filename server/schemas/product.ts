@@ -15,7 +15,7 @@ export const querySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),
 	per_page: z.coerce.number().int().min(1).max(100).default(15),
 	search: z.string().trim().optional(),
-	// Obfuscated id of the category to filter on
+	// Obfuscated ids of the categories to filter on, separated by commas
 	category: z.string().optional(),
 	type: z.enum(productTypes).optional(),
 	sort: z.enum(sortableColumns).optional(),
