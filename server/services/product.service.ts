@@ -2,10 +2,11 @@ import { IMAGE_EXTENSIONS } from "../../shared/upload";
 import type { FileManager } from "../database/schema";
 import categoryRepo from "../repositories/category.repository";
 import fileManagerRepo from "../repositories/filemanager.repository";
-import productRepo, { type ProductWithRelations } from "../repositories/product.repository";
+import productRepo, { type ProductFilterable, type ProductWithRelations } from "../repositories/product.repository";
 import { isPhysicalProduct } from "../../shared/types/product";
-import { ProductInput, productSchema, nonPhysicalProductSchema } from "../schemas/product";
+import { ProductInput, productSchema, nonPhysicalProductSchema, sortableColumns } from "../schemas/product";
 import { PaginatedResults } from "../types/paginate";
+import { SortOrder } from "../types/sort";
 import { NotFoundError, ValidationError } from "../utils/errors";
 
 const parseInput = (input: unknown): ProductInput => {
@@ -50,15 +51,28 @@ const assertValid = async (organizationId: number, { file_id, category_ids }: Pr
     return { file, categories }
 }
 
-const paginate = async (organizationId: number, page: number, perPage: number, options: { search?: string } = {}): Promise<PaginatedResults<ProductWithRelations>> => {
+type PaginateOptions = ProductFilterable & {
+    search?: string,
+    sort?: { column: string, direction: SortOrder }
+}
+
+const paginate = async (organizationId: number, page: number, perPage: number, options: PaginateOptions = {}): Promise<PaginatedResults<ProductWithRelations>> => {
     if (page < 1 || perPage < 1) {
         throw new Error("page or perPage must be greater than 0")
+    }
+
+    const { sort } = options
+
+    if (sort && !(sortableColumns as readonly string[]).includes(sort.column)) {
+        throw new Error(`Kolom ${sort.column} tidak dapat diurutkan`)
     }
 
     const query = {
         limit: perPage,
         offset: (page - 1) * perPage,
         search: options.search ? { name: options.search } : undefined,
+        filter: { categoryId: options.categoryId, productType: options.productType },
+        sort: sort ? { [sort.column]: sort.direction } : undefined,
     }
 
     const total = await productRepo.countQuery(organizationId, query)

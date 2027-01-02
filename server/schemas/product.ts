@@ -1,15 +1,25 @@
 import { z } from 'zod'
+import type { ProductSortable } from '../repositories/product.repository'
+import { SortOrder } from '../types/sort'
 
 export const productTypes = ['physical', 'digital', 'service'] as const
 
 // The largest value of a numeric(12, 2) column
 const MAX_PRICE = 9_999_999_999.99
 
+// Columns the list may be ordered by, must match `ProductSortable` in the repository
+export const sortableColumns = ['sellingPrice'] as const satisfies readonly (keyof ProductSortable)[]
+
 // Query string of the list
 export const querySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),
 	per_page: z.coerce.number().int().min(1).max(100).default(15),
 	search: z.string().trim().optional(),
+	// Obfuscated id of the category to filter on
+	category: z.string().optional(),
+	type: z.enum(productTypes).optional(),
+	sort: z.enum(sortableColumns).optional(),
+	order: z.enum(SortOrder).default(SortOrder.ASC),
 })
 
 const priceSchema = (field: 'cost_price' | 'selling_price') => z

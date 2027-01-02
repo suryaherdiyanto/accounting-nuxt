@@ -12,6 +12,7 @@ import { products, users } from "../../server/database/schema";
 import { dropTablesAndTypes } from "../../server/utils/migration";
 import { NotFoundError, ValidationError } from "../../server/utils/errors";
 import { decodeId, encodeId } from "../../server/utils/hashid";
+import { SortOrder } from "../../server/types/sort";
 import { readProductBody } from "../../server/utils/product";
 import { toProductResponse } from "../../server/utils/responses/product";
 
@@ -64,6 +65,16 @@ describe("Product Service", () => {
             expect(await names("DISKON")).toEqual(["Diskon_50%"])
             expect(await names("kopi")).toEqual(["Kopi", "Kopi"])
             expect(await names("tidak ada")).toEqual([])
+        })
+        it("should order by the selling price, then name", async () => {
+            const names = async (direction: SortOrder) => (await productService.paginate(3, 1, 15, { sort: { column: "sellingPrice", direction } })).items.map(item => item.name)
+            for (const [name, sellingPrice] of [["B", 200], ["C", 100], ["A", 200]] as const) await productService.create(3, input({ name, sellingPrice }))
+
+            expect(await names(SortOrder.ASC)).toEqual(["C", "A", "B"])
+            expect(await names(SortOrder.DESC)).toEqual(["A", "B", "C"])
+        })
+        it("should throw error when ordering by a column that is not sortable", async () => {
+            await expect(productService.paginate(1, 1, 15, { sort: { column: "name", direction: SortOrder.ASC } })).rejects.toThrow("Kolom name tidak dapat diurutkan")
         })
         it("should not treat LIKE wildcards in the search as wildcards", async () => {
             expect((await productService.paginate(1, 1, 15, { search: "%" })).total).toBe(1)
@@ -189,6 +200,41 @@ describe("Product Service", () => {
         })
         it("should reject anything that is not a list", async () => {
             expect(await errorsOf(productService.create(1, input({ category_ids: "abc" })))).toEqual({ category_ids: "errors.product.category_ids.invalid" })
+        })
+        it("should filter on a category, together with the search", async () => {
+            const snack = (await createCategory(1, "Camilan")).id
+            await productService.create(1, input({ name: "Keripik", category_ids: [snack, food] }))
+            await productService.create(1, input({ name: "Biskuit", category_ids: [snack] }))
+
+            const first = await productService.paginate(1, 1, 1, { categoryId: snack })
+            expect(first).toMatchObject({ total: 2, totalPages: 2 })
+            expect(first.items.map(item => item.name)).toEqual(["Biskuit"])
+            // Every category of the product, not only the filtered one
+            const result = await productService.paginate(1, 1, 15, { categoryId: snack, search: "kerip" })
+            expect(result.total).toBe(1)
+            expect(namesOf(result.items[0]!)).toEqual(["Camilan", "Makanan"])
+        })
+        it("should filter on a product type, together with a category", async () => {
+            const mixed = (await createCategory(1, "Campuran")).id
+            await productService.create(1, input({ name: "Ebook", productType: "digital", category_ids: [mixed] }))
+            await productService.create(1, input({ name: "Buku", category_ids: [mixed] }))
+
+            const result = await productService.paginate(1, 1, 15, { categoryId: mixed, productType: "digital" })
+            expect(result.total).toBe(1)
+            expect(result.items.map(item => item.name)).toEqual(["Ebook"])
+
+            const digital = await productService.paginate(1, 1, 100, { productType: "digital" })
+            expect(digital.total).toBe(digital.items.length)
+            expect(digital.items.every(item => item.productType === "digital")).toBe(true)
+        })
+        it("should return nothing for a category that is unknown, deleted or of another organization", async () => {
+            const deleted = (await createCategory(1, "Lama")).id
+            await productService.create(1, input({ category_ids: [deleted] }))
+            await categoryService.remove(1, deleted)
+
+            for (const categoryId of [0, 99999, deleted, foreign]) {
+                expect(await productService.paginate(1, 1, 15, { categoryId })).toMatchObject({ total: 0, items: [] })
+            }
         })
         it("should no longer return a category once it is deleted", async () => {
             const category = (await createCategory(1, "Musiman")).id

@@ -1,14 +1,26 @@
-import { and, eq, ilike, isNull, or } from "drizzle-orm";
+import { and, eq, ilike, inArray, isNull, or } from "drizzle-orm";
 import { db } from "../database";
-import { categoriesProducts, Category, FileManager, NewProduct, Product, products } from "../database/schema";
+import { categoriesProducts, category, Category, FileManager, NewProduct, Product, products } from "../database/schema";
+import { SortOrder } from "../types/sort";
 import { toFilters } from "../utils/search";
 
 export type ProductSearchable = {
     name?: string,
 }
 
+export type ProductFilterable = {
+    categoryId?: number,
+    productType?: Product["productType"],
+}
+
+export type ProductSortable = {
+    sellingPrice?: SortOrder,
+}
+
 export type ProductQuery = {
     search?: ProductSearchable,
+    filter?: ProductFilterable,
+    sort?: ProductSortable,
     limit: number,
     offset: number
 }
@@ -42,30 +54,46 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
 const query = async (organizationId: number, query: ProductQuery): Promise<ProductWithRelations[]> => {
     const filters = toFilters(query.search).map(([column, pattern]) => ({ [column]: { ilike: pattern } }))
 
+    const { categoryId, productType } = query.filter ?? {}
+
     return await db.query.products.findMany({
         where: {
             organizationId: organizationId,
             deletedAt: { isNull: true },
-            ...(filters.length > 0 && { OR: filters })
+            ...(filters.length > 0 && { OR: filters }),
+            ...(productType && { productType }),
+            // An id of 0 matches nothing, so it may not be skipped like an absent one
+            ...(categoryId !== undefined && { categories: { id: categoryId, deletedAt: { isNull: true } } })
         },
         with: withRelations,
         limit: query.limit,
         offset: query.offset,
-        // id as tie-breaker keeps pagination stable
+        // The requested order first, then by name. id as tie-breaker keeps pagination stable
         orderBy: {
+            ...query.sort,
             name: "asc",
             id: "asc"
         }
     })
 }
 
+// Products linked to the category, none once it is deleted
+const inCategory = (categoryId: number) => inArray(products.id, db.select({ id: categoriesProducts.productId })
+    .from(categoriesProducts)
+    .innerJoin(category, eq(category.id, categoriesProducts.categoryId))
+    .where(and(eq(category.id, categoryId), isNull(category.deletedAt))))
+
 const countQuery = async (organizationId: number, query: ProductQuery): Promise<number> => {
     const filters = toFilters(query.search).map(([column, pattern]) => ilike(products[column], pattern))
+
+    const { categoryId, productType } = query.filter ?? {}
 
     return await db.$count(products, and(
         eq(products.organizationId, organizationId),
         isNull(products.deletedAt),
-        or(...filters)
+        or(...filters),
+        productType ? eq(products.productType, productType) : undefined,
+        categoryId === undefined ? undefined : inCategory(categoryId)
     ))
 }
 
