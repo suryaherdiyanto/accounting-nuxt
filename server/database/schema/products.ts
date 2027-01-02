@@ -1,5 +1,4 @@
-import { isNull } from "drizzle-orm";
-import { bigint, bigserial, boolean, index, integer, numeric, pgEnum, pgTable, text, timestamp, unique, uniqueIndex, varchar } from "drizzle-orm/pg-core";
+import { bigint, bigserial, boolean, index, integer, numeric, pgEnum, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const productType = pgEnum("product_type", ["physical", "digital", "service"]);
 
@@ -19,8 +18,7 @@ export const products = pgTable("products", {
     updatedAt: timestamp("updated_at").defaultNow(),
     deletedAt: timestamp("deleted_at"),
 }, (table) => [
-    index("idx_products_organization_id").on(table.organizationId),
-    uniqueIndex("uniq_products_organization_id").on(table.organizationId).where(isNull(table.deletedAt))
+    index("idx_products_organization_id").on(table.organizationId)
 ]);
 
 export type Product = typeof products.$inferSelect

@@ -171,11 +171,9 @@
     "delete": "Delete Product",
     "deleteConfirm": "Are you sure you want to delete the product {name}?",
     "data": "Product Details",
-    "searchPlaceholder": "Search name or SKU...",
+    "searchPlaceholder": "Search product name...",
     "name": "Product Name",
     "namePlaceholder": "Example: Arabica Coffee 250 g",
-    "sku": "SKU",
-    "skuPlaceholder": "Example: COFFEE-250",
     "type": "Product Type",
     "typePlaceholder": "Select a product type",
     "types": {
@@ -338,11 +336,6 @@
       "name": {
         "required": "Product name is required",
         "max": "Product name can be at most {max} characters"
-      },
-      "sku": {
-        "invalid": "SKU is not valid",
-        "max": "SKU can be at most {max} characters",
-        "used": "This SKU is already in use"
       },
       "product_type": {
         "required": "Select a product type",

@@ -1,15 +1,13 @@
 import { and, eq, ilike, isNull, or } from "drizzle-orm";
 import { db } from "../database";
 import { FileManager, NewProduct, Product, products } from "../database/schema";
-import { escapeLike, toFilters } from "../utils/search";
+import { toFilters } from "../utils/search";
 
 export type ProductSearchable = {
     name?: string,
-    sku?: string,
 }
 
 export type ProductQuery = {
-    // Matches the name or the SKU
     search?: ProductSearchable,
     limit: number,
     offset: number
@@ -28,19 +26,6 @@ const findByIdAndOrganizationId = async (organizationId: number, id: number): Pr
         },
         with: {
             file: true
-        }
-    })
-
-    return result || null
-}
-
-// Case insensitive
-const findBySku = async (organizationId: number, sku: string): Promise<Product | null> => {
-    const result = await db.query.products.findFirst({
-        where: {
-            organizationId: organizationId,
-            sku: { ilike: escapeLike(sku) },
-            deletedAt: { isNull: true }
         }
     })
 
@@ -109,7 +94,6 @@ const remove = async (organizationId: number, id: number): Promise<boolean> => {
 
 export default {
     findByIdAndOrganizationId,
-    findBySku,
     query,
     countQuery,
     create,

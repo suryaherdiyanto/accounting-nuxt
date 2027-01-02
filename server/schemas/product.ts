@@ -21,8 +21,6 @@ const priceSchema = (field: 'cost_price' | 'selling_price') => z
 // Body of create and edit of a physical product. The `_iso` prices are not part of it, they are computed by the service
 export const productSchema = z.object({
 	name: z.string({ error: 'errors.product.name.required' }).trim().min(1, 'errors.product.name.required').max(255, 'errors.product.name.max'),
-	// Optional, stored as null when empty
-	sku: z.string({ error: 'errors.product.sku.invalid' }).trim().max(100, 'errors.product.sku.max').nullish().transform(value => value || null),
 	productType: z.enum(productTypes, { error: (issue) => issue.input === undefined || issue.input === '' ? 'errors.product.product_type.required' : 'errors.product.product_type.invalid' }),
 	costPrice: priceSchema('cost_price'),
 	sellingPrice: priceSchema('selling_price'),
@@ -32,9 +30,8 @@ export const productSchema = z.object({
 	file_id: z.number({ error: 'errors.product.file_id.notFound' }).nullish().transform(value => value ?? null),
 })
 
-// Services and digital products have no SKU nor cost price, whatever is sent is dropped
+// Services and digital products have no cost price, whatever is sent is dropped
 export const nonPhysicalProductSchema = productSchema.extend({
-	sku: z.unknown().optional().transform(() => null),
 	costPrice: z.unknown().optional().transform(() => null),
 })
 

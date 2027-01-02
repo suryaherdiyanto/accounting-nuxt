@@ -30,14 +30,10 @@ const toRow = ({ productType, file_id, ...data }: ProductInput) => ({
 })
 
 // Checks what depends on other records, and returns the image of the product
-const assertValid = async (organizationId: number, { sku, file_id }: ProductInput, ignoreId?: number): Promise<FileManager | null> => {
-    const [sameSku, file] = await Promise.all([
-        sku === null ? null : productRepo.findBySku(organizationId, sku),
-        file_id === null ? null : fileManagerRepo.findByIdAndOrganizationId(organizationId, file_id),
-    ])
+const assertValid = async (organizationId: number, { file_id }: ProductInput): Promise<FileManager | null> => {
+    const file = file_id === null ? null : await fileManagerRepo.findByIdAndOrganizationId(organizationId, file_id)
     const errors: Record<string, string> = {}
 
-    if (sameSku && sameSku.id !== ignoreId) errors.sku = "errors.product.sku.used"
     // A file of another organization is reported the same way as one that doesn't exist
     if (file_id !== null && !file) errors.file_id = "errors.product.file_id.notFound"
     if (file && !IMAGE_EXTENSIONS.includes(file.extension)) errors.file_id = "errors.product.file_id.notImage"
@@ -55,8 +51,7 @@ const paginate = async (organizationId: number, page: number, perPage: number, o
     const query = {
         limit: perPage,
         offset: (page - 1) * perPage,
-        // The one keyword matches any of these
-        search: options.search ? { name: options.search, sku: options.search } : undefined,
+        search: options.search ? { name: options.search } : undefined,
     }
 
     const total = await productRepo.countQuery(organizationId, query)
@@ -90,7 +85,7 @@ const update = async (organizationId: number, id: number, input: unknown): Promi
     const data = parseInput(input)
 
     if (!await productRepo.findByIdAndOrganizationId(organizationId, id)) throw new NotFoundError("errors.product.notFound")
-    const file = await assertValid(organizationId, data, id)
+    const file = await assertValid(organizationId, data)
 
     const product = await productRepo.update(organizationId, id, toRow(data))
     if (!product) throw new NotFoundError("errors.product.notFound")

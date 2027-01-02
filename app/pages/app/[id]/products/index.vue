@@ -13,7 +13,6 @@ const listPath = appPath('/products')
 
 const columns = computed<TableColumn[]>(() => [
     { key: 'name', label: t('product.name') },
-    { key: 'sku', label: t('product.sku') },
     { key: 'product_type', label: t('product.type') },
     { key: 'cost_price', label: t('product.costPrice'), class: 'text-end' },
     { key: 'selling_price', label: t('product.sellingPrice'), class: 'text-end' },
@@ -121,7 +120,6 @@ async function remove() {
                 :search-placeholder="$t('product.searchPlaceholder')"
                 @search="setSearch"
             >
-                <template #cell-sku="{ row }">{{ row.sku || '-' }}</template>
                 <template #cell-product_type="{ row }">{{ $t(`product.types.${row.productType}`) }}</template>
                 <template #cell-cost_price="{ row }">{{ row.costPrice === null ? '-' : formatMoney(row.costPrice, organization?.currency?.code, 2) }}</template>
                 <template #cell-selling_price="{ row }">{{ formatMoney(row.sellingPrice, organization?.currency?.code, 2) }}</template>
@@ -144,9 +142,6 @@ async function remove() {
         <dl v-if="viewing" class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
             <dt class="text-default-500">{{ $t('product.name') }}</dt>
             <dd class="col-span-2 font-medium text-default-800">{{ viewing.name }}</dd>
-
-            <dt class="text-default-500">{{ $t('product.sku') }}</dt>
-            <dd class="col-span-2 text-default-800">{{ viewing.sku || '-' }}</dd>
 
             <dt class="text-default-500">{{ $t('product.type') }}</dt>
             <dd class="col-span-2 text-default-800">{{ $t(`product.types.${viewing.productType}`) }}</dd>

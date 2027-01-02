@@ -2,7 +2,6 @@ import type { UploadedFile } from "~~/shared/upload"
 
 export type ProductFormData = {
     name: string
-    sku: string
     productType: ProductType | ''
     costPrice: number | null
     sellingPrice: number | null

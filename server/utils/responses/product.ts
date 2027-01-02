@@ -2,10 +2,9 @@ import type { ProductWithFile } from '../../repositories/product.repository'
 import { encodeId } from '../hashid'
 
 // What the client gets: obfuscated ids, without the internal columns
-export const toProductResponse = ({ id, name, sku, productType, costPrice, sellingPrice, includeTax, description, file, createdAt, updatedAt }: ProductWithFile) => ({
+export const toProductResponse = ({ id, name, productType, costPrice, sellingPrice, includeTax, description, file, createdAt, updatedAt }: ProductWithFile) => ({
 	id: encodeId(id),
 	name,
-	sku,
 	productType,
 	costPrice,
 	sellingPrice,

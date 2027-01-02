@@ -46,7 +46,6 @@ function submit() {
     <form :id="id" novalidate @submit.prevent="submit">
         <AppTextInput v-model="model.name" :label="$t('product.name')" :placeholder="$t('product.namePlaceholder')" maxlength="255" is-required :error-message="errors?.name" />
 
-        <AppTextInput v-if="isPhysicalProduct(model.productType)" v-model="model.sku" :label="$t('product.sku')" :placeholder="$t('product.skuPlaceholder')" maxlength="100" :error-message="errors?.sku" />
         <AppSelect v-model="model.productType" :label="$t('product.type')" :placeholder="$t('product.typePlaceholder')" :options="typeOptions" is-required :error-message="errors?.productType" />
         <AppMoneyInput v-if="isPhysicalProduct(model.productType)" v-model="model.costPrice" :label="$t('product.costPrice')" :placeholder="$t('product.pricePlaceholder')" is-required :error-message="errors?.costPrice">
             <template #prefix>Rp</template>
