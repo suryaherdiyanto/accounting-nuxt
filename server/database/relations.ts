@@ -9,9 +9,9 @@ export const relations = defineRelations(schema, (r) => ({
             from: r.products.filemanagerId,
             to: r.fileManagers.id,
         }),
-        categories: r.many.categoriesProducts({
-            from: r.category.id.through(r.categoriesProducts.categoryId),
-            to: r.products.id.through(r.categoriesProducts.productId)
+        categories: r.many.category({
+            from: r.products.id.through(r.categoriesProducts.productId),
+            to: r.category.id.through(r.categoriesProducts.categoryId)
         })
     },
     organizations: {
